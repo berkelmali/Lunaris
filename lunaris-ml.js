@@ -130,6 +130,20 @@
     return chosen;
   }
 
+  var _liveCelestialData = null;
+
+  function setLiveCelestialData(data) {
+    if (!data) return;
+    _liveCelestialData = data;
+    try {
+      console.log("🌌 LunarisML: Canlı gökyüzü verisi bağlandı (" + (data.dateKey || 'Bugün') + ") · Ay: " + (data.moon ? (data.moon.signNameTr || data.moon.sign) : '?') + " · Retrolar: " + ((data.retrogrades && data.retrogrades.length) ? data.retrogrades.map(function(r){ return r.nameTr; }).join(', ') : 'Yok'));
+    } catch(e) {}
+  }
+
+  function getLiveCelestialData() {
+    return _liveCelestialData;
+  }
+
   /* Tarih aralığı kontrolü */
   function isDateInRange(date, startMonth, startDay, endMonth, endDay) {
     var m = date.getMonth() + 1, d = date.getDate();
@@ -709,6 +723,14 @@
     var anahtar = planet + '@' + gun;
     if (_retroCache[anahtar] !== undefined) return _retroCache[anahtar];
 
+    // Canlı API / Firestore önbelleğinden gelen kesin retro durumu (bugün için)
+    var todayGun = Math.floor(Date.now() / DAY_MS);
+    if (gun === todayGun && _liveCelestialData && _liveCelestialData.retrogrades) {
+      var isLiveRetro = _liveCelestialData.retrogrades.some(function(r) { return r.planet === planet; });
+      _retroCache[anahtar] = isLiveRetro;
+      return isLiveRetro;
+    }
+
     /* Ortak ilkel main.js'te yaşıyor; Kozmik Takvim de aynı fonksiyonu
        çağırdığı için iki sayfanın çelişmesi imkânsız. */
     var sonuc = null;
@@ -719,7 +741,6 @@
 
     _retroCache[anahtar] = sonuc;
     return sonuc;
-
   }
   /* Yedek yol: elle bakımlı tarih tablosu */
   function tabloRetro(planet, ms) {
@@ -934,7 +955,8 @@
       ru: ['Новолуние','Растущий серп','Первая четверть','Растущая Луна',
            'Полнолуние','Убывающая Луна','Последняя четверть','Убывающий серп']
     };
-    var idx = Math.min(7, Math.floor(cycle * 8));
+    /* Ana evreler dilimin ortasında (±22,5°): eskiden dilimler yarım adım kaymıştı */
+    var idx = Math.floor(cycle * 8 + 0.5) % 8;
     return { tr: names.tr[idx], en: names.en[idx], ru: names.ru[idx], fraction: cycle, index: idx };
   }
 
@@ -1802,6 +1824,7 @@
     var sunSignName = getSignName(natal.sunSign || signKey, lang);
     var moonSignName = getSignName(natal.moonSign || 'cancer', lang);
     var ascSignName = getSignName(ascSign, lang);
+    var mcSignName = getSignName(mcSign, lang);
 
     return {
       greeting: greeting,
@@ -1822,6 +1845,12 @@
         desc: (lang === 'tr' ? 'İlk izlenimin, auran ve dünyayla kurduğun bağ.' : (lang === 'en' ? 'Your aura, first impression, and how the world meets you.' : 'Внешняя аура и первое впечатление.')),
         sign: ascSignName, 
         glyph: '↑' 
+      },
+      mcMeta: { 
+        label: (lang === 'tr' ? 'Yaşam Yönün' : (lang === 'en' ? 'Your Life Direction' : 'Жизненный путь')), 
+        desc: (lang === 'tr' ? 'Kariyer hedeflerin, zirven ve toplumdaki kalıcı izin.' : (lang === 'en' ? 'Your career pinnacle, aspirations, and worldly legacy.' : 'Вершина карьеры и призвание.')), 
+        sign: mcSignName, 
+        glyph: '⯬' 
       },
       love: {
         title: (lang === 'tr' ? 'Gönül & Aşk Falın' : (lang === 'en' ? 'Love & Heart Fortune' : 'Любовный гороскоп и судьба')),
@@ -2555,8 +2584,8 @@
     };
 
     // LunarisDB varsa otomatik kaydet
-    if (typeof LunarisDB !== 'undefined' && LunarisDB.saveNatalProfile) {
-      LunarisDB.saveNatalProfile(result).catch(function(){});
+    if (typeof window !== 'undefined' && window.LunarisAstroDB && window.LunarisAstroDB.saveNatalProfile) {
+      window.LunarisAstroDB.saveNatalProfile(result).catch(function(){});
     }
 
     return result;
@@ -3229,8 +3258,9 @@
     };
 
     // Önbelleğe kaydet (LunarisDB)
-    if (typeof LunarisDB !== 'undefined' && LunarisDB.saveEphemerisCache) {
-      LunarisDB.saveEphemerisCache(tk, {
+    if (typeof window !== 'undefined' && window.LunarisAstroDB && window.LunarisAstroDB.saveEphemerisCache) {
+      /* "ml_" öneki: astro-db günlük gökyüzü kaydı da aynı tarih anahtarını kullanıyor */
+      window.LunarisAstroDB.saveEphemerisCache("ml_" + tk, {
         positions: transits.positions,
         configurations: configurations,
         attention: astroAttention
@@ -4436,6 +4466,7 @@
     if (!spread || spread.length < 3) return null;
     lang = (lang === 'en' || lang === 'ru') ? lang : 'tr';
     var now = (options && options.date) ? options.date : new Date();
+    var focusTopic = (options && options.focusTopic) ? options.focusTopic : 'general';
 
     // Kart key'lerini çözümle
     var k0 = typeof spread[0] === 'string' ? spread[0] : (spread[0].key || 'fool');
@@ -4473,19 +4504,36 @@
 
     // 3. Gerçek Gökyüzü Element Dağılımı (Transit Element Balance)
     var skyElemWeights = { fire: 0, earth: 0, air: 0, water: 0 };
-    var planetSkyWeights = { sun: 2.5, moon: 2.5, mercury: 1.5, venus: 1.5, mars: 1.8, jupiter: 1.2, saturn: 1.2 };
-    Object.keys(planetSkyWeights).forEach(function(pKey) {
-      var pSign = lonToSign(positions[pKey] || 0);
-      var pElem = SIGN_ELEMENTS[pSign] || 'fire';
-      skyElemWeights[pElem] += planetSkyWeights[pKey];
-    });
     var totalSkyWeight = 12.2;
-    var skyElemVec = [
-      skyElemWeights.fire / totalSkyWeight,
-      skyElemWeights.earth / totalSkyWeight,
-      skyElemWeights.air / totalSkyWeight,
-      skyElemWeights.water / totalSkyWeight
-    ];
+    var skyElemVec = [];
+
+    if (_liveCelestialData && _liveCelestialData.elementBalance) {
+      skyElemWeights = {
+        fire: ((_liveCelestialData.elementBalance.fire || 0) / 100) * totalSkyWeight,
+        earth: ((_liveCelestialData.elementBalance.earth || 0) / 100) * totalSkyWeight,
+        air: ((_liveCelestialData.elementBalance.air || 0) / 100) * totalSkyWeight,
+        water: ((_liveCelestialData.elementBalance.water || 0) / 100) * totalSkyWeight
+      };
+      skyElemVec = [
+        (_liveCelestialData.elementBalance.fire || 0) / 100,
+        (_liveCelestialData.elementBalance.earth || 0) / 100,
+        (_liveCelestialData.elementBalance.air || 0) / 100,
+        (_liveCelestialData.elementBalance.water || 0) / 100
+      ];
+    } else {
+      var planetSkyWeights = { sun: 2.5, moon: 2.5, mercury: 1.5, venus: 1.5, mars: 1.8, jupiter: 1.2, saturn: 1.2 };
+      Object.keys(planetSkyWeights).forEach(function(pKey) {
+        var pSign = lonToSign(positions[pKey] || 0);
+        var pElem = SIGN_ELEMENTS[pSign] || 'fire';
+        skyElemWeights[pElem] += planetSkyWeights[pKey];
+      });
+      skyElemVec = [
+        skyElemWeights.fire / totalSkyWeight,
+        skyElemWeights.earth / totalSkyWeight,
+        skyElemWeights.air / totalSkyWeight,
+        skyElemWeights.water / totalSkyWeight
+      ];
+    }
 
     // Açılımdaki Element Ağırlıkları
     var cardSpreadElem = { fire: 0, earth: 0, air: 0, water: 0 };
@@ -4560,19 +4608,40 @@
       rawResonance = (neuralSim * 0.35) + (astroScore * 0.30) + (elemSim * 0.20) + (hourScore * 0.15);
     }
 
-    // Gerçek dağılım (35% - 98% arası dinamik ve gerçekçi aralık)
+    // Gerçek dağılım (38% - 98% arası dinamik ve gerçekçi aralık)
     var resonanceScore = Math.min(98, Math.max(38, Math.round(rawResonance * 100)));
 
-    var resonanceLevels = {
-      tr: resonanceScore >= 88 ? 'olağanüstü yüksek' : (resonanceScore >= 75 ? 'oldukça güçlü ve net' : (resonanceScore >= 60 ? 'dengeli ve yapıcı' : 'içsel odaklanma gerektiren')),
-      en: resonanceScore >= 88 ? 'exceptionally high' : (resonanceScore >= 75 ? 'powerfully aligned' : (resonanceScore >= 60 ? 'balanced and constructive' : 'introspective')),
-      ru: resonanceScore >= 88 ? 'исключительно высокой' : (resonanceScore >= 75 ? 'очень мощной и ясной' : (resonanceScore >= 60 ? 'сбалансированной и гармоничной' : 'требующей концентрации'))
+    var resonanceTitles = resonanceScore >= 84
+      ? { tr: '✨ Çok Güçlü & Akıcı Uyum', en: '✨ Deep & Radiant Harmony', ru: '✨ Очень Сильное Созвучие' }
+      : (resonanceScore >= 70
+        ? { tr: '🌙 Berrak & Sezgisel Akış', en: '🌙 Clear Intuitive Flow', ru: '🌙 Ясный Интуитивный Поток' }
+        : (resonanceScore >= 58
+          ? { tr: '🌿 Dengeli & Sakin Enerji', en: '🌿 Balanced & Gentle Energy', ru: '🌿 Спокойный Баланс' }
+          : { tr: '🕯️ İçsel Dönüşüm & Sabır', en: '🕯️ Inner Reflection & Patience', ru: '🕯️ Внутреннее Осмысление' }));
+
+    var mlPersonalBadge = (_modelInfo && _modelInfo.source === 'personal')
+      ? { tr: '🧠 Senin Tercihlerinle Öğrendi', en: '🧠 Tuned to Your Intuition', ru: '🧠 Настроено под тебя' }
+      : { tr: '✨ Akıllı Sezgi Motoru (ML)', en: '✨ Adaptive Intuitive Engine (ML)', ru: '✨ Умный Синтез (ML)' };
+
+    var topDimIdx = 0;
+    for (var di = 1; di < spreadVec.length; di++) {
+      if (spreadVec[di] > spreadVec[topDimIdx]) topDimIdx = di;
+    }
+    var dimThemes = {
+      tr: ['enerji ve cesaret', 'iç huzur ve güven', 'yenilik ve keşif', 'netlik ve düzen', 'samimi paylaşım', 'güçlü sezgi', 'kararlılık ve irade', 'duygusal derinlik'],
+      en: ['energy and courage', 'inner peace and trust', 'renewal and discovery', 'clarity and balance', 'warm connection', 'deep intuition', 'quiet determination', 'emotional depth'],
+      ru: ['энергии и смелости', 'внутреннего покоя', 'обновления и открытий', 'ясности и порядка', 'искреннего тепла', 'сильной интуиции', 'решительности и воли', 'глубины чувств']
     };
 
+    var n0Init = c0.name[lang] || c0.name.tr;
+    var n1Init = c1.name[lang] || c1.name.tr;
+    var n2Init = c2.name[lang] || c2.name.tr;
+    var themeWord = (dimThemes[lang] || dimThemes.tr)[topDimIdx] || dimThemes.tr[0];
+
     var resonanceExplanation = {
-      tr: "Kozmik Uyum & Akış (%" + resonanceScore + "); seçtiğin 3 kartın (" + c0.icon + " " + c1.icon + " " + c2.icon + "), şu anki " + pHourName + " saati ve " + moonName + " enerjisiyle " + resonanceLevels.tr + " bir uyum içinde titreştiğini fısıldıyor.",
-      en: "Cosmic Flow & Alignment (" + resonanceScore + "%); reveals that your 3 cards (" + c0.icon + " " + c1.icon + " " + c2.icon + ") vibrate in " + resonanceLevels.en + " harmony with today's " + pHourName + " hour and " + moonName + " phase.",
-      ru: "Космическая гармония (" + resonanceScore + "%); показывает, что 3 карты (" + c0.icon + " " + c1.icon + " " + c2.icon + ") вибрируют в " + resonanceLevels.ru + " гармонии с текущим часом (" + pHourName + ") и фазой Луны (" + moonName + ")."
+      tr: "Seçtiğin üç kart (" + c0.icon + " " + n0Init + " → " + c1.icon + " " + n1Init + " → " + c2.icon + " " + n2Init + "), bugün hayatında " + themeWord + " temasının öne çıktığını gösteriyor. Öğrenen yorum motoru, bu üç kartın birbirini tamamlayan sıcak bir akış oluşturduğunu söylüyor.",
+      en: "Your three cards (" + c0.icon + " " + n0Init + " → " + c1.icon + " " + n1Init + " → " + c2.icon + " " + n2Init + ") highlight " + themeWord + " in your life today. Our adaptive learning engine sees these three symbols weaving together into a clear, supportive story.",
+      ru: "Три твои карты (" + c0.icon + " " + n0Init + " → " + c1.icon + " " + n1Init + " → " + c2.icon + " " + n2Init + ") показывают, что сегодня на первом плане тема " + themeWord + ". Обучающаяся модель видит здесь цельный и поддерживающий поток."
     };
 
     // 8. MLP Sinir Ağı İleri Yayılımı & Kategori Dağılımı (v3.0 Multi-Factor Model)
@@ -4614,12 +4683,19 @@
       money:  calcCatScore(4, 'money', (jupiterDignity * 0.5 + venusDignity * 0.3 + (calcDignityScore('mercury', lonToSign(positions.mercury || 0))) * 0.2))
     };
 
-    // 9. Element Simyası Hesabı (Pozisyonel Ağırlıklı: %20 Geçmiş, %35 Şimdi, %45 Gelecek)
+    // 9. Element Simyası Hesabı (Açılım %60 + Canlı Gökyüzü Element Dengesi %40)
+    var liveElemState = (_liveCelestialData && _liveCelestialData.elementBalance) ? _liveCelestialData.elementBalance : {
+      fire: Math.round((skyElemWeights.fire / (totalSkyWeight || 1)) * 100),
+      earth: Math.round((skyElemWeights.earth / (totalSkyWeight || 1)) * 100),
+      air: Math.round((skyElemWeights.air / (totalSkyWeight || 1)) * 100),
+      water: Math.round((skyElemWeights.water / (totalSkyWeight || 1)) * 100)
+    };
+
     var elemPct = {
-      fire:  Math.round(cardSpreadElem.fire * 100),
-      water: Math.round(cardSpreadElem.water * 100),
-      air:   Math.round(cardSpreadElem.air * 100),
-      earth: Math.round(cardSpreadElem.earth * 100)
+      fire:  Math.round(cardSpreadElem.fire * 60 + (liveElemState.fire || 0) * 0.40),
+      water: Math.round(cardSpreadElem.water * 60 + (liveElemState.water || 0) * 0.40),
+      air:   Math.round(cardSpreadElem.air * 60 + (liveElemState.air || 0) * 0.40),
+      earth: Math.round(cardSpreadElem.earth * 60 + (liveElemState.earth || 0) * 0.40)
     };
 
     // Toplamın tam 100 olduğundan emin ol
@@ -4635,24 +4711,24 @@
 
     var alchemyDescriptions = {
       fire: {
-        tr: '🔥 Ateş Enerjisi Yoğun: İçinde kıpır kıpır bir cesaret ve hareket isteği var. Adım atmak için harika bir gün, sadece her şeyi aynı anda tüketmemeye dikkat et.',
-        en: '🔥 Fire Energy Peaks: Passion, warmth, and courageous momentum are rising. Step forward boldly, but don’t burn out.',
-        ru: '🔥 Огненная Энергия: Смелость, энтузиазм и готовность действовать ведут тебя вперёд.'
+        tr: '🔥 Ateş Enerjisi Ön Planda: İçinde kıpır kıpır bir heves, cesaret ve harekete geçme isteği var. Aklındaki bir adımı başlatmak için harika bir gün; sadece enerjini tek bir şeye odakla.',
+        en: '🔥 Warm & Active Mood: Courage, enthusiasm, and a spark to get things moving are strong today. Pick one meaningful step and let your natural drive carry you.',
+        ru: '🔥 Энергия действия: В тебе просыпаются смелость, тепло и желание двигаться вперёд. Выбери один важный шаг и действуй уверенно.'
       },
       water: {
-        tr: '💧 Su Enerjisi Yoğun: Kalbin ve hislerin bugün çok derin sularda yüzüyor. Sezgilerin sana doğruyu fısıldıyor; kalabalığın gürültüsünü kısıp iç sesine kulak ver.',
-        en: '💧 Water Energy Deepens: Intuition and emotional healing take center stage. Listen to your heart over noisy logic.',
-        ru: '💧 Водная Энергия: Интуиция и исцеление ведут тебя; доверься глубоким чувствам.'
+        tr: '💧 Duygusal ve Sezgisel Bir Gün: Bugün kalbin her zamankinden daha hassas ve açık. İçinden geçen hislere güven; bazen en doğru yanıt düşünerek değil, hissederek gelir.',
+        en: '💧 Heart-Led & Intuitive Mood: Your feelings and empathy are especially tuned in today. Slow down, listen to your gut, and trust quiet inner clarity.',
+        ru: '💧 Глубина чувств: Сегодня сердце и интуиция слышат тоньше обычного. Прислушайся к внутреннему голосу и береги душевный покой.'
       },
       air: {
-        tr: '💨 Hava Enerjisi Yoğun: Zihninde taze bir rüzgar esiyor, düşüncelerin berraklaşıyor. Yeni fikirler ve dürüst sohbetler için zihnine alan tanı.',
-        en: '💨 Air Energy Clears: Mental clarity and fresh inspiration arrive. Give yourself breathing room for honest insights.',
-        ru: '💨 Воздушная Энергия: Ясность мысли и свежие идеи озаряют твоё восприятие.'
+        tr: '💨 Berrak Zihin ve İletişim: Düşüncelerin toparlanıyor, olaylara daha ferah bir gözle bakıyorsun. Güzel sohbetler, yeni fikirler ve içini rahatlatan konuşmalar için uygun bir gün.',
+        en: '💨 Clear Mind & Fresh Ideas: Your thoughts are light and open today, making it easier to see answers clearly. Great for honest talks and creative breakthroughs.',
+        ru: '💨 Ясность и свежие идеи: Мысли становятся лёгкими и чёткими. Отличный день для искренних разговоров, новых планов и свежего взгляда.'
       },
       earth: {
-        tr: '🌿 Toprak Enerjisi Yoğun: Kendini güvende ve sağlam hissetme arzusu ön planda. Yavaşla, toprağa bas ve sabırla ektiğin niyetlerin kök salmasına izin ver.',
-        en: '🌿 Earth Energy Grounds: Stability, patience, and tangible peace are active. Slow down and let roots take hold.',
-        ru: '🌿 Земная Энергия: Спокойствие, терпение и надёжная опора помогают обрести уверенность.'
+        tr: '🌿 Sakinlik ve Güven Arayışı: Bugün ayakların yere sağlam bassın istiyorsun. Acele etmeden, küçük ama kalıcı adımlar atmak sana çok iyi gelecek.',
+        en: '🌿 Calm & Grounded Mood: Comfort, patience, and steady progress feel best today. Take things one calm step at a time and enjoy simple stability.',
+        ru: '🌿 Спокойствие и опора: Сегодня хочется уюта, тишины и уверенности под ногами. Не торопись — маленькие верные шаги принесут больше всего радости.'
       }
     };
 
@@ -4690,47 +4766,120 @@
     var coreWhisperText = wList[wIdx];
 
     var sectionLabels = {
-      past:    { tr: 'Geçmiş (Nereden Geliyorsun)',   en: "Where You've Been (Past)",    ru: 'Прошлое (Откуда ты идёшь)'      },
-      present: { tr: 'Şimdi (Şu Anki Enerjin)',       en: "Where You Are (Present)",     ru: 'Настоящее (Где ты сейчас)'      },
-      future:  { tr: 'Gelecek (Seni Bekleyen Yol)',   en: "Where You're Heading (Future)", ru: 'Будущее (Твой путь)'          }
+      past:    { tr: '1. Geçmişin İzi',    en: '1. Echo of the Past',     ru: '1. След прошлого'  },
+      present: { tr: '2. Şu Anki Kalbin',  en: '2. Your Heart Right Now', ru: '2. Сердце сейчас'  },
+      future:  { tr: '3. Önündeki Yol',    en: '3. The Path Ahead',       ru: '3. Путь впереди'   }
     };
     var lbl = function(k) { return sectionLabels[k][lang] || sectionLabels[k].tr; };
 
-    var presentSuffix = {
-      tr: "Gökyüzündeki **" + pHourName + " saati** ve **" + moonName + "** bu dönüşümü şefkatle destekliyor.",
-      en: "Today's **" + pHourName + " hour** and **" + moonName + "** gently support this transition.",
-      ru: "Текущий **час " + pHourName + "** и **" + moonName + "** мягко поддерживают эту трансформацию."
+    var arch0 = (c0.archetype && (c0.archetype[lang] || c0.archetype.tr)) || n0;
+    var arch0Lower = lang === 'tr' ? arch0.toLocaleLowerCase('tr') : arch0.toLowerCase();
+    var pastBridge = {
+      tr: " Oradan kazandığın «" + arch0Lower + "» gücü, seni bugünkü " + n1 + " dönemecine hazırladı.",
+      en: " That lesson of " + arch0Lower + " prepared your heart for today's " + n1 + " energy.",
+      ru: " Этот опыт подготовил твоё сердце к сегодняшней энергии карты «" + n1 + "»."
     };
+    var presentBridge = {
+      tr: " Şu anki bu duruşun, " + n2 + " kartının müjdelediği kapıyı aralamanın anahtarı.",
+      en: " Embracing this present moment is the exact key that unlocks the promise of " + n2 + ".",
+      ru: " Принятие этого момента — ключ к тому, что открывает карта «" + n2 + "»."
+    };
+
+    var pastFull = p0 + (pastBridge[lang] || pastBridge.tr);
+    var presentFull = p1 + (presentBridge[lang] || presentBridge.tr);
+    var futureFull = p2;
 
     var headerWhisper = {
       tr: "🌙 **Günün Fısıltısı (Ana Mesaj):**",
       en: "🌙 **Today's Whisper (Core Message):**",
       ru: "🌙 **Шёпот дня (Главное послание):**"
     };
-    var headerJourney = {
-      tr: "🛤️ **Kozmik Yolculuğun (Üç Kartın Hikayesi)**",
-      en: "🛤️ **Your Cosmic Journey (Story of Three Cards)**",
-      ru: "🛤️ **Твоё космическое путешествие (История трёх карт)**"
-    };
 
     var synthesisText =
       (headerWhisper[lang] || headerWhisper.tr) + " *" + coreWhisperText + "*\n\n" +
-      (headerJourney[lang] || headerJourney.tr) + "\n\n" +
-      "✦ **" + lbl('past')    + " (" + c0.icon + " " + n0 + "):** " + p0 + "\n\n" +
-      "✦ **" + lbl('present') + " (" + c1.icon + " " + n1 + "):** " + p1 + " " +
-      (presentSuffix[lang] || presentSuffix.tr) + "\n\n" +
-      "✦ **" + lbl('future')  + " (" + c2.icon + " " + n2 + "):** " + p2;
+      "✦ **" + lbl('past')    + " — " + c0.icon + " " + n0 + ":** " + pastFull + "\n\n" +
+      "✦ **" + lbl('present') + " — " + c1.icon + " " + n1 + ":** " + presentFull + "\n\n" +
+      "✦ **" + lbl('future')  + " — " + c2.icon + " " + n2 + ":** " + futureFull;
+
+    var liveMoonPhaseText = (_liveCelestialData && _liveCelestialData.moon && _liveCelestialData.moon.phaseName)
+      ? _liveCelestialData.moon.phaseName
+      : moonName;
+    if (lang === 'tr' && _liveCelestialData && _liveCelestialData.moon && _liveCelestialData.moon.phaseNameTr) {
+      liveMoonPhaseText = _liveCelestialData.moon.phaseNameTr;
+    }
+    var phaseProbe = (String(liveMoonPhaseText) + ' ' + String(moonName)).toLowerCase();
+    var phaseKind = /dolunay|full|полнолун/.test(phaseProbe)
+      ? 'full'
+      : (/küçülen|son dördün|azalan|balsamik|waning|last quarter|third quarter|убывающ|последняя четверть/.test(phaseProbe) ? 'waning' : 'waxing');
+
+    var moonTips = {
+      waxing: {
+        tr: "🌙 Gökyüzü şu an <strong>" + liveMoonPhaseText + "</strong> döneminde; kalbindeki niyetleri büyütmek ve yeni adımlara cesaret etmek için taze bir destek sunuyor. Bugün küçük de olsa ileriye dönük bir niyet seçip ona alan aç.",
+        en: "🌙 The Moon is currently in the <strong>" + liveMoonPhaseText + "</strong> phase, gently nurturing fresh starts and growing ideas. Pick one small positive step today and give it room to bloom.",
+        ru: "🌙 Сейчас Луна в фазе <strong>«" + liveMoonPhaseText + "»</strong> — время мягкого роста, свежих намерений и первых шагов. Выбери сегодня одно доброе начинание и удели ему внимание."
+      },
+      full: {
+        tr: "🌕 Gökyüzü <strong>" + liveMoonPhaseText + "</strong> ışığıyla dolu; duygular ve farkındalıklar daha net görünür hale geliyor. Bugün kalbini yoran şeyleri fark edip kendine şefkatle biraz nefes alanı tanı.",
+        en: "🌕 The sky glows with the <strong>" + liveMoonPhaseText + "</strong>, bringing feelings and truths clearly to the surface. Take a gentle breath today and honor what your heart is showing you.",
+        ru: "🌕 Небо наполнено светом фазы <strong>«" + liveMoonPhaseText + "»</strong>, делая чувства и ответы особенно ясными. Подари себе немного тишины и бережно прими свои осознания."
+      },
+      waning: {
+        tr: "🌘 Gökyüzü <strong>" + liveMoonPhaseText + "</strong> döneminde; zihnini ve kalbini yoran fazlalıkları usulca bırakma zamanı. Bugün kendini zorlamak yerine dinlenmeye, sadeleşmeye ve yarım kalanları huzurla tamamlamaya odaklan.",
+        en: "🌘 The Moon is in the <strong>" + liveMoonPhaseText + "</strong> phase, a calming time to release stress and tie up loose ends. Ease off the pressure today and protect your peace.",
+        ru: "🌘 Сейчас фаза <strong>«" + liveMoonPhaseText + "»</strong> — спокойное время для отдыха и освобождения от лишних тревог. Не перегружай себя сегодня и заверши то, что просит покоя."
+      }
+    };
 
     var celestialImpact = {
-      tr: "Şu anki **" + pHourName + " saati** ve **" + moonName + "** enerjisi, kartlarının mesajını gökyüzünün şefkatiyle sarmalıyor.",
-      en: "The current **" + pHourName + " hour** and **" + moonName + "** gently embrace your cards with cosmic warmth.",
-      ru: "Текущий **час " + pHourName + "** и **" + moonName + "** мягко окутывают послание карт теплом вселенной."
+      tr: moonTips[phaseKind].tr,
+      en: moonTips[phaseKind].en,
+      ru: moonTips[phaseKind].ru
     };
 
     // 11. Kozmik Rehberlik (Öneri ve Tatlı Uyarı)
     var highestCat = Object.keys(energyScores).reduce(function(a, b) {
       return energyScores[a] > energyScores[b] ? a : b;
     });
+
+    var resolvedTopic = focusTopic === 'healing' ? 'health'
+      : (focusTopic === 'love' || focusTopic === 'career' || focusTopic === 'health' || focusTopic === 'money'
+        ? focusTopic : highestCat);
+
+    var conclusionTopics = {
+      love: {
+        tr: n0 + " ile yaşadığın deneyim kalbini olgunlaştırdı; şimdi " + n1 + " sana kendine dürüst olma ve yüreğini yumuşatma cesareti veriyor. " + n2 + " kartının ışığında, gereksiz savunmaları bıraktığında sevginin ve samimi bağların çok daha doğal aktığını göreceksin.",
+        en: "Your experience with " + n0 + " deepened your heart, and now " + n1 + " invites emotional honesty and warmth. Under the light of " + n2 + ", letting down unnecessary walls opens space for genuine affection.",
+        ru: "Опыт карты «" + n0 + "» сделал твоё сердце глубже, а сейчас «" + n1 + "» дарит смелость быть искренней в чувствах. В свете «" + n2 + "» доверие и тепло придут естественно, если не закрываться от близости."
+      },
+      career: {
+        tr: n0 + " döneminde attığın temeller bugün " + n1 + " sayesinde netleşmeye başlıyor; artık ne istediğini daha berrak görüyorsun. Önündeki " + n2 + " enerjisiyle kendi emeğine güvenir ve tek bir önceliğe odaklanırsan kalıcı bir ilerleme yakalayacaksın.",
+        en: "The groundwork laid under " + n0 + " is coming into clear focus through " + n1 + " today. Guided by " + n2 + ", trusting your craft and staying steady on one priority brings lasting momentum.",
+        ru: "Фундамент, заложенный картой «" + n0 + "», сегодня обретает ясность через «" + n1 + "». С энергией «" + n2 + "» верность своему делу и спокойный фокус принесут заметный успех."
+      },
+      health: {
+        tr: n0 + " sonrası ruhunun biraz soluklanmaya ihtiyacı vardı; bugün " + n1 + " sana zihnindeki gürültüyü kısıp kendi içine dönmeni fısıldıyor. " + n2 + " kartı ise kalbini yoran beklentileri bıraktıkça gerçek iç huzurun kendiliğinden yerine oturacağını müjdeliyor.",
+        en: "After the cycle of " + n0 + ", your spirit asked for gentler air; today " + n1 + " invites you to quiet the noise and breathe deeply. Ahead, " + n2 + " promises calm restoration as soon as you release heavy pressure.",
+        ru: "После этапа «" + n0 + "» душе понадобилась передышка, и «" + n1 + "» мягко просит снизить внутренний шум. Карта «" + n2 + "» обещает глубокое умиротворение, как только ты отпустишь лишнее напряжение."
+      },
+      money: {
+        tr: n0 + " sürecinden getirdiğin ölçülü bakış, " + n1 + " ile birleşerek maddi düzenin ve bereketin konusunda yeni bir denge kurmanı sağlıyor. Önündeki " + n2 + " işareti, acele kararlar yerine sabırlı ve değerine inanan adımların sana kalıcı kazanç getireceğini söylüyor.",
+        en: "The wisdom carried from " + n0 + " blends with " + n1 + " to ground your sense of stability and worth. With " + n2 + " shining ahead, patient and confident choices will grow steady abundance.",
+        ru: "Умеренность карты «" + n0 + "» соединяется с «" + n1 + "», помогая навести спокойный порядок в делах и ресурсах. Знак «" + n2 + "» говорит, что терпеливые и уверенные шаги принесут прочный достаток."
+      },
+      luck: {
+        tr: n0 + " ile başlayan yolculuğun bugün " + n1 + " kapısından geçerken hayatına beklenmedik güzellikler çağırıyor. " + n2 + " kartının rehberliğinde küçük tesadüflere açık ol; doğru zamanda doğru yerde olduğunu hissedeceksin.",
+        en: "Your journey from " + n0 + " moves through the doorway of " + n1 + " and invites welcome surprises into your day. Guided by " + n2 + ", stay open to gentle synchronicities aligning in your favor.",
+        ru: "Путь от «" + n0 + "» проходит сегодня через врата «" + n1 + "», приглашая в жизнь приятные перемены. С картой «" + n2 + "» оставайся открытым к добрым совпадениям — они ведут верно."
+      }
+    };
+    var conclusionTopicSet = conclusionTopics[resolvedTopic] || conclusionTopics.luck;
+    var conclusionBodyText = conclusionTopicSet[lang] || conclusionTopicSet.tr;
+    var conclusionHeaderMap = {
+      tr: '✨ Kartların Sana Ortak Cevabı',
+      en: '✨ What the Cards Tell You Together',
+      ru: '✨ Общий ответ карт для тебя'
+    };
+    synthesisText += "\n\n**" + (conclusionHeaderMap[lang] || conclusionHeaderMap.tr) + ":** " + conclusionBodyText;
 
     var actionDirectives = {
       love: {
@@ -4768,6 +4917,42 @@
     var mantraList = TAROT_MANTRAS[lang] || TAROT_MANTRAS.tr;
     var mantra = mantraList[hashVal % mantraList.length];
 
+    var elemLabelWords = {
+      strong:   { tr: 'Baskın',  en: 'Strong',   ru: 'Сильно'  },
+      balanced: { tr: 'Dengeli', en: 'Balanced', ru: 'В норме' },
+      gentle:   { tr: 'Hafif',   en: 'Gentle',   ru: 'Мягко'   },
+      calm:     { tr: 'Sakin',   en: 'Calm',     ru: 'Тихо'    }
+    };
+    var pickElemLabel = function(pct) {
+      var key = pct >= 36 ? 'strong' : (pct >= 22 ? 'balanced' : (pct >= 12 ? 'gentle' : 'calm'));
+      return elemLabelWords[key][lang] || elemLabelWords[key].tr;
+    };
+    var elementLabels = {
+      fire:  pickElemLabel(elemPct.fire),
+      water: pickElemLabel(elemPct.water),
+      air:   pickElemLabel(elemPct.air),
+      earth: pickElemLabel(elemPct.earth)
+    };
+
+    var catLabelWords = {
+      shining:  { tr: '✦ Parlıyor',  en: '✦ Shining',  ru: '✦ Ярко'     },
+      flowing:  { tr: 'Açık Akış',   en: 'Flowing',    ru: 'Открыто'    },
+      balanced: { tr: 'Dengeli',     en: 'Balanced',   ru: 'Ровно'      },
+      restful:  { tr: 'Dinlenme',    en: 'Restful',    ru: 'Спокойно'   }
+    };
+    var pickCatLabel = function(cat, score) {
+      var key = (cat === highestCat || score >= 72) ? 'shining'
+        : (score >= 60 ? 'flowing' : (score >= 50 ? 'balanced' : 'restful'));
+      return catLabelWords[key][lang] || catLabelWords[key].tr;
+    };
+    var categoryLabels = {
+      love:   pickCatLabel('love',   energyScores.love),
+      career: pickCatLabel('career', energyScores.career),
+      luck:   pickCatLabel('luck',   energyScores.luck),
+      health: pickCatLabel('health', energyScores.health),
+      money:  pickCatLabel('money',  energyScores.money)
+    };
+
     return {
       cards: [
         { key: k0, num: c0.num, icon: c0.icon, name: n0, archetype: c0.archetype[lang] || c0.archetype.tr, element: c0.element, ruler: c0.ruler },
@@ -4775,8 +4960,23 @@
         { key: k2, num: c2.num, icon: c2.icon, name: n2, archetype: c2.archetype[lang] || c2.archetype.tr, element: c2.element, ruler: c2.ruler }
       ],
       coreWhisper: coreWhisperText,
+      storyChapters: {
+        whisper: coreWhisperText,
+        pastTitle: lbl('past') + ' — ' + c0.icon + ' ' + n0,
+        pastBody: pastFull,
+        presentTitle: lbl('present') + ' — ' + c1.icon + ' ' + n1,
+        presentBody: presentFull,
+        futureTitle: lbl('future') + ' — ' + c2.icon + ' ' + n2,
+        futureBody: futureFull,
+        conclusionTitle: conclusionHeaderMap[lang] || conclusionHeaderMap.tr,
+        conclusionBody: conclusionBodyText
+      },
       resonanceScore: resonanceScore,
+      resonanceTitle: resonanceTitles[lang] || resonanceTitles.tr,
+      mlPersonalBadge: mlPersonalBadge[lang] || mlPersonalBadge.tr,
       resonanceExplanation: resonanceExplanation[lang],
+      elementLabels: elementLabels,
+      categoryLabels: categoryLabels,
       dominantElement: dominantElem,
       elementPct: elemPct,
       alchemyDescription: alchemyDescriptions[dominantElem][lang],
@@ -5107,8 +5307,8 @@
         if (typeof localStorage !== 'undefined') {
           localStorage.setItem('lunaris_personal_weights', JSON.stringify(_personalWeights));
         }
-        if (typeof LunarisDB !== 'undefined' && LunarisDB.savePersonalWeights) {
-          LunarisDB.savePersonalWeights(_personalWeights);
+        if (typeof window !== 'undefined' && window.LunarisAstroDB && window.LunarisAstroDB.savePersonalWeights) {
+          window.LunarisAstroDB.savePersonalWeights(_personalWeights);
         }
       } catch(e) {}
 
@@ -5161,6 +5361,10 @@
 
     /** Multi-Head Astro-Attention */
     calculateAstroAttention: calculateAstroAttention,
+
+    /** Canlı Gökyüzü ve Gerçek Zamanlı API Entegrasyonu */
+    setLiveCelestialData: setLiveCelestialData,
+    getLiveCelestialData: getLiveCelestialData,
 
     /** Astronomik Efemeris ve Gezegen Konumları */
     calcPlanetPositions: calcPlanetPositions,

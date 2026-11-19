@@ -271,21 +271,30 @@ const UI = {
     feat3Title: "3 Dilde Kesintisiz Deneyim", feat3Desc: "Türkçe, İngilizce ve Rusça arasında tek tıkla geç, hangi dilde rahatsan o dilde fal baktır.",
     feat4Title: "Sıkıcı Değil, Esprili", feat4Desc: "Klasik kehanet dilinden sıkıldıysan doğru yerdesin, her burç için özgün ve gülümseten yorumlar burada.",
     tarotTitle: "Kartlarını Çek", tarotText: "Zihnini boşalt, aklındaki soruyu düşün ve üç kartlık açılımını gör: geçmişin, şimdin ve seni bekleyen yol.",
-    drawBtn: "Kartları Çek", redrawBtn: "Yeniden Çek", comboTitle: "Kartlarının Birleşik Yorumu",
-    tarotMlTitle: "✦ Günün Kozmik Tarot Açılımı",
-    tarotResonanceLabel: "Kozmik Uyum & Akış",
-    tarotPlanetaryImpact: "Günün Gökyüzü Havası",
-    tarotAlchemyTitle: "✨ Element Dengen (Bugünkü Ruh Halin)",
+    drawBtn: "Kartları Çek", skipLink: "İçeriğe geç", simEyebrow: "Canlı Efemeris", simTitle: "Gök Mekaniği", simText: "Gezegenlerin bu anki gerçek konumları. Zamanı ileri geri sar; retroları, açıları ve Venüs'ün gülünü kendi gözünle izle.", simViewWheel: "Zodyak Çarkı", simViewLoops: "Gezegen Dansı", simDateLabel: "Gökyüzü anı", simMoonLabel: "Ay", simRetroLabel: "Retro gezegenler", simAspectLabel: "En sıkı açılar", simSpeedLabel: "Hız", simNow: "Şimdi", simBirth: "Doğum Anım", simDateInput: "Tarihe git", simLegendConj: "Kavuşum", simLegendSoft: "Üçgen · Sekstil", simLegendHard: "Kare · Karşıt · Retro", simSource: "Konumlar Astronomy Engine ile hesaplanır: jeosantrik, tarih ekliptiği, yaklaşık 1 yay dakikası doğruluk. Klavye: Boşluk oynat, oklar ±1 gün (Shift ±30).", tarotDeckNote: "22 kartlık Büyük Arkana · Rider–Waite–Smith · düz okuma · Görseller: Pamela Colman Smith, 1909 (kamu malı)", redrawBtn: "Yeniden Çek", comboTitle: "Kartlarının Birleşik Yorumu",
+    tarotMlTitle: "✦ Üç Kartın Sana Mesajı",
+    tarotIntentPrompt: "Niyetini Seç:",
+    tarotIntentGeneral: "✨ Genel Rehberlik",
+    tarotIntentLove: "💖 Aşk & İlişkiler",
+    tarotIntentCareer: "⚡ İş & Kariyer",
+    tarotIntentHealing: "🌿 İç Huzur & Şifa",
+    tarotIntentMoney: "💰 Bolluk & Kısmet",
+    tarotDetailsToggle: "🌌 Gökyüzü, Element ve Enerji Detaylarını Gör",
+    tarotResonanceLabel: "Bugünkü Enerji Uyumu",
+    tarotPlanetaryImpact: "Günün Ay & Ruh Hali",
+    tarotAlchemyTitle: "✨ Bugünkü Ruh Halin",
     tarotAdviceTitle: "💡 Kozmik Rehberlik",
-    tarotMantraTitle: "🔮 Günün Kozmik Mantrası",
+    tarotMantraTitle: "🔮 Günün Niyet Cümlesi",
     tarotEnergyLove: "Aşk", tarotEnergyCareer: "Kariyer", tarotEnergyLuck: "Şans", tarotEnergyHealth: "Şifa & Ruh", tarotEnergyMoney: "Maddiyat",
-    elemFire: "Ateş", elemWater: "Su", elemAir: "Hava", elemEarth: "Toprak",
+    elemFire: "Ateş · Heves", elemWater: "Su · Sezgi", elemAir: "Hava · Zihin", elemEarth: "Toprak · Huzur",
     posPast: "Geçmiş", posPresent: "Şimdi", posFuture: "Gelecek",
     horoTitle: "Bugünün Burç Yorumları", horoText: "Burcunu seç, evrenin bugün senin için ne hazırladığına bak.",
     todayLabel: "Bugün", selectPrompt: "Yukarıdan burcunu seç",
     luckyNumLabel: "Şanslı Sayı", luckyColorLabel: "Şanslı Renk", energyLabel: "Enerji",
     footerText: "LUNARIS eğlence amaçlıdır, kararlarını yıldızlara değil kendi sezgine bırak.", footerCredit: "✨ ile hazırlandı",
-    navTarot: "Tarot", navHoro: "Burçlar", navCompat: "Uyum", navBlog: "Blog", navWall: "Topluluk", navScientific: "Laboratuvar",
+    navPersonal: "Benim Alanım", navTarot: "Tarot", navHoro: "Burçlar", navCompat: "Uyum", navAudio: "Frekans Terapisi", navBlog: "Blog", navWall: "Topluluk", navScientific: "Laboratuvar",
+    deepWheelTitle: "360° İnteraktif Doğum Haritası Çarkı", deepWheelSubtitle: "Zodyak burçları, Placidus ev çizgileri, gezegen yerleşimleri ve açı bağlantıları.",
+    wallPostFailed: "Fısıltın iletilemedi. Lütfen bağlantını kontrol edip tekrar dene.",
     scientificEyebrow: "✦ NASA JPL Referanslı & Hakemli Standartlar",
     scientificTitle: "🔬 Bilimsel Validasyon & Efemeris Laboratuvarı",
     scientificText: "Lunaris, astronomi hesaplamalarını ve astrolojik modelleri bilimsel yayın standartlarında test eder. NASA JPL Horizons efemeris benchmark'ı, çift-kör test protokolü ve Bayesian parametre optimizasyonu ile tam şeffaflık.",
@@ -301,8 +310,8 @@ const UI = {
     wallGateBtn: "Giriş Yap / Kayıt Ol",
     wallAuthorTag: "Kozmik Gezgin",
     wallMessagePh: "Bugün evren sana ne fısıldıyor?", wallSubmitBtn: "Paylaş", wallRefreshBtn: "Duvarı Yenile", wallLoading: "Fısıltılar yükleniyor...", wallEmpty: "Henüz kimse yazmamış, ilk fısıltıyı sen bırak.", wallLocalNote: "Mesajlar anında diğer tüm kullanıcılarla paylaşılıyor ✦", wallSyncedNote: "Mesajın tüm ziyaretçilerle paylaşılıyor ✦", wallTextRequired: "Mesajın boş olamaz.", wallLoginRequired: "Topluluk duvarında fısıltı paylaşmak için lütfen hesabına giriş yap ✨", wallCooldown: "Biraz nefes al, birazdan tekrar paylaşabilirsin.", wallJustNow: "az önce", wallMinAgo: "dk önce", wallHourAgo: "sa önce", wallDayAgo: "gün önce",
-    shareHoroWallBtn: "✨ Bugünkü Enerjimi Duvara Paylaş",
-    shareTarotWallBtn: "✨ Bugünkü Falımı Duvara Paylaş",
+    shareHoroWallBtn: "Bugünkü Enerjimi Duvara Paylaş",
+    shareTarotWallBtn: "Bugünkü Falımı Duvara Paylaş",
     coopTarotBtn: "✦ Ortak (Co-Op) Fal",
     coopModalTitle: "İki Kişilik (Co-Op) Tarot",
     coopModalSub: "Bir dostunla birlikte kart çek, kozmik rezonansınızı keşfedin.",
@@ -329,13 +338,14 @@ const UI = {
     monthJan: "Ocak", monthFeb: "Şubat", monthMar: "Mart", monthApr: "Nisan", monthMay: "Mayıs", monthJun: "Haziran", monthJul: "Temmuz", monthAug: "Ağustos", monthSep: "Eylül", monthOct: "Ekim", monthNov: "Kasım", monthDec: "Aralık",
     wdMon: "Pt", wdTue: "Sa", wdWed: "Ça", wdThu: "Pe", wdFri: "Cu", wdSat: "Ct", wdSun: "Pz",
 
-    // ML Derin Astroloji Bölümü TR
-    deepEyebrow: "Kişisel Doğum Haritası", deepTitle: "Doğum Haritası & Kozmik Rehberlik",
+    // Kişisel Doğum Haritası Bölümü TR
+    celestialEventLabel: "Göksel Olay",
+    deepEyebrow: "Kozmik Astroloji Pusulası", deepTitle: "Doğum Haritası & Kozmik Rehberlik",
     deepText: "Doğum tarihinle astrolojik DNA'nı çöz. Güneş, Ay ve Yükselen burcunun enerjilerini bir araya getirerek sana özel, anlaşılır ve sıcak bir rehberlik sunuyoruz.",
     deepBirthLabel: "Doğum Tarihin", deepHourLabel: "Doğum Saatin ve Dakikan",
     deepHourPh: "ör. 14:30", deepCalcBtn: "✦ Kozmik DNA'mı Çöz",
-    deepHourNotice: "✨ Tam doğum saatini bilmiyorsan hiç dert etme; kutucuğu işaretle, senin için Güneş tabanlı huzurlu bir harita oluşturalım.",
-    deepUnknownTime: "Doğum saatimi tam bilmiyorum (Güneş Haritası)",
+    deepHourNotice: "✨ Doğum saatini tam bilmiyorsan hiç endişelenme; geleneksel astrolojide Güneş'in doğuş anı (06:00) referans alınarak gezegen yerleşimlerin ve öz enerjin en berrak haliyle hesaplanır.",
+    deepUnknownTime: "Doğum saatimi tam bilmiyorum (Gündoğumu 06:00)",
     deepCityLabel: "Doğum Yerin (Yükselen burç için)", deepCityNone: "Seçilmedi",
     deepCityNoteText: "Şehrini seçmezsen Yükselen Burç dürüstçe Güneş burcuna eşitlenir — yükselen, doğum yeri bilinmeden doğru hesaplanamaz.",
     modeMystic: "🔮 Mistik Fal Modu",
@@ -350,12 +360,13 @@ const UI = {
     fortuneWarningTitle: "Kozmik Korunma & Nazar Notu",
     btnOpenTechnical: "📐 Detaylı Porphyry Haritasını ve Açıları İncele →",
     btnBackToMystic: "← 🔮 Mistik Fal Moduna Dön",
-    deepNatalTitle: "Natal Haritanın Üç Sütunu",
+    deepNatalTitle: "Natal Haritanın Dört Sütunu",
     deepAnglesTitle: "4 Köşe Noktası & Ana Eksenler (Dakika Hassasiyeti)",
-    deepSunLabel: "☉ Güneş (Öz Kimliğin)", deepMoonLabel: "☽ Ay (Duygusal Dünyan)", deepAscLabel: "↑ Yükselen (Dışa Enerjin)", deepMcLabel: "Tepe Noktası (MC)",
+    deepSunLabel: "☉ Güneş (Öz Kimliğin)", deepMoonLabel: "☽ Ay (Duygusal Dünyan)", deepAscLabel: "↑ Yükselen (Dışarıya Yansıttığın Enerji)", deepMcLabel: "⯬ Tepe Noktası / MC (Yaşam Yönün)",
     deepSunExplain: "Öz Kimliğin — Hayat enerjin, karakterinin kalbi ve gerçek benliğin.",
     deepMoonExplain: "Duygusal Dünyan — İç huzurun, hislerin ve bilinçaltındaki gerçek arzuların.",
     deepAscExplain: "Dışarıya Yansıttığın Enerji — İlk izlenimin, auran ve dünyayla kurduğun bağ.",
+    deepMcExplain: "Yaşam Yönün — Kariyer hedeflerin, zirven ve toplumdaki kalıcı izin.",
     deepRetroExplain: "🪐 Retro (Geri Hareket) Nedir? Gezegenin gökyüzünde geriye gidiyor gibi göründüğü, hayatın bize 'dur, nefes al ve geçmişi gözden geçir' dediği bir içsel olgunlaşma vaktidir.",
     deepHousesTitle: "Porphyry 12 Ev Sistemi & Gezegen Yerleşimleri",
     deepHousesSubtitle: "Doğum saatine ve dakikana göre hesaplanan Porphyry ev kaspları ve gök cisimlerinin dağılımı.",
@@ -363,7 +374,7 @@ const UI = {
     thPlanet: "Gezegen", thSign: "Burç", thDegree: "Kesin Derece", thHouse: "Yerleştiği Ev", thDomain: "Hayat Alanı & Anlamı",
     deepSynthesisTitle: "Kişisel Ev & Yaşam Amacı Sentezi",
     deepProfileTitle: "Kişilik Profil Radarı",
-    deepReadingTitle: "Günün Derin Doğum Haritası Rehberliği",
+    deepReadingTitle: "Günün Kozmik Derin Yorumu",
     deepCatLove: "Aşk", deepCatLuck: "Şans", deepCatCareer: "Kariyer", deepCatHealth: "Sağlık", deepCatMoney: "Para",
     deepStatsTitle: "Kozmik Anlık Durum",
     deepPlanetHourLabel: "Şu Anki Gezegen Saati",
@@ -377,7 +388,7 @@ const UI = {
     deepStrengthLabel: "Doğal Güçün", deepChallengeLabel: "Geliştirme Alanın",
     deepLuckyNum: "Bugünkü Şanslı Sayı", deepLuckyColor: "Bugünkü Şanslı Renk",
     deepEnergyScore: "Genel Enerji Skoru",
-    deepMlBadge: "ML Motoru", deepMlNote: "Bu yorum güneş burcu, ay fazı, gezegen saati, mevsim ve natal harita verilerini birleştiren bir algoritma tarafından üretilmiştir.",
+    deepMlBadge: "✦ Kozmik Efemeris", deepMlNote: "Bu yorum NASA/NOVAS efemeris konumları ve kadim yıldız matematiğiyle hazırlanmıştır.",
     deepDateRequired: "Lütfen doğum tarihini gir.",
     deepHoursLabel: "saat",
     navDeep: "Derin Analiz",
@@ -394,22 +405,48 @@ const UI = {
     
     moonRitualEyebrow: "Ay Döngüsü & Ritüel", moonRitualTitle: "Canlı Ay Evresi & Ritüel Rehberi", moonRitualText: "Ayın anlık göksel evresini, bulunduğu burcu ve titreşimini yükseltecek ruhsal ritüelleri keşfet.",
     moonPhaseCurrent: "Şu Anki Ay Fazı", moonIlluminationLabel: "Aydınlanma", moonZodiacSignLabel: "Ay Burcu", moonRitualTitleLabel: "Günün Ritüeli & Meditasyonu", moonCrystalsLabel: "Enerji Taşları", moonIncenseLabel: "Aromaterapi & Tütsü", moonNextFullLabel: "Sonraki Dolunaya Kalan",
-    mlFeedbackPrompt: "Bu yorum senin hislerinle örtüştü mü?", mlFeedbackUp: "Tam Bana Göre ✨", mlFeedbackDown: "Pek Değil", mlFeedbackThanks: "Geri bildirimin kaydedildi! Kozmik uyum güçleniyor ✨", mlBadgeLabel: "Kozmik Uyum",
+    mlFeedbackPrompt: "Bu kozmik mesaj ruhuna dokundu mu?", mlFeedbackSub: "Geri bildirimin akıllı motoru eğitir; sonraki açılımlarını zamanla sana göre kişiselleştirir.", mlFeedbackUp: "🌕 Tam Benlik", mlFeedbackDown: "🌑 Pek Hissetmedim", mlFeedbackThanks: "Kozmik fısıltın evrene ulaştı ✨", mlBadgeLabel: "Kozmik Uyum",
 
     // Deep Astro-Attention & Fenomenler TR
-    deepAstroAttentionTitle: "Yapay Zeka Astro-Attention & Astronomik Fenomenler",
+    deepAstroAttentionTitle: "✦ Göksel Odak & Astronomik Fenomenler",
     badgeCazimi: "Güneş'in Kalbinde", badgeCombust: "Yanık Gezegen", badgeOob: "Sınır Dışı", badgeNorthNode: "Kuzey Düğüm", badgeChiron: "Chiron",
-    bannerAiFocus: "Yapay Zeka Kozmik Odak:", tarotJungBadge: "🛤️ Kozmik Yolculuğun (Üç Kartın Hikayesi)",
+    bannerAiFocus: "✨ Kozmik Odak:", tarotJungBadge: "🛤️ Üç Kartın Hikayesi (Geçmiş · Şimdi · Gelecek)",
 
     // Sinastri Haritası & İkili Uyum TR
-    tabQuickCompat: "⚡ Hızlı Zodyak Uyumu", tabDeepSynastry: "🪐 Derin Sinastri Haritası (AI)",
+    tabQuickCompat: "⚡ Hızlı Zodyak Uyumu", tabDeepSynastry: "🪐 Derin Sinastri Haritası (Kozmik Uyum)",
     synP1Title: "👤 Sen", synP1QuickFill: "Profilimden Doldur", synNameLabel: "İsim / Lakap", synP1NamePh: "Adınız", synDateLabel: "Doğum Tarihi", synTimeLabel: "Doğum Saati",
     synP2Title: "💖 Partner / Arkadaş", synP2NamePh: "Partnerinizin adı", synCalcBtn: "✦ Kozmik Bağı & Sinastri Haritasını Çözümle",
-    synPowerLabel: "Güç", synCompositeSun: "☉ Kompozit Güneş:", synCompositeMoon: "☽ Kompozit Ay:", synCompositeVenus: "♀ Kompozit Venüs:", synAiSynthesisLabel: "✦ Yapay Zeka Kozmik İlişki Sentezi:",
+    synPowerLabel: "Güç", synCompositeSun: "☉ Kompozit Güneş:", synCompositeMoon: "☽ Kompozit Ay:", synCompositeVenus: "♀ Kompozit Venüs:", synAiSynthesisLabel: "✦ Kozmik İlişki Sentezi:",
     synEnterDates: "Lütfen her iki tarafın doğum tarihini girin.", synProfileImported: "Profil bilgileriniz aktarıldı ✨",
 
+    // Co-Op Tarot & Sosyal Köprü TR
+    coopTarotBtn: "👥 Arkadaşınla Ortak Açılım Yap (Co-Op Tarot)",
+    coopModalTitle: "İki Kişilik (Co-Op) Tarot",
+    coopModalSub: "Bir dostunla birlikte kart çek, kozmik rezonansınızı keşfedin.",
+    coopModalDesc: "Kendi kartını seç ve davet linkini arkadaşına yolla. O da kendi kartını seçtiğinde, hilesiz ortak kozmik sentez ikinize de aynı anda açılacak.",
+    coopStartBtn: "✦ Yeni Ortak Seans Başlat",
+    coopOrCode: "veya sana gelen bir davet kodun varsa:",
+    coopCodePh: "Seans Kodu (örn: abc123xyz)",
+    coopJoinBtn: "Katıl",
+    coopPullCardBtn: "🔮 Kartımı Çek",
+    coopInviteReady: "✦ Davet Bağlantın Hazır",
+    coopInviteHint: "Bu linki arkadaşına gönder, aynı anda falınıza bakın:",
+    coopWaitingLock: "Kartın kilitlendi! Karşı tarafın kartını çekmesi bekleniyor...",
+    coopWaitingSub: "Anti-cheat koruması devrede. İki kart da çekildiğinde ortak sentez anında açılacak.",
+    coopCloseBtn: "Kapat",
+    coopCopyBtn: "Kopyala",
+    shareHoroWallBtn: "Bugünkü Enerjimi Duvara Paylaş",
+    shareTarotWallBtn: "Bugünkü Enerjimi Duvara Paylaş",
+    wallRealAccountRequired: "Topluluk duvarında paylaşmak için lütfen Google veya E-posta ile hesabına giriş yap ✨",
+    fcmNotifLabel: "🔔 Kozmik Bildirimler:",
+    fcmNotifDesc: "Doğum haritası ve tarot açılım güncellemeleri",
+    enableNotifBtn: "Bildirimleri Aç",
+    notifActiveBadge: "✓ Aktif",
+    notifEnabledToast: "🔔 Kozmik bildirimler açıldı! Göksel eşzamanlılıklar cihazına fısıldanacak ✨",
+    notifBlockedToast: "Tarayıcı ayarlarından bildirim izni vermen gerekiyor 🔒",
+
     // Mobil Hızlı Erişim Hapları (Chips) TR
-    chipTarot: "🃏 Tarot Açılımı", chipHoro: "⭐ Günlük Burç", chipCompat: "💫 Burç Uyumu", chipTools: "🔮 Kozmik Araçlar", chipWish: "✨ Dilek Alanı", chipWall: "🌌 Topluluk Duvarı", chipBlog: "📖 Mistik Blog",
+    chipTarot: "🃏 Tarot Açılımı", chipHoro: "⭐ Günlük Burç", chipCompat: "💫 Burç Uyumu", chipAudio: "🎵 Frekans Terapisi", chipTools: "🔮 Kozmik Araçlar", chipWish: "✨ Dilek Alanı", chipWall: "🌌 Topluluk Duvarı", chipBlog: "📖 Mistik Blog",
     chipBirthMatrix: "✦ Doğum Matrisi", chipAura: "🌈 Aura Kartı", chipPendulum: "🕰️ Kozmik Sarkaç", chipOrbit: "🪐 Gezegen Yörüngesi", chipMoonRitual: "🕯️ Mistik Ritüel", chipCosmicCal: "🌌 Kozmik Takvim", chipMoonCal: "🌙 Ay Takvimi",
     preloaderQuote1: "Kozmik enerjiler yükleniyor..."
   },
@@ -473,21 +510,30 @@ const UI = {
     feat3Title: "Switch Between 3 Languages", feat3Desc: "Move between Turkish, English and Russian in one tap, and get your reading in whichever feels like home.",
     feat4Title: "Playful, Never Predictable", feat4Desc: "Tired of stiff fortune-telling clichés? Every sign gets its own witty, one-of-a-kind commentary here.",
     tarotTitle: "Draw Your Cards", tarotText: "Clear your mind, hold your question, and reveal your three-card spread: your past, present and future.",
-    drawBtn: "Draw the Cards", redrawBtn: "Draw Again", comboTitle: "Your Combined Reading",
-    tarotMlTitle: "✦ Cosmic Tarot Spread & Daily Guidance",
-    tarotResonanceLabel: "Cosmic Flow & Alignment",
-    tarotPlanetaryImpact: "Celestial Atmosphere",
-    tarotAlchemyTitle: "✨ Elemental Balance (Today's Mood)",
+    drawBtn: "Draw the Cards", skipLink: "Skip to content", simEyebrow: "Live Ephemeris", simTitle: "Celestial Mechanics", simText: "The planets where they truly are right now. Scrub time back and forth and watch retrogrades, aspects and the rose of Venus for yourself.", simViewWheel: "Zodiac Wheel", simViewLoops: "Planet Dance", simDateLabel: "Sky moment", simMoonLabel: "Moon", simRetroLabel: "Retrograde planets", simAspectLabel: "Tightest aspects", simSpeedLabel: "Speed", simNow: "Now", simBirth: "My Birth Sky", simDateInput: "Go to date", simLegendConj: "Conjunction", simLegendSoft: "Trine · Sextile", simLegendHard: "Square · Opposition · Retrograde", simSource: "Positions computed with Astronomy Engine: geocentric, ecliptic of date, about 1 arcminute accuracy. Keyboard: Space plays, arrows ±1 day (Shift ±30).", tarotDeckNote: "22-card Major Arcana · Rider–Waite–Smith · upright reading · Art: Pamela Colman Smith, 1909 (public domain)", redrawBtn: "Draw Again", comboTitle: "Your Combined Reading",
+    tarotMlTitle: "✦ What These Three Cards Tell You",
+    tarotIntentPrompt: "Choose Your Intention:",
+    tarotIntentGeneral: "✨ General Guidance",
+    tarotIntentLove: "💖 Love & Bonds",
+    tarotIntentCareer: "⚡ Work & Goals",
+    tarotIntentHealing: "🌿 Calm & Healing",
+    tarotIntentMoney: "💰 Abundance & Luck",
+    tarotDetailsToggle: "🌌 View Sky, Elements & Energy Breakdown",
+    tarotResonanceLabel: "Today's Energy Alignment",
+    tarotPlanetaryImpact: "Today's Moon & Mood",
+    tarotAlchemyTitle: "✨ Today's Inner Mood",
     tarotAdviceTitle: "💡 Cosmic Guidance",
-    tarotMantraTitle: "🔮 Cosmic Daily Mantra",
+    tarotMantraTitle: "🔮 Today's Grounding Mantra",
     tarotEnergyLove: "Love", tarotEnergyCareer: "Career", tarotEnergyLuck: "Luck", tarotEnergyHealth: "Health & Spirit", tarotEnergyMoney: "Wealth",
-    elemFire: "Fire", elemWater: "Water", elemAir: "Air", elemEarth: "Earth",
+    elemFire: "Fire · Drive", elemWater: "Water · Intuition", elemAir: "Air · Clarity", elemEarth: "Earth · Peace",
     posPast: "Past", posPresent: "Present", posFuture: "Future",
     horoTitle: "Today's Horoscope", horoText: "Pick your sign and see what the universe has planned for you today.",
     todayLabel: "Today", selectPrompt: "Choose your sign above",
     luckyNumLabel: "Lucky Number", luckyColorLabel: "Lucky Color", energyLabel: "Energy",
     footerText: "LUNARIS is for entertainment purposes, trust your own intuition more than the stars.", footerCredit: "made with ✨",
-    navTarot: "Tarot", navHoro: "Horoscope", navCompat: "Compatibility", navBlog: "Blog", navWall: "Community", navScientific: "Lab",
+    navPersonal: "My Sanctuary", navTarot: "Tarot", navHoro: "Horoscope", navCompat: "Compatibility", navAudio: "Sound Healing", navBlog: "Blog", navWall: "Community", navScientific: "Lab",
+    deepWheelTitle: "360° Interactive Natal Chart Wheel", deepWheelSubtitle: "Zodiac signs, Placidus house cusps, planetary degrees and aspect chords.",
+    wallPostFailed: "Failed to post message. Please check connection and try again.",
     scientificEyebrow: "✦ NASA JPL Referenced & Peer-Reviewed Standards",
     scientificTitle: "🔬 Scientific Validation & Ephemeris Laboratory",
     scientificText: "Lunaris tests astronomical calculations and astrological models against scientific publication standards. Full transparency with NASA JPL Horizons ephemeris benchmark, double-blind testing protocol, and Bayesian parameter optimization.",
@@ -503,8 +549,8 @@ const UI = {
     wallGateBtn: "Log In / Sign Up",
     wallAuthorTag: "Cosmic Wanderer",
     wallMessagePh: "What is the universe whispering to you today?", wallSubmitBtn: "Share", wallRefreshBtn: "Refresh Wall", wallLoading: "Loading whispers...", wallEmpty: "No one has written yet, be the first to leave a whisper.", wallLocalNote: "Messages are shared live with all visitors ✦", wallSyncedNote: "Your message is shared with every visitor ✦", wallTextRequired: "Your message can't be empty.", wallLoginRequired: "Please sign in to share on the community wall ✨", wallCooldown: "Take a breath, you can share again in a moment.", wallJustNow: "just now", wallMinAgo: "m ago", wallHourAgo: "h ago", wallDayAgo: "d ago",
-    shareHoroWallBtn: "✨ Share Today's Vibe to Wall",
-    shareTarotWallBtn: "✨ Share Today's Reading to Wall",
+    shareHoroWallBtn: "Share Today's Vibe to Wall",
+    shareTarotWallBtn: "Share Today's Reading to Wall",
     coopTarotBtn: "✦ Co-Op Reading (Dual Tarot)",
     coopModalTitle: "Two-Player (Co-Op) Tarot",
     coopModalSub: "Draw cards together with a companion and reveal your cosmic synergy.",
@@ -529,13 +575,14 @@ const UI = {
     monthJan: "January", monthFeb: "February", monthMar: "March", monthApr: "April", monthMay: "May", monthJun: "June", monthJul: "July", monthAug: "August", monthSep: "September", monthOct: "October", monthNov: "November", monthDec: "December",
     wdMon: "Mo", wdTue: "Tu", wdWed: "We", wdThu: "Th", wdFri: "Fr", wdSat: "Sa", wdSun: "Su",
 
-    // ML Deep Astrology Section EN
-    deepEyebrow: "Personal Birth Chart", deepTitle: "Birth Chart & Cosmic Guidance",
+    // Personal Birth Chart Section EN
+    celestialEventLabel: "Celestial Weather",
+    deepEyebrow: "Cosmic Astrology Compass", deepTitle: "Birth Chart & Cosmic Guidance",
     deepText: "Discover your astrological essence from your birth date. We weave together your Sun, Moon, and Rising sign energies into warm, clear, and inspiring guidance tailored just for you.",
     deepBirthLabel: "Your Birth Date", deepHourLabel: "Birth Time & Minute",
     deepHourPh: "e.g. 14:30", deepCalcBtn: "✦ Decode My Cosmic DNA",
-    deepHourNotice: "✨ If you don't know your exact birth time, no worries; check the box and we will craft a calm, Solar-based chart for you.",
-    deepUnknownTime: "I don't know my exact birth time (Solar Chart)",
+    deepHourNotice: "✨ If you don't know your exact birth time, don't worry; traditional astrology uses sunrise (06:00) as a serene baseline to reveal your planetary placements and core energy clearly.",
+    deepUnknownTime: "I don't know my exact birth time (06:00 Sunrise)",
     deepCityLabel: "Your Birth Place (for rising sign)", deepCityNone: "Not selected",
     deepCityNoteText: "Without a city, the Rising Sign honestly falls back to your Sun sign — a true ascendant cannot be computed without a birth place.",
     modeMystic: "🔮 Mystic Fortune Mode",
@@ -550,12 +597,13 @@ const UI = {
     fortuneWarningTitle: "Cosmic Protection & Watchout",
     btnOpenTechnical: "📐 View Detailed Porphyry Chart & Angles →",
     btnBackToMystic: "← 🔮 Back to Mystic Fortune Mode",
-    deepNatalTitle: "Three Pillars of Your Natal Chart",
+    deepNatalTitle: "Four Pillars of Your Natal Chart",
     deepAnglesTitle: "4 Cardinal Angles & Principal Axes (Minute Precision)",
-    deepSunLabel: "☉ Sun (Your Core Self)", deepMoonLabel: "☽ Moon (Your Inner World)", deepAscLabel: "↑ Rising (The Energy You Project)", deepMcLabel: "Midheaven (MC)",
+    deepSunLabel: "☉ Sun (Your Core Identity)", deepMoonLabel: "☽ Moon (Your Emotional World)", deepAscLabel: "↑ Rising (The Energy You Project)", deepMcLabel: "⯬ Midheaven / MC (Your Life Direction)",
     deepSunExplain: "Your Core Identity — Your vital life force, conscious character, and true self.",
-    deepMoonExplain: "Your Inner World — Your emotions, intuition, and deepest emotional needs.",
+    deepMoonExplain: "Your Emotional World — Your inner peace, emotions, and deepest intuition.",
     deepAscExplain: "The Energy You Project — Your aura, first impression, and how the world meets you.",
+    deepMcExplain: "Your Life Direction — Your career pinnacle, aspirations, and worldly legacy.",
     deepRetroExplain: "🪐 What is a Retrograde? A cosmic pause where a planet appears to move backward, inviting you to slow down, breathe, and lovingly reflect on the past.",
     deepHousesTitle: "Porphyry 12 Houses & Planetary Placements",
     deepHousesSubtitle: "Porphyry house cusps and celestial body positions calculated down to your exact birth minute.",
@@ -563,7 +611,7 @@ const UI = {
     thPlanet: "Planet", thSign: "Sign", thDegree: "Exact Degree", thHouse: "House", thDomain: "Life Area & Meaning",
     deepSynthesisTitle: "Personal House & Life Purpose Synthesis",
     deepProfileTitle: "Personality Profile Radar",
-    deepReadingTitle: "Today's Deep Birth Chart Guidance",
+    deepReadingTitle: "Today's Cosmic Deep Reading",
     deepCatLove: "Love", deepCatLuck: "Luck", deepCatCareer: "Career", deepCatHealth: "Health", deepCatMoney: "Money",
     deepStatsTitle: "Cosmic Status Right Now",
     deepPlanetHourLabel: "Current Planetary Hour",
@@ -577,7 +625,7 @@ const UI = {
     deepStrengthLabel: "Your Natural Strength", deepChallengeLabel: "Your Growth Edge",
     deepLuckyNum: "Today's Lucky Number", deepLuckyColor: "Today's Lucky Color",
     deepEnergyScore: "Overall Energy Score",
-    deepMlBadge: "ML Engine", deepMlNote: "This reading is generated by an algorithm that combines your sun sign, moon phase, planetary hour, season and natal chart data.",
+    deepMlBadge: "✦ Cosmic Ephemeris", deepMlNote: "Calculated using NASA/NOVAS ephemeris data and ancient celestial harmonics.",
     deepDateRequired: "Please enter your birth date.",
     deepHoursLabel: "hours",
     navDeep: "Deep Reading",
@@ -589,25 +637,51 @@ const UI = {
     orbitEyebrow: "Cosmic Synergy", orbitTitle: "Orbit Radar & Chemistry", orbitText: "Explore the magnetic chemistry, elemental harmony, and 4D synergy radar between two souls.", orbitSign1: "1st Person's Sign", orbitSign2: "2nd Person's Sign", orbitCalcBtn: "Calculate Orbit", orbitResonance: "Emotional Resonance", orbitMind: "Mind & Communication", orbitPassion: "Passion & Chemistry", orbitDestiny: "Destiny & Karmic Bond", orbitElementTitle: "Elemental Alchemy", orbitAdviceTitle: "Cosmic Advice",
     pendulumEyebrow: "Mystic Pendulum", pendulumTitle: "Yes / No Oracle", pendulumText: "Focus your mind, hold your question, and release the amethyst pendulum.", pendulumInputPh: "Whisper your question here...", pendulumSwingBtn: "Swing Pendulum", pendulumSwinging: "Crystal is gathering celestial vibration...", pendulumYes: "DEFINITE YES — The cosmos is with you!", pendulumNo: "NO — The energies do not align.", pendulumWait: "BE PATIENT — The timing is ripening.", pendulumAdvicePrefix: "Guidance:",
     moonRitualEyebrow: "Lunar Cycle & Ritual", moonRitualTitle: "Live Moon Phase & Ritual Guide", moonRitualText: "Explore the live Moon phase, its zodiac sign and spiritual rituals to elevate your vibration.", moonPhaseCurrent: "Current Moon Phase", moonIlluminationLabel: "Illumination", moonZodiacSignLabel: "Moon in Sign", moonRitualTitleLabel: "Daily Ritual & Meditation", moonCrystalsLabel: "Crystals & Gems", moonIncenseLabel: "Aromatherapy & Incense", moonNextFullLabel: "Next Full Moon",
-    mlFeedbackPrompt: "Does this reading resonate with you?", mlFeedbackUp: "Resonates ✨", mlFeedbackDown: "Not quite", mlFeedbackThanks: "Feedback saved! Cosmic alignment strengthens ✨", mlBadgeLabel: "Cosmic Alignment",
+    mlFeedbackPrompt: "Did this cosmic message resonate with you?", mlFeedbackSub: "Your feedback trains our adaptive ML engine to personalize future readings just for you.", mlFeedbackUp: "🌕 Resonates Deeply", mlFeedbackDown: "🌑 Didn't Resonate", mlFeedbackThanks: "Your cosmic resonance has been received ✨", mlBadgeLabel: "Cosmic Alignment",
 
     // Biorhythm EN
     bioEyebrow: "Chronobiology & Biorhythms", bioTitle: "Bio-Energy & Mental Cycles", bioBadgePending: "✦ 4D Sinusoidal Flow", bioEmptyTitle: "Biorhythm & Circadian Balance", bioEmpty: "Calculate your 23-day Physical, 28-day Emotional, 33-day Intellectual, and 38-day Intuitive wave curves based on your birth date.", bioEmptyChip: "✦ Mathematical Sinusoidal Model", bioCompositeLabel: "Composite Vitality Index", bioPhys: "Physical (23d)", bioEmot: "Emotional (28d)", bioIntel: "Intellectual (33d)", bioIntuit: "Intuitive (38d)",
 
     // Deep Astro-Attention & Phenomena EN
-    deepAstroAttentionTitle: "AI Astro-Attention & Astronomical Phenomena",
+    deepAstroAttentionTitle: "✦ Celestial Focus & Astronomical Phenomena",
     badgeCazimi: "in Heart of the Sun", badgeCombust: "Combust Planet", badgeOob: "Out-of-Bounds", badgeNorthNode: "North Node", badgeChiron: "Chiron",
-    bannerAiFocus: "AI Cosmic Focus:", tarotJungBadge: "🛤️ Your Cosmic Journey (Story of 3 Cards)",
+    bannerAiFocus: "✨ Cosmic Focus:", tarotJungBadge: "🛤️ Story of Three Cards (Past · Present · Future)",
 
     // Synastry & Compatibility EN
-    tabQuickCompat: "⚡ Quick Zodiac Harmony", tabDeepSynastry: "🪐 Deep Synastry Chart (AI)",
+    tabQuickCompat: "⚡ Quick Zodiac Harmony", tabDeepSynastry: "🪐 Deep Synastry Chart (Cosmic Harmony)",
     synP1Title: "👤 You", synP1QuickFill: "Fill from Profile", synNameLabel: "Name / Nickname", synP1NamePh: "Your name", synDateLabel: "Birth Date", synTimeLabel: "Birth Time",
     synP2Title: "💖 Partner / Friend", synP2NamePh: "Partner's name", synCalcBtn: "✦ Analyze Cosmic Bond & Synastry Chart",
-    synPowerLabel: "Power", synCompositeSun: "☉ Composite Sun:", synCompositeMoon: "☽ Composite Moon:", synCompositeVenus: "♀ Composite Venus:", synAiSynthesisLabel: "✦ AI Cosmic Relationship Synthesis:",
+    synPowerLabel: "Power", synCompositeSun: "☉ Composite Sun:", synCompositeMoon: "☽ Composite Moon:", synCompositeVenus: "♀ Composite Venus:", synAiSynthesisLabel: "✦ Cosmic Relationship Synthesis:",
     synEnterDates: "Please enter birth dates for both individuals.", synProfileImported: "Profile information imported ✨",
 
+    // Co-Op Tarot & Social Bridge EN
+    coopTarotBtn: "👥 Co-Op Tarot with a Friend",
+    coopModalTitle: "Two-Player (Co-Op) Tarot",
+    coopModalSub: "Draw cards together with a friend and reveal your combined cosmic resonance.",
+    coopModalDesc: "Pick your card and share the invite link. Once your friend draws their card, the unalterable composite synthesis unlocks for both of you simultaneously.",
+    coopStartBtn: "✦ Start New Co-Op Session",
+    coopOrCode: "or if you have an invite code:",
+    coopCodePh: "Session Code (e.g., abc123xyz)",
+    coopJoinBtn: "Join",
+    coopPullCardBtn: "🔮 Draw My Card",
+    coopInviteReady: "✦ Invite Link Ready",
+    coopInviteHint: "Send this link to your friend to read tarot together:",
+    coopWaitingLock: "Your card is locked! Waiting for your friend to draw...",
+    coopWaitingSub: "Anti-cheat active. Once both cards are chosen, mutual synthesis will unlock instantly.",
+    coopCloseBtn: "Close",
+    coopCopyBtn: "Copy",
+    shareHoroWallBtn: "Share Today's Vibe to the Wall",
+    shareTarotWallBtn: "Share Today's Vibe to the Wall",
+    wallRealAccountRequired: "Please sign in with Google or Email to share on the community wall ✨",
+    fcmNotifLabel: "🔔 Cosmic Notifications:",
+    fcmNotifDesc: "Natal chart and tarot reading updates",
+    enableNotifBtn: "Enable",
+    notifActiveBadge: "✓ Active",
+    notifEnabledToast: "🔔 Cosmic notifications enabled! Celestial alignments will reach your device ✨",
+    notifBlockedToast: "Please allow notification permission in your browser settings 🔒",
+
     // Mobile Quick Chips EN
-    chipTarot: "🃏 Tarot Reading", chipHoro: "⭐ Daily Horoscope", chipCompat: "💫 Zodiac Harmony", chipTools: "🔮 Cosmic Tools", chipWish: "✨ Wish Field", chipWall: "🌌 Community Wall", chipBlog: "📖 Mystic Blog",
+    chipTarot: "🃏 Tarot Reading", chipHoro: "⭐ Daily Horoscope", chipCompat: "💫 Zodiac Harmony", chipAudio: "🎵 Sound Sanctuary", chipTools: "🔮 Cosmic Tools", chipWish: "✨ Wish Field", chipWall: "🌌 Community Wall", chipBlog: "📖 Mystic Blog",
     chipBirthMatrix: "✦ Birth Matrix", chipAura: "🌈 Aura Card", chipPendulum: "🕰️ Cosmic Pendulum", chipOrbit: "🪐 Planetary Orbit", chipMoonRitual: "🕯️ Mystic Ritual", chipCosmicCal: "🌌 Cosmic Calendar", chipMoonCal: "🌙 Moon Calendar"
   },
   ru: {
@@ -670,21 +744,30 @@ const UI = {
     feat3Title: "Три языка без границ", feat3Desc: "Переключайся между турецким, английским и русским одним касанием — гадай на том языке, что ближе тебе.",
     feat4Title: "С юмором, а не по шаблону", feat4Desc: "Надоели скучные предсказания? Здесь у каждого знака свой характер и шутки в тему.",
     tarotTitle: "Вытяни карты", tarotText: "Успокой мысли, задай вопрос в уме — и открой расклад из трёх карт: прошлое, настоящее и будущее.",
-    drawBtn: "Вытянуть карты", redrawBtn: "Вытянуть снова", comboTitle: "Совместное толкование карт",
-    tarotMlTitle: "✦ Космический расклад Таро и послание дня",
-    tarotResonanceLabel: "Космическая гармония и поток",
-    tarotPlanetaryImpact: "Небесная атмосфера дня",
-    tarotAlchemyTitle: "✨ Баланс стихий (Твоё настроение сегодня)",
+    drawBtn: "Вытянуть карты", skipLink: "Перейти к содержанию", simEyebrow: "Живые эфемериды", simTitle: "Небесная механика", simText: "Истинные положения планет прямо сейчас. Прокручивайте время вперёд и назад и наблюдайте ретроградность, аспекты и розу Венеры.", simViewWheel: "Зодиакальный круг", simViewLoops: "Танец планет", simDateLabel: "Момент неба", simMoonLabel: "Луна", simRetroLabel: "Ретроградные планеты", simAspectLabel: "Самые точные аспекты", simSpeedLabel: "Скорость", simNow: "Сейчас", simBirth: "Небо рождения", simDateInput: "Перейти к дате", simLegendConj: "Соединение", simLegendSoft: "Тригон · Секстиль", simLegendHard: "Квадрат · Оппозиция · Ретро", simSource: "Положения рассчитаны Astronomy Engine: геоцентрически, эклиптика даты, точность около 1 угловой минуты. Клавиатура: пробел — пуск, стрелки ±1 день (Shift ±30).", tarotDeckNote: "22 карты Старших арканов · Райдер–Уэйт–Смит · прямое толкование · Иллюстрации: Памела Колман Смит, 1909 (общественное достояние)", redrawBtn: "Вытянуть снова", comboTitle: "Совместное толкование карт",
+    tarotMlTitle: "✦ Послание трёх карт",
+    tarotIntentPrompt: "Выбери намерение:",
+    tarotIntentGeneral: "✨ Общий совет",
+    tarotIntentLove: "💖 Любовь и чувства",
+    tarotIntentCareer: "⚡ Работа и карьера",
+    tarotIntentHealing: "🌿 Покой и исцеление",
+    tarotIntentMoney: "💰 Изобилие и удача",
+    tarotDetailsToggle: "🌌 Подробности неба, стихий и энергии",
+    tarotResonanceLabel: "Гармония твоего дня",
+    tarotPlanetaryImpact: "Луна и настроение дня",
+    tarotAlchemyTitle: "✨ Настроение дня",
     tarotAdviceTitle: "💡 Космическое руководство",
-    tarotMantraTitle: "🔮 Космическая мантра дня",
+    tarotMantraTitle: "🔮 Фраза намерения дня",
     tarotEnergyLove: "Любовь", tarotEnergyCareer: "Карьера", tarotEnergyLuck: "Удача", tarotEnergyHealth: "Исцеление и Дух", tarotEnergyMoney: "Изобилие",
-    elemFire: "Огонь", elemWater: "Вода", elemAir: "Воздух", elemEarth: "Земля",
+    elemFire: "Огонь · Порыв", elemWater: "Вода · Чувства", elemAir: "Воздух · Мысли", elemEarth: "Земля · Покой",
     posPast: "Прошлое", posPresent: "Настоящее", posFuture: "Будущее",
     horoTitle: "Гороскоп на сегодня", horoText: "Выбери свой знак и узнай, что приготовила вселенная на сегодня.",
     todayLabel: "Сегодня", selectPrompt: "Выбери свой знак выше",
     luckyNumLabel: "Счастливое число", luckyColorLabel: "Счастливый цвет", energyLabel: "Энергия",
     footerText: "LUNARIS создан для развлечения — доверяй своей интуиции больше, чем звёздам.", footerCredit: "сделано с ✨",
-    navTarot: "Таро", navHoro: "Гороскоп", navCompat: "Совместимость", navBlog: "Блог", navWall: "Сообщество", navScientific: "Лаборатория",
+    navPersonal: "Мой Уголок", navTarot: "Таро", navHoro: "Гороскоп", navCompat: "Совместимость", navAudio: "Звуковая терапия", navBlog: "Блог", navWall: "Сообщество", navScientific: "Лаборатория",
+    deepWheelTitle: "360° Интерактивное Колесо Натальной Карты", deepWheelSubtitle: "Знаки зодиака, куспиды домов Плацидуса, градусы планет и аспекты.",
+    wallPostFailed: "Не удалось отправить сообщение. Проверьте соединение и попробуйте снова.",
     scientificEyebrow: "✦ Стандарты NASA JPL и рецензируемых публикаций",
     scientificTitle: "🔬 Лаборатория Научной Валидации и Эфемерид",
     scientificText: "Lunaris тестирует астрономические вычисления и модели по стандартам научных публикаций: бенчмарк эфемерид NASA JPL Horizons, протокол двойного слепого тестирования и байесовская оптимизация параметров.",
@@ -700,8 +783,8 @@ const UI = {
     wallGateBtn: "Войти / Регистрация",
     wallAuthorTag: "Космический странник",
     wallMessagePh: "Что вселенная шепчет тебе сегодня?", wallSubmitBtn: "Поделиться", wallRefreshBtn: "Обновить ленту", wallLoading: "Загружаем послания...", wallEmpty: "Пока никто не написал — оставь первое послание.", wallLocalNote: "Сообщения видны всем пользователям в реальном времени ✦", wallSyncedNote: "Твоё сообщение видно всем посетителям ✦", wallTextRequired: "Сообщение не может быть пустым.", wallLoginRequired: "Пожалуйста, войдите в аккаунт, чтобы писать на стене ✨", wallCooldown: "Переведи дух — сможешь написать снова через пару минут.", wallJustNow: "только что", wallMinAgo: "мин назад", wallHourAgo: "ч назад", wallDayAgo: "дн назад",
-    shareHoroWallBtn: "✨ Поделиться энергией на стене",
-    shareTarotWallBtn: "✨ Поделиться раскладом на стене",
+    shareHoroWallBtn: "Поделиться энергией на стене",
+    shareTarotWallBtn: "Поделиться раскладом на стене",
     coopTarotBtn: "✦ Совместный расклад (Co-Op)",
     coopModalTitle: "Парное (Co-Op) Таро",
     coopModalSub: "Вытяните карты вместе с другом и откройте взаимную гармонию.",
@@ -726,13 +809,14 @@ const UI = {
     monthJan: "Январь", monthFeb: "Февраль", monthMar: "Март", monthApr: "Апрель", monthMay: "Май", monthJun: "Июнь", monthJul: "Июль", monthAug: "Август", monthSep: "Сентябрь", monthOct: "Октябрь", monthNov: "Ноябрь", monthDec: "Декабрь",
     wdMon: "Пн", wdTue: "Вт", wdWed: "Ср", wdThu: "Чт", wdFri: "Пт", wdSat: "Сб", wdSun: "Вс",
 
-    // ML Раздел глубокой астрологии RU
-    deepEyebrow: "Натальная Карта", deepTitle: "Глубокая Астрология и Карта Рождения",
+    // Раздел натальной карты RU
+    celestialEventLabel: "Небесная погода",
+    deepEyebrow: "Космический компас астрологии", deepTitle: "Глубокая Астрология и Карта Рождения",
     deepText: "Откройте свою астрологическую суть по дате рождения. Мы гармонично соединяем энергии Солнца, Луны и Асцендента в тёплое и ясное руководство.",
     deepBirthLabel: "Дата рождения", deepHourLabel: "Время и минута рождения",
     deepHourPh: "напр. 14:30", deepCalcBtn: "✦ Расшифровать мою космическую ДНК",
-    deepHourNotice: "✨ Если вы не знаете точного времени рождения — ничего страшного; отметьте галочку, и мы составим ясную карту по положению Солнца.",
-    deepUnknownTime: "Не знаю точного времени рождения (Солнечная карта)",
+    deepHourNotice: "✨ Если вы не знаете точного времени рождения — ничего страшного; традиционная астрология использует восход солнца (06:00) как чистую основу для расчета планет.",
+    deepUnknownTime: "Не знаю точного времени (Восход 06:00)",
     deepCityLabel: "Место рождения (для асцендента)", deepCityNone: "Не выбрано",
     deepCityNoteText: "Если не выбрать город, асцендент честно приравнивается к солнечному знаку — без места рождения его нельзя рассчитать верно.",
     modeMystic: "🔮 Режим мистического гадания",
@@ -747,12 +831,13 @@ const UI = {
     fortuneWarningTitle: "Космическая защита и предостережение",
     btnOpenTechnical: "📐 Подробная карта Плацидуса и аспекты →",
     btnBackToMystic: "← 🔮 Назад к мистическому гаданию",
-    deepNatalTitle: "Три опоры натальной карты",
+    deepNatalTitle: "Четыре опоры натальной карты",
     deepAnglesTitle: "4 Угловые Точки и Оси Гороскопа (Точность до минуты)",
-    deepSunLabel: "☉ Солнце (Суть вашего Я)", deepMoonLabel: "☽ Луна (Душевный мир)", deepAscLabel: "↑ Асцендент (Внешняя энергия)", deepMcLabel: "Середина Неба (MC)",
+    deepSunLabel: "☉ Солнце (Суть вашего Я)", deepMoonLabel: "☽ Луна (Душевный мир)", deepAscLabel: "↑ Асцендент (Внешняя энергия)", deepMcLabel: "⯬ Середина Неба / MC (Жизненное направление)",
     deepSunExplain: "Суть вашего Я — жизненная энергия, характер и подлинное начало.",
     deepMoonExplain: "Душевный мир — эмоции, интуиция и внутренний покой.",
     deepAscExplain: "Внешняя энергия — первое впечатление, аура и восприятие мира.",
+    deepMcExplain: "Жизненное направление — карьерные цели, вершина и наследие.",
     deepRetroExplain: "🪐 Что такое ретроград? Период замедления, когда планета словно движется назад, призывая выдохнуть и пересмотреть прошлое.",
     deepHousesTitle: "12 Домов Плацидуса и Положения Планет",
     deepHousesSubtitle: "Куспиды домов Плацидуса и распределение планет, рассчитанные с точностью до минуты вашего рождения.",
@@ -760,7 +845,7 @@ const UI = {
     thPlanet: "Планета", thSign: "Знак", thDegree: "Точный градус", thHouse: "Дом", thDomain: "Сфера жизни",
     deepSynthesisTitle: "Синтез Домов и Жизненного Предназначения",
     deepProfileTitle: "Радар личностного профиля",
-    deepReadingTitle: "Глубокий прогноз и руководство",
+    deepReadingTitle: "Сегодняшний космический глубокий расклад",
     deepCatLove: "Любовь", deepCatLuck: "Удача", deepCatCareer: "Карьера", deepCatHealth: "Здоровье", deepCatMoney: "Деньги",
     deepStatsTitle: "Текущий космический статус",
     deepPlanetHourLabel: "Планетарный час",
@@ -774,7 +859,7 @@ const UI = {
     deepStrengthLabel: "Твоя природная сила", deepChallengeLabel: "Зона развития",
     deepLuckyNum: "Счастливое число дня", deepLuckyColor: "Счастливый цвет дня",
     deepEnergyScore: "Общий уровень энергии",
-    deepMlBadge: "ML Движок", deepMlNote: "Этот прогноз создаётся алгоритмом, объединяющим данные о солнечном знаке, фазе Луны, планетарном часе, сезоне и натальной карте.",
+    deepMlBadge: "✦ Космический эфемерид", deepMlNote: "Рассчитано с использованием эфемерид NASA/NOVAS и древней небесной гармонии.",
     deepDateRequired: "Пожалуйста, введи дату рождения.",
     deepHoursLabel: "часов",
     navDeep: "Глубокий анализ",
@@ -786,25 +871,51 @@ const UI = {
     orbitEyebrow: "Космическая синергия", orbitTitle: "Орбитальный радар", orbitText: "Исследуй притяжение, баланс стихий и 4D-радар совместимости двух душ.", orbitSign1: "Знак 1-го", orbitSign2: "Знак 2-го", orbitCalcBtn: "Рассчитать орбиту", orbitResonance: "Эмоциональный резонанс", orbitMind: "Мысли и общение", orbitPassion: "Страсть и химия", orbitDestiny: "Судьба и карма", orbitElementTitle: "Алхимия стихий", orbitAdviceTitle: "Совет звёзд",
     pendulumEyebrow: "Мистический маятник", pendulumTitle: "Оракул Да / Нет", pendulumText: "Сконцентрируйся, задай вопрос и отпусти маятник.", pendulumInputPh: "Напиши вопрос...", pendulumSwingBtn: "Качнуть маятник", pendulumSwinging: "Кристалл собирает энергию...", pendulumYes: "ОДНОЗНАЧНО ДА — Вселенная с тобой!", pendulumNo: "НЕТ — Энергии не благоволят.", pendulumWait: "ПОДОЖДИ — Время ещё не пришло.", pendulumAdvicePrefix: "Наставление:",
     moonRitualEyebrow: "Лунный цикл и ритуалы", moonRitualTitle: "Фаза Луны и ритуалы дня", moonRitualText: "Узнай текущую фазу Луны, её знак зодиака и ритуалы дня.", moonPhaseCurrent: "Текущая фаза Луны", moonIlluminationLabel: "Освещённость", moonZodiacSignLabel: "Луна в знаке", moonRitualTitleLabel: "Ритуалы и медитация дня", moonCrystalsLabel: "Камни и кристаллы", moonIncenseLabel: "Ароматерапия и благовония", moonNextFullLabel: "До следующего полнолуния",
-    mlFeedbackPrompt: "Откликается ли это послание в душе?", mlFeedbackUp: "Откликается ✨", mlFeedbackDown: "Не совсем", mlFeedbackThanks: "Отзыв сохранён! Космическая связь крепнет ✨", mlBadgeLabel: "Космическая гармония",
+    mlFeedbackPrompt: "Этот космический посыл отозвался в твоей душе?", mlFeedbackSub: "Твой отклик обучает нашу умную ML-модель и делает будущие расклады точнее именно для тебя.", mlFeedbackUp: "🌕 В точку", mlFeedbackDown: "🌑 Не совсем", mlFeedbackThanks: "Твой космический отклик сохранён ✨", mlBadgeLabel: "Космическая гармония",
 
     // Biorhythm RU
     bioEyebrow: "Хронобиология и биоритмы", bioTitle: "Биоэнергия и ментальные циклы", bioBadgePending: "✦ 4D Синусоида", bioEmptyTitle: "Биоритмы и циркадный баланс", bioEmpty: "Рассчитайте 23-дневный Физический, 28-дневный Эмоциональный, 33-дневный Интеллектуальный и 38-дневный Интуитивный ритмы по дате рождения.", bioEmptyChip: "✦ Математическая синусоидальная модель", bioCompositeLabel: "Индекс витальности", bioPhys: "Физический (23д)", bioEmot: "Эмоциональный (28д)", bioIntel: "Интеллектуальный (33д)", bioIntuit: "Интуитивный (38д)",
 
     // Deep Astro-Attention & Phenomena RU
-    deepAstroAttentionTitle: "ИИ Астро-внимание и астрономические явления",
+    deepAstroAttentionTitle: "✦ Небесный фокус и астрономические явления",
     badgeCazimi: "в сердце Солнца", badgeCombust: "Сожжённая планета", badgeOob: "За границами", badgeNorthNode: "Северный Узел", badgeChiron: "Хирон",
-    bannerAiFocus: "ИИ Космический Фокус:", tarotJungBadge: "🛤️ Твоё Космическое Путешествие (История 3 Карт)",
+    bannerAiFocus: "✨ Космический фокус:", tarotJungBadge: "🛤️ История трёх карт (Прошлое · Настоящее · Будущее)",
 
     // Synastry & Compatibility RU
-    tabQuickCompat: "⚡ Быстрая совместимость", tabDeepSynastry: "🪐 Глубокая синастрия (ИИ)",
+    tabQuickCompat: "⚡ Быстрая совместимость", tabDeepSynastry: "🪐 Глубокая синастрия (Космическая гармония)",
     synP1Title: "👤 Вы", synP1QuickFill: "Заполнить из профиля", synNameLabel: "Имя / Ник", synP1NamePh: "Ваше имя", synDateLabel: "Дата рождения", synTimeLabel: "Время рождения",
     synP2Title: "💖 Партнер / Друг", synP2NamePh: "Имя партнера", synCalcBtn: "✦ Рассчитать космическую связь и синастрию",
-    synPowerLabel: "Сила", synCompositeSun: "☉ Композитное Солнце:", synCompositeMoon: "☽ Композитная Луна:", synCompositeVenus: "♀ Композитная Венера:", synAiSynthesisLabel: "✦ ИИ Космический синтез отношений:",
+    synPowerLabel: "Сила", synCompositeSun: "☉ Композитное Солнце:", synCompositeMoon: "☽ Композитная Луна:", synCompositeVenus: "♀ Композитная Венера:", synAiSynthesisLabel: "✦ Космический синтез отношений:",
     synEnterDates: "Пожалуйста, введите дату рождения для обоих.", synProfileImported: "Данные профиля перенесены ✨",
 
+    // Co-Op Tarot & Social Bridge RU
+    coopTarotBtn: "👥 Совместный Таро с другом",
+    coopModalTitle: "Таро на двоих (Co-Op)",
+    coopModalSub: "Вытяните карты вместе с другом и откройте совместный резонанс.",
+    coopModalDesc: "Выберите свою карту и отправьте ссылку другу. Когда он выберет карту, общий расклад откроется обоим.",
+    coopStartBtn: "✦ Начать совместный сеанс",
+    coopOrCode: "или введите код приглашения:",
+    coopCodePh: "Код сеанса (напр: abc123xyz)",
+    coopJoinBtn: "Войти",
+    coopPullCardBtn: "🔮 Вытянуть карту",
+    coopInviteReady: "✦ Ссылка-приглашение готова",
+    coopInviteHint: "Отправьте эту ссылку другу для совместного расклада:",
+    coopWaitingLock: "Ваша карта зафиксирована! Ожидание выбора второго участника...",
+    coopWaitingSub: "Защита от подглядывания активна. Когда обе карты будут выбраны, откроется синтез.",
+    coopCloseBtn: "Закрыть",
+    coopCopyBtn: "Копировать",
+    shareHoroWallBtn: "Поделиться энергией на стене",
+    shareTarotWallBtn: "Поделиться энергией на стене",
+    wallRealAccountRequired: "Пожалуйста, войдите через Google или Email для публикации ✨",
+    fcmNotifLabel: "🔔 Космические уведомления:",
+    fcmNotifDesc: "Обновления натальной карты и раскладов Таро",
+    enableNotifBtn: "Включить",
+    notifActiveBadge: "✓ Активно",
+    notifEnabledToast: "🔔 Уведомления включены! ✨",
+    notifBlockedToast: "Разрешите уведомления в настройках браузера 🔒",
+
     // Mobile Quick Chips RU
-    chipTarot: "🃏 Расклад Таро", chipHoro: "⭐ Ежедневный гороскоп", chipCompat: "💫 Совместимость", chipTools: "🔮 Космические инструменты", chipWish: "✨ Поле желаний", chipWall: "🌌 Стена сообщества", chipBlog: "📖 Мистический блог",
+    chipTarot: "🃏 Расклад Таро", chipHoro: "⭐ Ежедневный гороскоп", chipCompat: "💫 Совместимость", chipAudio: "🎵 Звуковая терапия", chipTools: "🔮 Космические инструменты", chipWish: "✨ Поле желаний", chipWall: "🌌 Стена сообщества", chipBlog: "📖 Мистический блог",
     chipBirthMatrix: "✦ Матрица рождения", chipAura: "🌈 Карта ауры", chipPendulum: "🕰️ Космический маятник", chipOrbit: "🪐 Орбиты планет", chipMoonRitual: "🕯️ Мистический ритуал", chipCosmicCal: "🌌 Космический календарь", chipMoonCal: "🌙 Лунный календарь"
   }
 };
@@ -847,6 +958,7 @@ function applyLangToDOM(lang) {
     const key = el.getAttribute("data-i18n");
     if (UI[lang] && UI[lang][key] !== undefined) el.textContent = UI[lang][key];
   });
+  if (window.lunarisNameFields) window.lunarisNameFields(lang);
   document.querySelectorAll("[data-i18n-ph]").forEach(function(el) {
     const key = el.getAttribute("data-i18n-ph");
     if (UI[lang] && UI[lang][key] !== undefined) el.setAttribute("placeholder", UI[lang][key]);
@@ -922,6 +1034,16 @@ function initPreloader() {
   const currentLang = state.lang;
   applyLangToDOM(currentLang);
 
+  /* Açılış animasyonu oturum başına bir kez: iç sayfa geçişlerinde yeniden
+     oynamak her tıklamada 1+ sn bekletiyordu ve mobil LCP öğesi preloader
+     başlığı oluyordu. <head>'deki küçük betik ikinci ziyarette onu CSS ile
+     baştan gizler; burada DOM'dan da kaldırıyoruz. */
+  if (document.documentElement.classList.contains("lunaris-seen")) {
+    preloader.remove();
+    return;
+  }
+  try { sessionStorage.setItem("lunaris_seen", "1"); } catch (e) {}
+
   const quoteEl = document.getElementById("preloaderQuote");
   const quotes = [
     UI[currentLang].preloaderQuote1,
@@ -944,9 +1066,12 @@ function initPreloader() {
   }
 
   const startTime = Date.now();
-  const minDisplayTime = 1100;
+  const minDisplayTime = 500;
+  let dismissed = false;
 
   function dismiss() {
+    if (dismissed) return;
+    dismissed = true;
     const elapsed = Date.now() - startTime;
     const remaining = Math.max(0, minDisplayTime - elapsed);
 
@@ -954,7 +1079,7 @@ function initPreloader() {
       preloader.classList.add("preloader-hide");
       setTimeout(() => {
         preloader.remove();
-      }, 900);
+      }, 600);
     }, remaining);
   }
 
@@ -962,7 +1087,8 @@ function initPreloader() {
     dismiss();
   } else {
     window.addEventListener("load", dismiss);
-    setTimeout(dismiss, 3000);
+    /* Yavaş ağda bile en geç ~1 sn sonra içerik görünsün */
+    setTimeout(dismiss, 1000);
   }
 }
 
@@ -1076,15 +1202,56 @@ function getMoonPhaseIndex(date) {
 function createStars(n) {
   const field = document.getElementById("starfield");
   if (!field) return;
-  for (let i = 0; i < n; i++) {
+  field.innerHTML = "";
+
+  // 3 prominent, steady planetary beacons (Venus, Jupiter, Mars)
+  const planets = [
+    { name: "Venus", class: "planet-venus", size: 3.5, top: 18, left: 74, title: "Venüs (Akşam Yıldızı)" },
+    { name: "Jupiter", class: "planet-jupiter", size: 3.0, top: 32, left: 24, title: "Jüpiter" },
+    { name: "Mars", class: "planet-mars", size: 2.3, top: 58, left: 82, title: "Mars" }
+  ];
+
+  planets.forEach(function(p) {
+    const el = document.createElement("div");
+    el.className = "star planet-beacon " + p.class;
+    el.style.width = p.size + "px";
+    el.style.height = p.size + "px";
+    el.style.top = p.top + "%";
+    el.style.left = p.left + "%";
+    el.setAttribute("title", p.title);
+    el.setAttribute("aria-hidden", "true"); /* dekoratif arka plan gezegeni; title fareyle görünür */
+    field.appendChild(el);
+  });
+
+  // Remaining stars (n - 3) categorized into Morgan-Keenan spectral classes
+  const starCount = Math.max(0, n - planets.length);
+  const spectralClasses = [
+    { type: "star-spec-ob", weight: 0.10, minSize: 2.0, maxSize: 3.0, animDelay: 2.4 }, // O/B Blue-White
+    { type: "star-spec-a",  weight: 0.20, minSize: 1.6, maxSize: 2.4, animDelay: 3.2 }, // A White
+    { type: "star-spec-fg", weight: 0.42, minSize: 1.2, maxSize: 2.0, animDelay: 4.0 }, // F/G Yellow-Gold
+    { type: "star-spec-km", weight: 0.28, minSize: 1.0, maxSize: 1.7, animDelay: 5.4 }  // K/M Amber-Ruby
+  ];
+
+  for (let i = 0; i < starCount; i++) {
     const s = document.createElement("div");
-    s.className = "star";
-    const size = Math.random() * 2.2 + 1;
-    s.style.width = size + "px";
-    s.style.height = size + "px";
-    s.style.top = Math.random() * 100 + "%";
-    s.style.left = Math.random() * 100 + "%";
-    s.style.animationDelay = (Math.random() * 4) + "s";
+    const r = Math.random();
+    let spec = spectralClasses[2];
+    let accum = 0;
+    for (let j = 0; j < spectralClasses.length; j++) {
+      accum += spectralClasses[j].weight;
+      if (r <= accum) {
+        spec = spectralClasses[j];
+        break;
+      }
+    }
+
+    s.className = "star " + spec.type;
+    const size = Math.random() * (spec.maxSize - spec.minSize) + spec.minSize;
+    s.style.width = size.toFixed(1) + "px";
+    s.style.height = size.toFixed(1) + "px";
+    s.style.top = (Math.random() * 100).toFixed(2) + "%";
+    s.style.left = (Math.random() * 100).toFixed(2) + "%";
+    s.style.animationDelay = (Math.random() * 4.5).toFixed(2) + "s";
     field.appendChild(s);
   }
 }
@@ -1123,10 +1290,29 @@ function spawnShootingStar() {
   if (!container) return;
   const star = document.createElement("div");
   star.className = "shooting-star";
-  star.style.top = (Math.random() * 40) + "%";
-  star.style.left = (Math.random() * 55 + 15) + "%";
+
+  // Dynamic meteor radiant angle (20° to 48°) and length
+  const angleDeg = 20 + Math.random() * 28;
+  const angleRad = angleDeg * (Math.PI / 180);
+  const distance = 140 + Math.random() * 140;
+  const dx = Math.cos(angleRad) * distance;
+  const dy = Math.sin(angleRad) * distance;
+  const duration = 1.1 + Math.random() * 0.6;
+  const tail = Math.round(distance * 0.65);
+
+  const isBolide = Math.random() < 0.08;
+  if (isBolide) star.classList.add("bolide");
+
+  star.style.setProperty("--shoot-x", dx.toFixed(1) + "px");
+  star.style.setProperty("--shoot-y", dy.toFixed(1) + "px");
+  star.style.setProperty("--angle-deg", angleDeg.toFixed(1) + "deg");
+  star.style.setProperty("--tail", tail + "px");
+  star.style.setProperty("--duration", duration.toFixed(2) + "s");
+
+  star.style.top = (Math.random() * 45).toFixed(1) + "%";
+  star.style.left = (Math.random() * 60 + 10).toFixed(1) + "%";
   container.appendChild(star);
-  setTimeout(function() { star.remove(); }, 1500);
+  setTimeout(function() { star.remove(); }, Math.round(duration * 1000 + 200));
 }
 
 function spawnSparkleBurst(x, y) {
@@ -1582,6 +1768,11 @@ function openAccountModal(initialTab = "tarot") {
   const modal = document.getElementById("accountModalOverlay");
   if (modal) modal.style.display = "flex";
 
+  if (typeof updateNotifBtnUI === "function") {
+    const isGranted = (typeof Notification !== "undefined" && Notification.permission === "granted" && localStorage.getItem("lunaris_fcm_enabled") === "true");
+    updateNotifBtnUI(isGranted);
+  }
+
   switchAccountTab(initialTab);
 }
 
@@ -1589,6 +1780,62 @@ function closeAccountModal() {
   const modal = document.getElementById("accountModalOverlay");
   if (modal) modal.style.display = "none";
 }
+
+window.enablePushNotifications = async function() {
+  const lang = (state && state.lang) || "tr";
+  const user = getActiveUser();
+  if (!user || user.isDemo || user.isAnonymous) {
+    if (typeof openAuthModal === "function") openAuthModal("login");
+    showToast(UI[lang].wallRealAccountRequired || "Bildirimleri aktifleştirmek için lütfen gerçek bir hesapla giriş yapın ✨");
+    return;
+  }
+
+  if (typeof window.LunarisAuth !== "undefined" && typeof window.LunarisAuth.requestAndSaveFCMToken === "function") {
+    try {
+      const res = await window.LunarisAuth.requestAndSaveFCMToken();
+      if (res && res.success) {
+        showToast(UI[lang].notifEnabledToast || "🔔 Kozmik bildirimler açıldı! Göksel eşzamanlılıklar cihazına fısıldanacak ✨");
+        updateNotifBtnUI(true);
+      }
+    } catch (err) {
+      console.warn("FCM registration warning:", err);
+      if (typeof Notification !== "undefined" && Notification.permission === "denied") {
+        showToast(UI[lang].notifBlockedToast || "Tarayıcı ayarlarından bildirim izni vermen gerekiyor 🔒");
+      } else {
+        showToast(err.message || "Bildirim izni kaydedildi ✨");
+      }
+      updateNotifBtnUI(typeof Notification !== "undefined" && Notification.permission === "granted");
+    }
+  } else if (typeof Notification !== "undefined") {
+    const perm = await Notification.requestPermission();
+    if (perm === "granted") {
+      localStorage.setItem("lunaris_fcm_enabled", "true");
+      showToast(UI[lang].notifEnabledToast || "🔔 Kozmik bildirimler açıldı! ✨");
+      updateNotifBtnUI(true);
+    } else {
+      showToast(UI[lang].notifBlockedToast || "Bildirim izni verilmedi.");
+      updateNotifBtnUI(false);
+    }
+  }
+};
+
+function updateNotifBtnUI(isEnabled) {
+  const lang = (state && state.lang) || "tr";
+  const btn = document.getElementById("btnEnableNotifications");
+  if (!btn) return;
+  if (isEnabled) {
+    btn.innerHTML = UI[lang].notifActiveBadge || "✓ Aktif";
+    btn.style.background = "rgba(52, 211, 153, 0.25)";
+    btn.style.borderColor = "#34d399";
+    btn.style.color = "#6ee7b7";
+  } else {
+    btn.innerHTML = UI[lang].enableNotifBtn || "Bildirimleri Aç";
+    btn.style.background = "";
+    btn.style.borderColor = "";
+    btn.style.color = "";
+  }
+}
+window.updateNotifBtnUI = updateNotifBtnUI;
 
 function switchAccountTab(tab) {
   state.activeAccountTab = tab;
@@ -2335,29 +2582,122 @@ window.swingPendulum = function() {
 /* ==========================================================
    CANLI AY FAZI HESAPLAYICI (MOON PHASE ENGINE)
    ========================================================== */
+function generateVectorLunarOrbSVG(phase, size, uid) {
+  size = size || 88;
+  uid = uid || "orb" + Math.floor(Math.random() * 10000);
+  const cx = size / 2, cy = size / 2;
+  const R = size * 0.44;
+  const alpha = phase * 2 * Math.PI;
+  const isWaxing = phase < 0.5;
+  const k = (1 - Math.cos(alpha)) / 2;
+  const isGibbous = k >= 0.5;
+  const b = Math.abs(R * Math.cos(alpha));
+
+  const limbSweep = isWaxing ? 1 : 0;
+  const termSweep = isWaxing ? (isGibbous ? 1 : 0) : (isGibbous ? 0 : 1);
+  const litPath = `M ${cx} ${cy - R} A ${R} ${R} 0 0 ${limbSweep} ${cx} ${cy + R} A ${b.toFixed(2)} ${R} 0 0 ${termSweep} ${cx} ${cy - R} Z`;
+
+  let litMarkup = "";
+  if (k < 0.015) {
+    litMarkup = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(227,193,125,0.25)" stroke-width="1.2" />`;
+  } else if (k > 0.985) {
+    litMarkup = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#litGrad_${uid})" />`;
+  } else {
+    litMarkup = `<path d="${litPath}" fill="url(#litGrad_${uid})" />`;
+  }
+
+  return `<svg class="lunar-vector-orb" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true">
+    <defs>
+      <radialGradient id="darkGrad_${uid}" cx="42%" cy="40%" r="58%">
+        <stop offset="0%" stop-color="#2a2046" />
+        <stop offset="65%" stop-color="#140e26" />
+        <stop offset="100%" stop-color="#090514" />
+      </radialGradient>
+      <radialGradient id="litGrad_${uid}" cx="${isWaxing ? '62%' : '38%'}" cy="42%" r="60%">
+        <stop offset="0%" stop-color="#FFFDF5" />
+        <stop offset="45%" stop-color="#FCEECB" />
+        <stop offset="85%" stop-color="#E5C78A" />
+        <stop offset="100%" stop-color="#C29F5D" />
+      </radialGradient>
+      <filter id="lunarGlow_${uid}" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+      <clipPath id="orbClip_${uid}">
+        <circle cx="${cx}" cy="${cy}" r="${R}" />
+      </clipPath>
+    </defs>
+    <!-- Ambient Atmospheric Halo -->
+    <circle cx="${cx}" cy="${cy}" r="${R + 3}" fill="none" stroke="rgba(240, 198, 116, 0.22)" stroke-width="2" filter="url(#lunarGlow_${uid})" />
+    <!-- Main Lunar Disk with Earthshine -->
+    <g clip-path="url(#orbClip_${uid})">
+      <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#darkGrad_${uid})" />
+      <path d="M ${cx - R*0.3} ${cy - R*0.2} Q ${cx - R*0.1} ${cy - R*0.5} ${cx + R*0.1} ${cy - R*0.3} Q ${cx} ${cy} ${cx - R*0.2} ${cy + R*0.2} Z" fill="rgba(80, 65, 120, 0.25)" />
+      <path d="M ${cx + R*0.15} ${cy + R*0.1} Q ${cx + R*0.35} ${cy} ${cx + R*0.2} ${cy + R*0.4} Z" fill="rgba(80, 65, 120, 0.2)" />
+      <!-- Illuminated Geometry -->
+      ${litMarkup}
+      <!-- Lunar Maria Details on lit side -->
+      <path d="M ${cx - R*0.15} ${cy - R*0.25} Q ${cx + R*0.1} ${cy - R*0.45} ${cx + R*0.2} ${cy - R*0.15} Q ${cx + R*0.05} ${cy + R*0.15} ${cx - R*0.1} ${cy} Z" fill="rgba(145, 120, 80, 0.22)" />
+      <circle cx="${cx + (isWaxing ? R*0.3 : -R*0.3)}" cy="${cy + R*0.4}" r="${R*0.06}" fill="#FFFFFF" opacity="0.65" />
+    </g>
+    <!-- Delicate Outer Rim -->
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(240, 198, 116, 0.4)" stroke-width="0.8" />
+  </svg>`;
+}
+
 function calculateMoonPhase(date) {
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
-  let c = Math.floor(365.25 * (year + 4716));
-  let e = Math.floor(30.6001 * (month < 3 ? month + 13 : month + 1));
-  const jd = c + e + day - 1524.5;
-  const daySinceNew = jd - 2451549.5;
-  const newMoons = daySinceNew / 29.53058770576;
-  const phase = newMoons - Math.floor(newMoons);
-  const ageDays = phase * 29.53;
-  const illumination = Math.round((1 - Math.cos(phase * 2 * Math.PI)) / 2 * 100);
+  let phase = 0;
+  let illumination = 0;
+  let ageDays = 0;
+  let jd = 0;
+
+  if (typeof Astronomy !== "undefined" && typeof Astronomy.MoonPhase === "function") {
+    const phaseDeg = Astronomy.MoonPhase(date);
+    phase = phaseDeg / 360;
+    ageDays = Math.round((phase * 29.530588) * 10) / 10;
+    if (typeof Astronomy.Illumination === "function") {
+      const illum = Astronomy.Illumination(Astronomy.Body.Moon, date);
+      illumination = Math.round(illum.phase_fraction * 100);
+    } else {
+      illumination = Math.round((1 - Math.cos(phase * 2 * Math.PI)) / 2 * 100);
+    }
+  } else {
+    let y = date.getFullYear();
+    let m = date.getMonth() + 1;
+    const d = date.getDate();
+    if (m <= 2) { y -= 1; m += 12; }
+    const A = Math.floor(y / 100);
+    const B = 2 - A + Math.floor(A / 4);
+    const c = Math.floor(365.25 * (y + 4716));
+    const e = Math.floor(30.6001 * (m + 1));
+    jd = c + e + d + B - 1524.5;
+    const daySinceNew = jd - 2451549.5;
+    const newMoons = daySinceNew / 29.53058770576;
+    phase = newMoons - Math.floor(newMoons);
+    ageDays = Math.round((phase * 29.53) * 10) / 10;
+    illumination = Math.round((1 - Math.cos(phase * 2 * Math.PI)) / 2 * 100);
+  }
   
-  let phaseName, phaseEmoji;
-  if (ageDays < 1.85) { phaseName = { tr: "Yeni Ay", en: "New Moon", ru: "Новолуние" }; phaseEmoji = "🌑"; }
-  else if (ageDays < 7.38) { phaseName = { tr: "Hilal (Büyüyen)", en: "Waxing Crescent", ru: "Растущий серп" }; phaseEmoji = "🌒"; }
-  else if (ageDays < 9.23) { phaseName = { tr: "İlk Dördün", en: "First Quarter", ru: "Первая четверть" }; phaseEmoji = "🌓"; }
-  else if (ageDays < 14.77) { phaseName = { tr: "Büyüyen Ay", en: "Waxing Gibbous", ru: "Растущая луна" }; phaseEmoji = "🌔"; }
-  else if (ageDays < 16.61) { phaseName = { tr: "Dolunay", en: "Full Moon", ru: "Полнолуние" }; phaseEmoji = "🌕"; }
-  else if (ageDays < 22.15) { phaseName = { tr: "Küçülen Ay", en: "Waning Gibbous", ru: "Убывающая луна" }; phaseEmoji = "🌖"; }
-  else if (ageDays < 24.0) { phaseName = { tr: "Son Dördün", en: "Last Quarter", ru: "Последняя четверть" }; phaseEmoji = "🌗"; }
-  else { phaseName = { tr: "Hilal (Küçülen)", en: "Waning Crescent", ru: "Убывающий серп" }; phaseEmoji = "🌘"; }
-  
+  /* Evre adı: ana evreler (0°, 90°, 180°, 270°) ortada kalacak şekilde 45°'lik
+     dilimler — gökyüzü bandı (astro-db) ve Gök Mekaniği ile aynı kural.
+     Eskiden yaş eşikleri asimetrikti: 80°'yi "Hilal", 350°'yi "Küçülen Hilal"
+     sayıyor, aynı sayfadaki başka bir bölümle çelişiyordu. */
+  const PHASES = [
+    [{ tr: "Yeni Ay", en: "New Moon", ru: "Новолуние" }, "🌑"],
+    [{ tr: "Hilal (Büyüyen)", en: "Waxing Crescent", ru: "Растущий серп" }, "🌒"],
+    [{ tr: "İlk Dördün", en: "First Quarter", ru: "Первая четверть" }, "🌓"],
+    [{ tr: "Büyüyen Ay", en: "Waxing Gibbous", ru: "Растущая луна" }, "🌔"],
+    [{ tr: "Dolunay", en: "Full Moon", ru: "Полнолуние" }, "🌕"],
+    [{ tr: "Küçülen Ay", en: "Waning Gibbous", ru: "Убывающая луна" }, "🌖"],
+    [{ tr: "Son Dördün", en: "Last Quarter", ru: "Последняя четверть" }, "🌗"],
+    [{ tr: "Hilal (Küçülen)", en: "Waning Crescent", ru: "Убывающий серп" }, "🌘"]
+  ];
+  const phaseIdx = Math.floor(((phase * 360 + 22.5) % 360) / 45);
+  const phaseName = PHASES[phaseIdx][0], phaseEmoji = PHASES[phaseIdx][1];
+
   const moonSignsI18n = [
     { tr: "Koç", en: "Aries", ru: "Овен" },
     { tr: "Boğa", en: "Taurus", ru: "Телец" },
@@ -2372,9 +2712,40 @@ function calculateMoonPhase(date) {
     { tr: "Kova", en: "Aquarius", ru: "Водолей" },
     { tr: "Balık", en: "Pisces", ru: "Рыбы" }
   ];
-  const signIdx = Math.floor((ageDays / 29.53) * 12) % 12;
 
-  return { phaseName, phaseEmoji, illumination, ageDays: Math.round(ageDays * 10) / 10, moonSignI18n: moonSignsI18n[signIdx], signIdx };
+  // True Lunar Ecliptic Longitude via Astronomy Engine or ephemeris fallback
+  let signIdx = 0;
+  if (typeof Astronomy !== "undefined" && typeof Astronomy.GeoVector === "function" && typeof Astronomy.Ecliptic === "function") {
+    try {
+      const moonVec = Astronomy.GeoVector(Astronomy.Body.Moon, date, true);
+      const moonEcl = Astronomy.Ecliptic(moonVec);
+      signIdx = Math.floor(moonEcl.elon / 30) % 12;
+    } catch(err) {
+      if (!jd) {
+        let y = date.getFullYear(), m = date.getMonth() + 1, d = date.getDate();
+        if (m <= 2) { y -= 1; m += 12; }
+        const A_ = Math.floor(y / 100), B_ = 2 - A_ + Math.floor(A_ / 4);
+        jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B_ - 1524.5;
+      }
+      const T = (jd - 2451545.0) / 36525;
+      const L0 = 280.46646 + 36000.76983 * T;
+      const moonElon = (L0 + phase * 360) % 360;
+      signIdx = Math.floor((moonElon >= 0 ? moonElon : moonElon + 360) / 30) % 12;
+    }
+  } else {
+    if (!jd) {
+      let y = date.getFullYear(), m = date.getMonth() + 1, d = date.getDate();
+      if (m <= 2) { y -= 1; m += 12; }
+      const A_ = Math.floor(y / 100), B_ = 2 - A_ + Math.floor(A_ / 4);
+      jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B_ - 1524.5;
+    }
+    const T = (jd - 2451545.0) / 36525;
+    const L0 = 280.46646 + 36000.76983 * T;
+    const moonElon = (L0 + phase * 360) % 360;
+    signIdx = Math.floor((moonElon >= 0 ? moonElon : moonElon + 360) / 30) % 12;
+  }
+
+  return { phase, phaseName, phaseEmoji, illumination, ageDays: Math.round(ageDays * 10) / 10, moonSignI18n: moonSignsI18n[signIdx], signIdx };
 }
 
 const MOON_RITUALS = {
@@ -2421,7 +2792,7 @@ function renderMoonPhase() {
 
   el.innerHTML = `
     <div class="moon-phase-display">
-      <div class="moon-orb-large">${moon.phaseEmoji}</div>
+      <div class="moon-orb-large" title="${moon.phaseName[lang] || moon.phaseName.tr}">${generateVectorLunarOrbSVG(moon.phase, 92, "moonRitualOrb")}</div>
       <div class="moon-phase-info">
         <div class="moon-phase-name">${moon.phaseName[lang] || moon.phaseName.tr}</div>
         <div class="moon-stats">
@@ -2520,7 +2891,9 @@ window.initConstellationWishes = function() {
   let wishes = [];
   let hoveredWish = null;
   
+  let rafId = null;
   function drawStarfield() {
+    if (rafId) cancelAnimationFrame(rafId);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     // Background stars
     for (let i = 0; i < 80; i++) {
@@ -2544,17 +2917,32 @@ window.initConstellationWishes = function() {
       ctx.fillStyle = "#fff";
       ctx.beginPath(); ctx.arc(x, y, size, 0, Math.PI * 2); ctx.fill();
     });
-    requestAnimationFrame(drawStarfield);
+    rafId = (starfieldVisible && !document.hidden) ? requestAnimationFrame(drawStarfield) : null;
   }
-  
-  // Load wishes
+
+  /* Tuval yalnızca ekrandayken çizilsin: eskiden sayfanın her yerinde, her
+     karede 80 yıldız + dilekler yeniden çiziliyordu (telefonda kaydırma ~20 fps). */
+  let starfieldVisible = true;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(entries) {
+      starfieldVisible = entries[entries.length - 1].isIntersecting;
+      if (starfieldVisible && !rafId && !document.hidden) drawStarfield();
+    }, { rootMargin: "100px" }).observe(canvas);
+  }
+  document.addEventListener("visibilitychange", function() {
+    if (!document.hidden && starfieldVisible && !rafId) drawStarfield();
+  });
+
+  // Single animation loop start
+  drawStarfield();
+
+  // Load wishes asynchronously without starting duplicate loops
   if (window.LunarisWishes) {
     window.LunarisWishes.loadWishes().then(function(loaded) {
       wishes = loaded;
-      drawStarfield();
+    }).catch(function(err) {
+      console.warn("Wishes load warning:", err);
     });
-  } else {
-    drawStarfield();
   }
   
   // Click handler
@@ -2661,6 +3049,230 @@ function initAuthKeyListeners() {
   }
 }
 
+/* ==========================================================
+   360° İNTERAKTİF DOĞUM HARİTASI ÇARKI (NATAL CHART WHEEL)
+   ========================================================== */
+window.renderNatalWheelChart = function(containerId, natal, lang) {
+  const container = document.getElementById(containerId);
+  if (!container || !natal) return;
+
+  lang = lang || "tr";
+  const size = 560;
+  const cx = size / 2, cy = size / 2;
+  const R_out = 265, R_zod_in = 222, R_house_in = 100, R_core = 42;
+
+  let ascDeg = 0;
+  if (natal.angles && natal.angles.asc && typeof natal.angles.asc.degree === "number") {
+    ascDeg = natal.angles.asc.degree;
+  } else if (natal.houses && natal.houses.cusps && typeof natal.houses.cusps[1] === "number") {
+    ascDeg = natal.houses.cusps[1];
+  }
+
+  function polar(r, deg) {
+    const alpha = 180 - ascDeg + deg;
+    const rad = alpha * (Math.PI / 180);
+    return {
+      x: cx + r * Math.cos(rad),
+      y: cy - r * Math.sin(rad),
+      alpha: alpha
+    };
+  }
+
+  const ZODIAC_WHEEL = [
+    { sign: "aries", glyph: "♈", element: "fire", color: "rgba(240,198,116,0.22)", border: "#f0c674", tr: "Koç", en: "Aries", ru: "Овен" },
+    { sign: "taurus", glyph: "♉", element: "earth", color: "rgba(52,211,153,0.18)", border: "#34d399", tr: "Boğa", en: "Taurus", ru: "Телец" },
+    { sign: "gemini", glyph: "♊", element: "air", color: "rgba(56,189,248,0.18)", border: "#38bdf8", tr: "İkizler", en: "Gemini", ru: "Близнецы" },
+    { sign: "cancer", glyph: "♋", element: "water", color: "rgba(168,85,247,0.22)", border: "#a855f7", tr: "Yengeç", en: "Cancer", ru: "Рак" },
+    { sign: "leo", glyph: "♌", element: "fire", color: "rgba(240,198,116,0.22)", border: "#f0c674", tr: "Aslan", en: "Leo", ru: "Лев" },
+    { sign: "virgo", glyph: "♍", element: "earth", color: "rgba(52,211,153,0.18)", border: "#34d399", tr: "Başak", en: "Virgo", ru: "Дева" },
+    { sign: "libra", glyph: "♎", element: "air", color: "rgba(56,189,248,0.18)", border: "#38bdf8", tr: "Terazi", en: "Libra", ru: "Весы" },
+    { sign: "scorpio", glyph: "♏", element: "water", color: "rgba(168,85,247,0.22)", border: "#a855f7", tr: "Akrep", en: "Scorpio", ru: "Скорпион" },
+    { sign: "sagittarius", glyph: "♐", element: "fire", color: "rgba(240,198,116,0.22)", border: "#f0c674", tr: "Yay", en: "Sagittarius", ru: "Стрелец" },
+    { sign: "capricorn", glyph: "♑", element: "earth", color: "rgba(52,211,153,0.18)", border: "#34d399", tr: "Oğlak", en: "Capricorn", ru: "Козерог" },
+    { sign: "aquarius", glyph: "♒", element: "air", color: "rgba(56,189,248,0.18)", border: "#38bdf8", tr: "Kova", en: "Aquarius", ru: "Водолей" },
+    { sign: "pisces", glyph: "♓", element: "water", color: "rgba(168,85,247,0.22)", border: "#a855f7", tr: "Balık", en: "Pisces", ru: "Рыбы" }
+  ];
+
+  let svgHtml = `<svg class="natal-wheel-svg" viewBox="0 0 ${size} ${size}" width="100%" style="height:auto" role="img" aria-label="360° Natal Chart Wheel">
+    <defs>
+      <radialGradient id="wheelVoidGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#140b24" />
+        <stop offset="70%" stop-color="#0b0714" />
+        <stop offset="100%" stop-color="#05030a" />
+      </radialGradient>
+      <radialGradient id="wheelHubGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#2a1848" />
+        <stop offset="80%" stop-color="#130924" />
+        <stop offset="100%" stop-color="#08040f" />
+      </radialGradient>
+      <filter id="wheelChordGlow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="1" result="blur" />
+        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+    </defs>
+    <!-- Background Disks -->
+    <circle cx="${cx}" cy="${cy}" r="${R_out + 4}" fill="#0b0714" stroke="rgba(212,175,106,0.3)" stroke-width="1.5" />
+    <circle cx="${cx}" cy="${cy}" r="${R_out}" fill="url(#wheelVoidGrad)" stroke="rgba(212,175,106,0.4)" stroke-width="1" />
+    <circle cx="${cx}" cy="${cy}" r="${R_zod_in}" fill="none" stroke="rgba(212,175,106,0.35)" stroke-width="1" />
+    <circle cx="${cx}" cy="${cy}" r="${R_house_in}" fill="url(#wheelHubGrad)" stroke="rgba(212,175,106,0.5)" stroke-width="1.2" />
+  `;
+
+  // 1. Draw 12 Zodiac Segments
+  for (let i = 0; i < 12; i++) {
+    const deg1 = i * 30;
+    const deg2 = (i + 1) * 30;
+    const degMid = i * 30 + 15;
+    const p1_out = polar(R_out, deg1);
+    const p2_out = polar(R_out, deg2);
+    const p1_in = polar(R_zod_in, deg1);
+    const p2_in = polar(R_zod_in, deg2);
+    const p_mid = polar((R_out + R_zod_in) / 2, degMid);
+
+    const signMeta = ZODIAC_WHEEL[i];
+    const signName = signMeta[lang] || signMeta.tr;
+
+    const d = `M ${p1_in.x} ${p1_in.y} L ${p1_out.x} ${p1_out.y} A ${R_out} ${R_out} 0 0 0 ${p2_out.x} ${p2_out.y} L ${p2_in.x} ${p2_in.y} A ${R_zod_in} ${R_zod_in} 0 0 1 ${p1_in.x} ${p1_in.y} Z`;
+
+    svgHtml += `
+      <path d="${d}" fill="${signMeta.color}" stroke="rgba(212,175,106,0.25)" stroke-width="0.7">
+        <title>${signName} (${signMeta.glyph}) • ${deg1}° - ${deg2}°</title>
+      </path>
+      <line x1="${p1_in.x}" y1="${p1_in.y}" x2="${p1_out.x}" y2="${p1_out.y}" stroke="rgba(212,175,106,0.4)" stroke-width="0.8" />
+      <text x="${p_mid.x}" y="${p_mid.y}" text-anchor="middle" dominant-baseline="central" fill="#FFF9E6" font-size="16" font-family="'Cinzel Decorative', serif" font-weight="bold" opacity="0.95">
+        ${signMeta.glyph}
+      </text>
+    `;
+  }
+
+  // 2. Draw 12 Placidus House Cusps
+  const cusps = (natal.houses && natal.houses.cusps) ? natal.houses.cusps : null;
+  const ROMAN_HOUSES = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+
+  if (cusps) {
+    for (let h = 1; h <= 12; h++) {
+      const cuspDeg = cusps[h];
+      if (typeof cuspDeg !== "number") continue;
+      const nextH = h === 12 ? 1 : h + 1;
+      const nextDeg = cusps[nextH];
+      
+      let diff = nextDeg - cuspDeg;
+      if (diff < 0) diff += 360;
+      const midCuspDeg = (cuspDeg + diff / 2) % 360;
+
+      const ptIn = polar(R_house_in, cuspDeg);
+      const ptOut = polar(R_zod_in, cuspDeg);
+      const ptMid = polar((R_house_in + R_zod_in) * 0.52, midCuspDeg);
+
+      let strokeColor = "rgba(212,175,106,0.3)";
+      let strokeWidth = "1";
+      let axisLabel = "";
+
+      if (h === 1) { strokeColor = "#f0c674"; strokeWidth = "2.5"; axisLabel = "ASC"; }
+      else if (h === 7) { strokeColor = "#e3c17d"; strokeWidth = "2"; axisLabel = "DSC"; }
+      else if (h === 10) { strokeColor = "#f0c674"; strokeWidth = "2.5"; axisLabel = "MC"; }
+      else if (h === 4) { strokeColor = "#e3c17d"; strokeWidth = "2"; axisLabel = "IC"; }
+
+      svgHtml += `<line x1="${ptIn.x}" y1="${ptIn.y}" x2="${ptOut.x}" y2="${ptOut.y}" stroke="${strokeColor}" stroke-width="${strokeWidth}" />`;
+
+      if (axisLabel) {
+        const ptAxis = polar(R_zod_in - 14, cuspDeg);
+        svgHtml += `<text x="${ptAxis.x}" y="${ptAxis.y}" text-anchor="middle" dominant-baseline="central" fill="#f0c674" font-size="11" font-weight="bold" font-family="'Cinzel', serif">${axisLabel}</text>`;
+      }
+
+      svgHtml += `<text x="${ptMid.x}" y="${ptMid.y}" text-anchor="middle" dominant-baseline="central" fill="rgba(212,175,106,0.6)" font-size="10" font-family="'Cinzel', serif">${ROMAN_HOUSES[h]}</text>`;
+    }
+  }
+
+  // 3. Aspect Chords & Planetary Glyphs
+  const planetsList = (natal.planetaryHouses && natal.planetaryHouses.length) ? natal.planetaryHouses : [];
+  
+  const aspectLines = [];
+  for (let i = 0; i < planetsList.length; i++) {
+    for (let j = i + 1; j < planetsList.length; j++) {
+      const p1 = planetsList[i], p2 = planetsList[j];
+      let sep = Math.abs(p1.longitude - p2.longitude);
+      if (sep > 180) sep = 360 - sep;
+
+      let aspect = null;
+      if (Math.abs(sep - 120) <= 7) {
+        aspect = { type: "trine", name: "Trine (120°)", color: "#38bdf8", width: 1.6, dash: "" };
+      } else if (Math.abs(sep - 60) <= 5) {
+        aspect = { type: "sextile", name: "Sextile (60°)", color: "#38bdf8", width: 1.2, dash: "4 3" };
+      } else if (Math.abs(sep - 90) <= 7) {
+        aspect = { type: "square", name: "Square (90°)", color: "#f43f5e", width: 1.6, dash: "" };
+      } else if (Math.abs(sep - 180) <= 7) {
+        aspect = { type: "opposition", name: "Opposition (180°)", color: "#f43f5e", width: 2.0, dash: "" };
+      } else if (sep <= 7) {
+        aspect = { type: "conjunction", name: "Conjunction (0°)", color: "#f0c674", width: 2.2, dash: "" };
+      }
+
+      if (aspect) {
+        const ptA = polar(R_house_in, p1.longitude);
+        const ptB = polar(R_house_in, p2.longitude);
+        aspectLines.push({
+          ptA: ptA, ptB: ptB,
+          aspect: aspect,
+          p1Name: p1.name || p1.planet,
+          p2Name: p2.name || p2.planet,
+          sep: sep.toFixed(1)
+        });
+      }
+    }
+  }
+
+  aspectLines.forEach(function(l) {
+    const dashAttr = l.aspect.dash ? `stroke-dasharray="${l.aspect.dash}"` : '';
+    svgHtml += `
+      <line x1="${l.ptA.x}" y1="${l.ptA.y}" x2="${l.ptB.x}" y2="${l.ptB.y}"
+            stroke="${l.aspect.color}" stroke-width="${l.aspect.width}" stroke-opacity="0.75" ${dashAttr}
+            filter="url(#wheelChordGlow)">
+        <title>${l.aspect.name}: ${l.p1Name} ⇄ ${l.p2Name} (Açı: ${l.sep}°)</title>
+      </line>
+    `;
+  });
+
+  const sortedPlanets = planetsList.slice().sort(function(a, b){ return a.longitude - b.longitude; });
+  const baseR = (R_house_in + R_zod_in) / 2;
+
+  sortedPlanets.forEach(function(pl, idx) {
+    let rOffset = 0;
+    if (idx > 0) {
+      let diff = Math.abs(pl.longitude - sortedPlanets[idx - 1].longitude);
+      if (diff > 180) diff = 360 - diff;
+      if (diff < 7) {
+        rOffset = (idx % 2 === 0 ? 18 : -18);
+      }
+    }
+
+    const rPl = baseR + rOffset;
+    const pt = polar(rPl, pl.longitude);
+    const pName = pl.name || pl.planet;
+    const pGlyph = pl.symbol || "✦";
+    const pDeg = pl.formattedDegree || (Math.floor(pl.degInSign || 0) + "°");
+    const hText = pl.house ? (pl.house + ". " + (lang === "tr" ? "Ev" : (lang === "ru" ? "Дом" : "House"))) : "";
+    const tooltip = `${pName} (${pGlyph}): ${pDeg} ${pl.signName || pl.sign || ''} • ${hText}`;
+
+    svgHtml += `
+      <g class="wheel-planet-glyph" style="cursor:pointer;">
+        <circle cx="${pt.x}" cy="${pt.y}" r="11" fill="#180e2e" stroke="rgba(212,175,106,0.6)" stroke-width="1.2" />
+        <text x="${pt.x}" y="${pt.y}" text-anchor="middle" dominant-baseline="central" fill="#FFF9E6" font-size="12" font-weight="bold">
+          ${pGlyph}
+        </text>
+        <title>${tooltip}</title>
+      </g>
+    `;
+  });
+
+  // 4. Center Hub
+  svgHtml += `
+    <circle cx="${cx}" cy="${cy}" r="${R_core}" fill="url(#wheelHubGrad)" stroke="#f0c674" stroke-width="1.5" />
+    <path d="M ${cx} ${cy - 16} A 16 16 0 1 0 ${cx + 14} ${cy} A 12 12 0 1 1 ${cx} ${cy - 16} Z" fill="#e3c17d" opacity="0.85" />
+    <text x="${cx}" y="${cy + 24}" text-anchor="middle" fill="#e3c17d" font-size="9" font-family="'Cinzel', serif" letter-spacing="1">LUNARIS</text>
+  </svg>`;
+
+  container.innerHTML = svgHtml;
+};
+
 /* Global Initialization */
 document.addEventListener("DOMContentLoaded", function() {
   initPreloader();
@@ -2685,3 +3297,68 @@ document.addEventListener("DOMContentLoaded", function() {
   if (document.getElementById("wishStarfield")) window.initConstellationWishes();
   if (document.getElementById("moonRitualResult")) renderMoonPhase();
 });
+
+/* ==========================================================
+   ERİŞİLEBİLİRLİK TAMAMLAYICILARI
+   - Görünür etiketi olmayan form alanlarına dile göre erişilebilir ad
+     (axe "select-name" / "label" kritik ihlalleri).
+   - role="button" verilmiş div'ler klavyeyle de çalışsın (Enter / Boşluk).
+   ========================================================== */
+(function () {
+  var FIELD_NAMES = {
+    compatSign1: { tr: "Birinci burç", en: "First sign", ru: "Первый знак" },
+    compatSign2: { tr: "İkinci burç", en: "Second sign", ru: "Второй знак" },
+    wishCategory: { tr: "Niyet kategorisi", en: "Intention category", ru: "Категория намерения" },
+    blindUserSign: { tr: "Burcun", en: "Your sign", ru: "Ваш знак" },
+    blindCategory: { tr: "Yorum kategorisi", en: "Reading category", ru: "Категория прогноза" },
+    bayesianSignSelect: { tr: "Burç seçimi", en: "Sign", ru: "Знак" },
+    auraSignSelect: { tr: "Burç seçimi", en: "Sign", ru: "Знак" },
+    orbitSign1: { tr: "Birinci burç", en: "First sign", ru: "Первый знак" },
+    orbitSign2: { tr: "İkinci burç", en: "Second sign", ru: "Второй знак" },
+    synP1Date: { tr: "Birinci kişinin doğum tarihi", en: "First person's birth date", ru: "Дата рождения первого человека" },
+    synP2Date: { tr: "İkinci kişinin doğum tarihi", en: "Second person's birth date", ru: "Дата рождения второго человека" },
+    synP1Time: { tr: "Birinci kişinin doğum saati", en: "First person's birth time", ru: "Время рождения первого человека" },
+    synP2Time: { tr: "İkinci kişinin doğum saati", en: "Second person's birth time", ru: "Время рождения второго человека" },
+    coopShareLinkInput: { tr: "Davet bağlantısı", en: "Invite link", ru: "Ссылка-приглашение" },
+    avatarFileInput: { tr: "Profil fotoğrafı yükle", en: "Upload profile photo", ru: "Загрузить фото профиля" }
+  };
+  function currentLang(l) { return l || (typeof state !== "undefined" && state.lang) || "tr"; }
+  function nameFields(lang) {
+    lang = currentLang(lang);
+    document.querySelectorAll("input:not([type=hidden]), select, textarea").forEach(function (e) {
+      if ((e.labels && e.labels.length) || e.hasAttribute("aria-labelledby")) return;
+      var m = FIELD_NAMES[e.id];
+      if (m) { e.setAttribute("aria-label", m[lang] || m.tr); return; }
+      if (e.hasAttribute("aria-label") && !e.hasAttribute("data-auto-label")) return;
+      if (e.placeholder) { e.setAttribute("aria-label", e.placeholder); e.setAttribute("data-auto-label", "1"); }
+    });
+  }
+  window.lunarisNameFields = nameFields;
+  /* Modal arka planına tıklayınca kapat; profil fotoğrafı düğmesi dosya
+     seçiciyi açar. Satır içi onclick'li div'lerin yerini alır. */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (t && t.getAttribute && t.hasAttribute("data-backdrop-close")) {
+      var fn = window[t.getAttribute("data-backdrop-close")];
+      if (typeof fn === "function") fn();
+      return;
+    }
+    var opener = t && t.closest ? t.closest("[data-opens-file]") : null;
+    if (opener) {
+      var input = document.getElementById(opener.getAttribute("data-opens-file"));
+      if (input) input.click();
+    }
+  });
+  document.addEventListener("keydown", function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute || t.getAttribute("role") !== "button") return;
+    if (t.tagName === "BUTTON" || t.tagName === "A" || t.tagName === "INPUT") return;
+    if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); t.click(); }
+  });
+  var pending = 0;
+  function later() { if (pending) return; pending = setTimeout(function () { pending = 0; nameFields(); }, 400); }
+  document.addEventListener("DOMContentLoaded", function () {
+    nameFields();
+    if (window.MutationObserver) new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+  });
+})();

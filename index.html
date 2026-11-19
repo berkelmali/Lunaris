@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<script>try{if(sessionStorage.getItem("lunaris_seen"))document.documentElement.classList.add("lunaris-seen")}catch(e){}</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -31,9 +32,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Yeseva+One&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2.3.2">
+<link rel="stylesheet" href="style.css?v=2.3.4">
+<link rel="stylesheet" href="mystic-sim.css?v=2.3.4">
 </head>
 <body>
+<a class="skip-link" href="#icerik" data-i18n="skipLink">İçeriğe geç</a>
 <!-- ==========================================================
      LUNARIS PRELOADER (AÇILIŞ ANİMASYONU)
      ========================================================== -->
@@ -97,12 +100,13 @@
     <svg class="icon-svg" viewBox="0 0 40 40"><line x1="6" y1="12" x2="34" y2="12"/><line x1="6" y1="20" x2="34" y2="20"/><line x1="6" y1="28" x2="34" y2="28"/></svg>
   </button>
   <nav class="site-nav" id="siteNav">
-    <a href="benim-alanim.html" onclick="closeNav()">Benim Alanım</a>
+    <a href="benim-alanim.html" data-i18n="navPersonal" onclick="closeNav()">Benim Alanım</a>
     <a href="#tarot" data-i18n="navTarot" onclick="closeNav()">Tarot</a>
     <a href="#horoscope" data-i18n="navHoro" onclick="closeNav()">Burçlar</a>
     <a href="#deepreading" data-i18n="navDeep" onclick="closeNav()">Derin Analiz</a>
     <a href="#scientific" data-i18n="navScientific" onclick="closeNav()">Laboratuvar</a>
     <a href="#compat" data-i18n="navCompat" onclick="closeNav()">Uyum</a>
+    <a href="javascript:void(0)" data-i18n="navAudio" onclick="if(window.openCosmicAudioModal) openCosmicAudioModal(); closeNav();">Frekans Terapisi</a>
     <a href="araclar.html" data-i18n="navTools" onclick="closeNav()">Araçlar</a>
     <a href="blog.html" data-i18n="navBlog" onclick="closeNav()">Blog</a>
     <a href="#wall" data-i18n="navWall" onclick="closeNav()">Topluluk</a>
@@ -123,7 +127,7 @@
 <!-- ==========================================================
      YENİLENMİŞ KOZMİK GİRİŞ / KAYIT MODALI
      ========================================================== -->
-<div class="modal-overlay" id="authModalOverlay" style="display:none;" onclick="if(event.target===this) closeAuthModal();">
+<div class="modal-overlay" id="authModalOverlay" style="display:none;" data-backdrop-close="closeAuthModal">
   <div class="modal-box">
     <button class="modal-close" onclick="closeAuthModal()" aria-label="Kapat">×</button>
     
@@ -209,11 +213,11 @@
   </div>
 </div>
 
-<div class="modal-overlay" id="accountModalOverlay" style="display:none;" onclick="if(event.target===this) closeAccountModal();">
+<div class="modal-overlay" id="accountModalOverlay" style="display:none;" data-backdrop-close="closeAccountModal">
   <div class="modal-box account-box">
     <button class="modal-close" onclick="closeAccountModal()" aria-label="Kapat">×</button>
     <div class="account-profile-header">
-      <div class="account-avatar-wrapper" title="Profil fotoğrafını değiştir" onclick="document.getElementById('avatarFileInput').click();">
+      <div class="account-avatar-wrapper" title="Profil fotoğrafını değiştir" role="button" tabindex="0" aria-label="Profil fotoğrafını değiştir" data-opens-file="avatarFileInput">
         <div class="account-avatar-large" id="accountAvatarLarge">✦</div>
         <div class="avatar-edit-overlay">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
@@ -237,12 +241,12 @@
       </div>
       <div style="font-size:0.75rem; color:var(--mist); margin-bottom:6px;" data-i18n="presetAvatarsLabel">Veya Mistik İkon Seç:</div>
       <div class="avatar-presets-row">
-        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Luna')" aria-label="Hazır avatar 1"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Luna" alt="Preset"></button>
-        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Orion')" aria-label="Hazır avatar 2"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Orion" alt="Preset"></button>
-        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Selena')" aria-label="Hazır avatar 3"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Selena" alt="Preset"></button>
-        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Astra')" aria-label="Hazır avatar 4"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Astra" alt="Preset"></button>
-        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Cosmos')" aria-label="Hazır avatar 5"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Cosmos" alt="Preset"></button>
-        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Zenith')" aria-label="Hazır avatar 6"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Zenith" alt="Preset"></button>
+        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Luna')" aria-label="Hazır avatar 1"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Luna" width="48" height="48" alt="Preset"></button>
+        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Orion')" aria-label="Hazır avatar 2"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Orion" width="48" height="48" alt="Preset"></button>
+        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Selena')" aria-label="Hazır avatar 3"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Selena" width="48" height="48" alt="Preset"></button>
+        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Astra')" aria-label="Hazır avatar 4"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Astra" width="48" height="48" alt="Preset"></button>
+        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Cosmos')" aria-label="Hazır avatar 5"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Cosmos" width="48" height="48" alt="Preset"></button>
+        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Zenith')" aria-label="Hazır avatar 6"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Zenith" width="48" height="48" alt="Preset"></button>
       </div>
     </div>
 
@@ -253,6 +257,13 @@
         <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
         <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
       </div>
+    </div>
+    <div class="account-pref-row fcm-notif-row" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--sp-4); padding-bottom:var(--sp-3); border-bottom:1px solid rgba(212,175,106,0.15);">
+      <div style="display:flex; flex-direction:column; gap:2px;">
+        <span style="font-size:0.85rem; color:var(--gold);" data-i18n="fcmNotifLabel">🔔 Kozmik Bildirimler:</span>
+        <span style="font-size:0.75rem; color:var(--mist);" data-i18n="fcmNotifDesc">Doğum haritası ve tarot açılım güncellemeleri</span>
+      </div>
+      <button type="button" class="btn-notif-optin" id="btnEnableNotifications" onclick="enablePushNotifications()" data-i18n="enableNotifBtn">Bildirimleri Aç</button>
     </div>
     <div class="account-subtabs">
       <button class="account-subtab-btn active" id="tabAccountTarot" onclick="switchAccountTab('tarot')" data-i18n="tabTarotHist">🃏 Tarot Fallarım</button>
@@ -265,7 +276,7 @@
   </div>
 </div>
 
-<div class="modal-overlay" id="legalModalOverlay" style="display:none;" onclick="if(event.target===this) closeLegalModal();">
+<div class="modal-overlay" id="legalModalOverlay" style="display:none;" data-backdrop-close="closeLegalModal">
   <div class="modal-box legal-modal-box">
     <button class="modal-close" onclick="closeLegalModal()" aria-label="Kapat">×</button>
     <div class="auth-modal-header" style="margin-bottom:8px;">
@@ -314,6 +325,7 @@
   </div>
 </div>
 
+<main id="icerik" tabindex="-1">
 <div class="hero">
   <div>
     <div class="hero-eyebrow" data-i18n="heroEyebrow">Kartlar & Yıldızlar</div>
@@ -333,6 +345,10 @@
         <span class="ti-icon" id="todayMoonIcon"></span>
         <div class="ti-text"><span class="ti-label" data-i18n="moonLabel">Ay Evresi</span><strong id="todayMoonText"></strong></div>
       </div>
+      <div class="today-item" id="todayRetroItem" style="display:none;">
+        <span class="ti-icon" style="font-size:1.25rem;">🪐</span>
+        <div class="ti-text"><span class="ti-label" data-i18n="celestialEventLabel">Gökyüzü Havası</span><strong id="todayRetroText"></strong></div>
+      </div>
     </div>
   </div>
   <div class="hero-art">
@@ -342,8 +358,10 @@
       <div class="hero-card">
         <div class="tcard-content">
           <div class="hc-label" data-i18n="heroCardLabel">Bugünün Yıldızı</div>
+          <div class="hc-glyph" id="heroStarGlyph" aria-hidden="true"></div>
           <div class="hc-icon" id="heroStarIcon"></div>
           <div class="hc-name" id="heroStarName"></div>
+          <div class="hc-meta" id="heroStarMeta"></div>
         </div>
       </div>
     </div>
@@ -355,6 +373,7 @@
   <a href="#tarot" class="sec-chip" onclick="LunarisMobile.hapticImpact('LIGHT')" data-i18n="chipTarot">🃏 Tarot Açılımı</a>
   <a href="#horoscope" class="sec-chip" onclick="LunarisMobile.hapticImpact('LIGHT')" data-i18n="chipHoro">⭐ Günlük Burç</a>
   <a href="#compat" class="sec-chip" onclick="LunarisMobile.hapticImpact('LIGHT')" data-i18n="chipCompat">💫 Burç Uyumu</a>
+  <button type="button" class="sec-chip" onclick="if(window.LunarisMobile) LunarisMobile.hapticImpact('LIGHT'); if(window.openCosmicAudioModal) openCosmicAudioModal();" data-i18n="chipAudio" style="background:linear-gradient(135deg, rgba(138,79,255,0.18), rgba(212,175,106,0.14)); border-color:rgba(212,175,106,0.4); color:var(--gold-bright);">🎵 Frekans Terapisi</button>
   <a href="araclar.html" class="sec-chip" onclick="LunarisMobile.hapticImpact('LIGHT')" data-i18n="chipTools">🔮 Kozmik Araçlar</a>
   <a href="#wishfield" class="sec-chip" onclick="LunarisMobile.hapticImpact('LIGHT')" data-i18n="chipWish">🌟 Dilek Feneri</a>
   <a href="#wall" class="sec-chip" onclick="LunarisMobile.hapticImpact('LIGHT')" data-i18n="chipWall">🌌 Topluluk Duvarı</a>
@@ -392,106 +411,123 @@
 <section id="tarot">
   <h2 class="section-title" data-i18n="tarotTitle">Kartlarını Çek</h2>
   <p class="section-text" data-i18n="tarotText">Zihnini boşalt, aklındaki soruyu düşün ve üç kartlık açılımını gör: geçmişin, şimdin ve geleceğin.</p>
+  <div class="tarot-intent-bar" id="tarotIntentBar">
+    <span class="tarot-intent-prompt" data-i18n="tarotIntentPrompt">Niyetini Seç:</span>
+    <div class="tarot-intent-pills" role="group" aria-label="Tarot Niyeti">
+      <button type="button" class="tarot-intent-pill active" data-intent="general" onclick="setTarotIntent('general')" data-i18n="tarotIntentGeneral">✨ Genel Rehberlik</button>
+      <button type="button" class="tarot-intent-pill" data-intent="love" onclick="setTarotIntent('love')" data-i18n="tarotIntentLove">💖 Aşk &amp; İlişkiler</button>
+      <button type="button" class="tarot-intent-pill" data-intent="career" onclick="setTarotIntent('career')" data-i18n="tarotIntentCareer">⚡ İş &amp; Kariyer</button>
+      <button type="button" class="tarot-intent-pill" data-intent="health" onclick="setTarotIntent('health')" data-i18n="tarotIntentHealing">🌿 İç Huzur &amp; Şifa</button>
+      <button type="button" class="tarot-intent-pill" data-intent="money" onclick="setTarotIntent('money')" data-i18n="tarotIntentMoney">💰 Bolluk &amp; Kısmet</button>
+    </div>
+  </div>
+  <!-- Destenin ne olduğunu açıkça söyle: yalnızca Büyük Arkana ile okumak
+       meşru ve yaygın bir pratik, ama kullanıcı 78 kartlık deste varsayabilir. -->
+  <p class="tarot-deck-note" data-i18n="tarotDeckNote">22 kartlık Büyük Arkana · Rider–Waite–Smith · düz okuma · Görseller: Pamela Colman Smith, 1909 (kamu malı)</p>
   <div class="tarot-controls">
     <button class="btn-primary" id="drawBtn" onclick="drawSpread()" data-i18n="drawBtn">Kartları Çek</button>
-    <button type="button" class="btn-primary" id="coopTarotBtn" onclick="openCoopModal()" style="margin-left:8px; background:linear-gradient(135deg, rgba(123,79,166,0.55), rgba(212,175,106,0.35)); border:1px solid var(--gold);" data-i18n="coopTarotBtn">✦ Ortak (Co-Op) Fal</button>
+    <button type="button" class="btn-primary coop-tarot-launch-btn" id="coopTarotBtn" onclick="openCoopModal()" style="margin-left:8px;" data-i18n="coopTarotBtn">👥 Arkadaşınla Ortak Açılım Yap (Co-Op Tarot)</button>
   </div>
   <div class="tarot-spread" id="tarotSpread"></div>
   <div class="combo-reading tarot-ml-card" id="comboReading" style="display:none;">
     <div class="tarot-ml-header">
       <div class="tarot-ml-badge">
         <span class="tml-pulse"></span>
-        <span data-i18n="tarotMlTitle">✦ Günün Kozmik Tarot Açılımı</span>
+        <span data-i18n="tarotMlTitle">✦ Üç Kartın Sana Mesajı</span>
       </div>
-      <div class="tarot-ml-version">Kozmik Rehberlik</div>
+      <div class="tarot-ml-version" id="tarotMlModelBadge">✨ Akıllı Sezgi Motoru (ML)</div>
     </div>
 
-    <!-- Rezonans ve Kozmik Çevre -->
-    <div class="tarot-ml-meta-grid">
-      <div class="tml-meta-box">
-        <div class="tml-meta-head-row">
-          <div class="tml-meta-label" data-i18n="tarotResonanceLabel">Kozmik Uyum & Akış</div>
-          <span class="tml-info-pill" title="Gökyüzü gezegen saatleri ve Ay fazı ile uyum derecesi">✦ Göksel Uyum</span>
-        </div>
-        <div class="tml-meta-val" id="tarotMlResonance"><span class="tml-score-num">--</span>%</div>
-        <div class="tml-score-bar-wrap">
-          <div class="tml-score-bar" id="tarotMlResonanceBar" style="width: 0%;"></div>
-        </div>
-        <div class="tml-res-explanation" id="tarotMlResExplanation">--</div>
-      </div>
-      <div class="tml-meta-box">
-        <div class="tml-meta-label" data-i18n="tarotPlanetaryImpact">Günün Gökyüzü Havası</div>
-        <div class="tml-meta-sub" id="tarotMlCelestial">--</div>
-      </div>
-    </div>
-
-    <!-- Element Simyası Çubukları -->
-    <div class="tarot-alchemy-box">
-      <div class="tml-alchemy-head">
-        <span class="tml-alchemy-title" data-i18n="tarotAlchemyTitle">✨ Element Dengen (Bugünkü Ruh Halin)</span>
-        <span class="tml-alchemy-desc" id="tarotMlAlchemyDesc">--</span>
-      </div>
-      <div class="tml-elements-grid">
-        <div class="tml-elem-item elem-fire">
-          <span class="tml-elem-icon">🔥</span>
-          <span class="tml-elem-name" data-i18n="elemFire">Ateş</span>
-          <div class="tml-elem-bar-wrap"><div class="tml-elem-bar" id="tarotElemFire" style="width:0%"></div></div>
-          <span class="tml-elem-val" id="tarotElemFireVal">0%</span>
-        </div>
-        <div class="tml-elem-item elem-water">
-          <span class="tml-elem-icon">💧</span>
-          <span class="tml-elem-name" data-i18n="elemWater">Su</span>
-          <div class="tml-elem-bar-wrap"><div class="tml-elem-bar" id="tarotElemWater" style="width:0%"></div></div>
-          <span class="tml-elem-val" id="tarotElemWaterVal">0%</span>
-        </div>
-        <div class="tml-elem-item elem-air">
-          <span class="tml-elem-icon">💨</span>
-          <span class="tml-elem-name" data-i18n="elemAir">Hava</span>
-          <div class="tml-elem-bar-wrap"><div class="tml-elem-bar" id="tarotElemAir" style="width:0%"></div></div>
-          <span class="tml-elem-val" id="tarotElemAirVal">0%</span>
-        </div>
-        <div class="tml-elem-item elem-earth">
-          <span class="tml-elem-icon">🌿</span>
-          <span class="tml-elem-name" data-i18n="elemEarth">Toprak</span>
-          <div class="tml-elem-bar-wrap"><div class="tml-elem-bar" id="tarotElemEarth" style="width:0%"></div></div>
-          <span class="tml-elem-val" id="tarotElemEarthVal">0%</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4-Parçalı Kozmik Yolculuk Hikayesi & Rehberlik -->
+    <!-- Anlatıcı 3-Kart Hikayesi (Ana Görünüm) -->
     <div class="tarot-synthesis-body">
-      <div class="tml-jung-badge" data-i18n="tarotJungBadge">🛤️ Kozmik Yolculuğun (Üç Kartın Hikayesi)</div>
-      <p class="combo-text" id="comboText"></p>
-      <div class="tarot-cognitive-box" id="tarotCognitiveBox" style="display:none;"></div>
-      <div class="tarot-shadow-box" id="tarotShadowBox" style="display:none;"></div>
-    </div>
-
-    <!-- Kategori Enerji Dağılım Hapları -->
-    <div class="tarot-energy-pills" id="tarotEnergyPills">
-      <div class="te-pill" data-cat="love"><span class="te-icon">💖</span><span data-i18n="tarotEnergyLove">Aşk</span> <strong id="teScoreLove">--</strong></div>
-      <div class="te-pill" data-cat="career"><span class="te-icon">⚡</span><span data-i18n="tarotEnergyCareer">Kariyer</span> <strong id="teScoreCareer">--</strong></div>
-      <div class="te-pill" data-cat="luck"><span class="te-icon">✨</span><span data-i18n="tarotEnergyLuck">Şans</span> <strong id="teScoreLuck">--</strong></div>
-      <div class="te-pill" data-cat="health"><span class="te-icon">🌿</span><span data-i18n="tarotEnergyHealth">Şifa & Ruh</span> <strong id="teScoreHealth">--</strong></div>
-      <div class="te-pill" data-cat="money"><span class="te-icon">💰</span><span data-i18n="tarotEnergyMoney">Maddiyat</span> <strong id="teScoreMoney">--</strong></div>
-    </div>
-
-    <!-- ML Eylem Direktifi & Günün Mantrası -->
-    <div class="tarot-footer-grid">
-      <div class="tml-advice-card">
-        <div class="tml-card-tag" data-i18n="tarotAdviceTitle">💡 Kozmik Rehberlik</div>
-        <p id="tarotMlAdvice" class="tml-advice-text">--</p>
-      </div>
-      <div class="tml-mantra-card">
-        <div class="tml-card-tag" data-i18n="tarotMantraTitle">🔮 Günün Kozmik Mantrası</div>
-        <p id="tarotMlMantra" class="tml-mantra-text">--</p>
+      <div class="tml-jung-badge" data-i18n="tarotJungBadge">🛤️ Üç Kartın Hikayesi (Geçmiş · Şimdi · Gelecek)</div>
+      <div class="combo-text" id="comboText"></div>
+      <div class="tarot-guidance-duo">
+        <div class="tarot-cognitive-box" id="tarotCognitiveBox" style="display:none;"></div>
+        <div class="tarot-shadow-box" id="tarotShadowBox" style="display:none;"></div>
       </div>
     </div>
+
+    <!-- Günün Niyet Cümlesi -->
+    <div class="tml-mantra-card tml-mantra-featured">
+      <div class="tml-card-tag" data-i18n="tarotMantraTitle">🔮 Günün Niyet Cümlesi</div>
+      <p id="tarotMlMantra" class="tml-mantra-text">--</p>
+    </div>
+
+    <!-- İsteğe Bağlı Açılır Gökyüzü, Element & Enerji Detayları -->
+    <details class="tarot-deep-details" id="tarotDeepDetails">
+      <summary class="tarot-details-summary" data-i18n="tarotDetailsToggle">🌌 Gökyüzü, Element ve Enerji Detaylarını Gör</summary>
+      <div class="tarot-details-inner">
+        <div class="tarot-ml-meta-grid">
+          <div class="tml-meta-box">
+            <div class="tml-meta-head-row">
+              <div class="tml-meta-label" data-i18n="tarotResonanceLabel">Bugünkü Enerji Uyumu</div>
+              <span class="tml-info-pill" title="Kartların ve bugünkü ruh halinin yapay zeka (ML) analizi">✦ ML Sentezi</span>
+            </div>
+            <div class="tml-meta-val" id="tarotMlResonance"><span class="tml-score-num">--</span></div>
+            <div class="tml-score-bar-wrap">
+              <div class="tml-score-bar" id="tarotMlResonanceBar" style="width: 0%;"></div>
+            </div>
+            <div class="tml-res-explanation" id="tarotMlResExplanation">--</div>
+          </div>
+          <div class="tml-meta-box">
+            <div class="tml-meta-label" data-i18n="tarotPlanetaryImpact">Günün Ay & Ruh Hali</div>
+            <div class="tml-meta-sub" id="tarotMlCelestial">--</div>
+          </div>
+        </div>
+
+        <div class="tarot-alchemy-box">
+          <div class="tml-alchemy-head">
+            <span class="tml-alchemy-title" data-i18n="tarotAlchemyTitle">✨ Bugünkü Ruh Halin</span>
+            <span class="tml-alchemy-desc" id="tarotMlAlchemyDesc">--</span>
+          </div>
+          <div class="tml-elements-grid">
+            <div class="tml-elem-item elem-fire">
+              <span class="tml-elem-icon">🔥</span>
+              <span class="tml-elem-name" data-i18n="elemFire">Ateş · Heves</span>
+              <div class="tml-elem-bar-wrap"><div class="tml-elem-bar" id="tarotElemFire" style="width:0%"></div></div>
+              <span class="tml-elem-val" id="tarotElemFireVal">--</span>
+            </div>
+            <div class="tml-elem-item elem-water">
+              <span class="tml-elem-icon">💧</span>
+              <span class="tml-elem-name" data-i18n="elemWater">Su · Sezgi</span>
+              <div class="tml-elem-bar-wrap"><div class="tml-elem-bar" id="tarotElemWater" style="width:0%"></div></div>
+              <span class="tml-elem-val" id="tarotElemWaterVal">--</span>
+            </div>
+            <div class="tml-elem-item elem-air">
+              <span class="tml-elem-icon">💨</span>
+              <span class="tml-elem-name" data-i18n="elemAir">Hava · Zihin</span>
+              <div class="tml-elem-bar-wrap"><div class="tml-elem-bar" id="tarotElemAir" style="width:0%"></div></div>
+              <span class="tml-elem-val" id="tarotElemAirVal">--</span>
+            </div>
+            <div class="tml-elem-item elem-earth">
+              <span class="tml-elem-icon">🌿</span>
+              <span class="tml-elem-name" data-i18n="elemEarth">Toprak · Huzur</span>
+              <div class="tml-elem-bar-wrap"><div class="tml-elem-bar" id="tarotElemEarth" style="width:0%"></div></div>
+              <span class="tml-elem-val" id="tarotElemEarthVal">--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tarot-energy-pills" id="tarotEnergyPills">
+          <div class="te-pill" data-cat="love"><span class="te-icon">💖</span><span data-i18n="tarotEnergyLove">Aşk</span> <strong id="teScoreLove">--</strong></div>
+          <div class="te-pill" data-cat="career"><span class="te-icon">⚡</span><span data-i18n="tarotEnergyCareer">Kariyer</span> <strong id="teScoreCareer">--</strong></div>
+          <div class="te-pill" data-cat="luck"><span class="te-icon">✨</span><span data-i18n="tarotEnergyLuck">Şans</span> <strong id="teScoreLuck">--</strong></div>
+          <div class="te-pill" data-cat="health"><span class="te-icon">🌿</span><span data-i18n="tarotEnergyHealth">Şifa & Ruh</span> <strong id="teScoreHealth">--</strong></div>
+          <div class="te-pill" data-cat="money"><span class="te-icon">💰</span><span data-i18n="tarotEnergyMoney">Maddiyat</span> <strong id="teScoreMoney">--</strong></div>
+        </div>
+
+        <div class="tml-advice-card" style="margin-top:14px;">
+          <div class="tml-card-tag" data-i18n="tarotAdviceTitle">💡 Kozmik Rehberlik</div>
+          <p id="tarotMlAdvice" class="tml-advice-text">--</p>
+        </div>
+      </div>
+    </details>
 
     <!-- 1-Tap Duvara Paylaşım Köprüsü -->
     <div class="tarot-share-actions" style="margin-top:16px; text-align:center;">
       <button type="button" class="btn-primary tarot-share-wall-btn" id="tarotShareWallBtn" onclick="shareTarotReadingToWall()" style="background:linear-gradient(135deg, rgba(212,175,106,0.4), rgba(123,79,166,0.6)); border:1px solid var(--gold); padding:10px 22px; font-weight:600; font-size:0.92rem; display:inline-flex; align-items:center; gap:8px;">
-        <span>✨</span> <span data-i18n="shareTarotWallBtn">Bugünkü Falımı Duvara Paylaş</span>
+        <span>✨</span> <span data-i18n="shareTarotWallBtn">Bugünkü Enerjimi Duvara Paylaş</span>
       </button>
     </div>
 
@@ -503,7 +539,7 @@
 <!-- ==========================================================
      CO-OP İKİ KİŞİLİK TAROT MODALI (100% Free / Serverless)
      ========================================================== -->
-<div class="modal-overlay" id="coopModalOverlay" style="display:none;" onclick="if(event.target===this) closeCoopModal();">
+<div class="modal-overlay" id="coopModalOverlay" style="display:none;" data-backdrop-close="closeCoopModal">
   <div class="modal-box" style="max-width:480px; text-align:center;">
     <button class="modal-close" onclick="closeCoopModal()" aria-label="Kapat">×</button>
     <div class="auth-modal-header">
@@ -528,11 +564,11 @@
     <!-- 2. Durum: Kart Çekme & Davet Paylaşımı -->
     <div id="coopStepActive" style="display:none;">
       <div id="coopInviteShareBox" style="margin-bottom:16px; padding:12px; border:1px dashed var(--gold); border-radius:10px; background:rgba(212,175,106,0.06); text-align:left;">
-        <p style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px; font-weight:600;">✦ Davet Bağlantın Hazır</p>
-        <p style="font-size:0.75rem; color:var(--mist); margin-bottom:8px;">Bu linki arkadaşına gönder, aynı anda falınıza bakın:</p>
+        <p style="font-size:0.85rem; color:var(--gold-bright); margin-bottom:4px; font-weight:600;" data-i18n="coopInviteReady">✦ Davet Bağlantın Hazır</p>
+        <p style="font-size:0.75rem; color:var(--mist); margin-bottom:8px;" data-i18n="coopInviteHint">Bu linki arkadaşına gönder, aynı anda falınıza bakın:</p>
         <div style="display:flex; gap:6px;">
           <input type="text" id="coopShareLinkInput" class="auth-input" readonly style="font-size:0.8rem; flex:1;">
-          <button class="btn-primary" onclick="copyCoopLink()" style="padding:0 12px; font-size:0.8rem;">Kopyala</button>
+          <button class="btn-primary" onclick="copyCoopLink()" style="padding:0 12px; font-size:0.8rem;" data-i18n="coopCopyBtn">Kopyala</button>
         </div>
       </div>
 
@@ -543,8 +579,8 @@
 
       <div id="coopWaitingNotice" style="display:none; padding:16px; text-align:center;">
         <div class="tml-pulse" style="margin: 0 auto 10px;"></div>
-        <p style="font-size:0.92rem; color:var(--gold); font-weight:600;">Kartın kilitlendi! Karşı tarafın kartını çekmesi bekleniyor...</p>
-        <span style="font-size:0.78rem; color:var(--mist); display:block; margin-top:6px;">Anti-cheat koruması devrede. İki kart da çekildiğinde ortak sentez anında açılacak.</span>
+        <p style="font-size:0.92rem; color:var(--gold); font-weight:600;" data-i18n="coopWaitingLock">Kartın kilitlendi! Karşı tarafın kartını çekmesi bekleniyor...</p>
+        <span style="font-size:0.78rem; color:var(--mist); display:block; margin-top:6px;" data-i18n="coopWaitingSub">Anti-cheat koruması devrede. İki kart da çekildiğinde ortak sentez anında açılacak.</span>
       </div>
     </div>
 
@@ -561,7 +597,7 @@
         <strong style="color:var(--gold); font-size:0.88rem;" id="coopThemeTitle">Ortak Yorum</strong>
         <p style="font-size:0.85rem; color:var(--light); line-height:1.5; margin-top:4px;" id="coopInsightText"></p>
       </div>
-      <button class="btn-primary" style="width:100%; margin-top:14px;" onclick="closeCoopModal()">Kapat</button>
+      <button class="btn-primary" style="width:100%; margin-top:14px;" onclick="closeCoopModal()" data-i18n="coopCloseBtn">Kapat</button>
     </div>
   </div>
 </div>
@@ -606,6 +642,63 @@
 
 <div class="divider"><span>✦</span></div>
 
+<section id="gokmekanigi" class="sky-sim" aria-labelledby="skySimTitle">
+  <p class="sky-sim-eyebrow" data-i18n="simEyebrow">Canlı Efemeris</p>
+  <h2 class="section-title" id="skySimTitle" data-i18n="simTitle">Gök Mekaniği</h2>
+  <p class="section-text" data-i18n="simText">Gezegenlerin bu anki gerçek konumları. Zamanı ileri geri sar; retroları, açıları ve Venüs'ün gülünü kendi gözünle izle.</p>
+  <div class="sky-sim-card">
+    <div class="sky-sim-visual">
+      <div class="sky-sim-views" role="group" aria-labelledby="skySimTitle">
+        <button type="button" class="sky-sim-view is-active" data-view="wheel" aria-pressed="true" data-i18n="simViewWheel">Zodyak Çarkı</button>
+        <button type="button" class="sky-sim-view" data-view="loops" aria-pressed="false" data-i18n="simViewLoops">Gezegen Dansı</button>
+      </div>
+      <div class="sky-sim-stage">
+        <canvas id="skySimCanvas" class="sky-sim-canvas" tabindex="0" role="img" aria-label="Gökyüzü simülasyonu" width="560" height="560"></canvas>
+      </div>
+      <p class="sky-sim-caption" id="skySimCaption"></p>
+    </div>
+    <div class="sky-sim-side">
+      <dl class="sky-sim-readout">
+        <div class="sky-sim-row-item"><dt data-i18n="simDateLabel">Gökyüzü anı</dt><dd id="skySimDate">—</dd></div>
+        <div class="sky-sim-row-item"><dt data-i18n="simMoonLabel">Ay</dt><dd id="skySimMoon">—</dd></div>
+        <div class="sky-sim-row-item"><dt data-i18n="simRetroLabel">Retro gezegenler</dt><dd id="skySimRetro">—</dd></div>
+        <div class="sky-sim-row-item"><dt data-i18n="simAspectLabel">En sıkı açılar</dt><dd><ul class="sky-sim-aspects" id="skySimAspects"></ul></dd></div>
+      </dl>
+      <div class="sky-sim-controls">
+        <div class="sky-sim-transport">
+          <button type="button" class="sky-sim-btn sky-sim-icon" id="skySimDir" aria-pressed="false" aria-label="Zaman yönünü çevir"><span aria-hidden="true">⇄</span></button>
+          <button type="button" class="sky-sim-btn sky-sim-play" id="skySimPlay" aria-pressed="false"><span class="sky-sim-play-icon" aria-hidden="true">▶</span> <span class="sky-sim-play-label">Oynat</span></button>
+          <label class="sky-sim-speed"><span data-i18n="simSpeedLabel">Hız</span>
+            <select id="skySimSpeed">
+              <option value="0">1 saat / sn</option>
+              <option value="1" selected>1 gün / sn</option>
+              <option value="2">1 hafta / sn</option>
+              <option value="3">1 ay / sn</option>
+              <option value="4">1 yıl / sn</option>
+            </select>
+          </label>
+        </div>
+        <input type="range" class="sky-sim-range" id="skySimRange" aria-label="Zaman çizelgesi (1900–2100)">
+        <div class="sky-sim-jump">
+          <button type="button" class="sky-sim-btn" id="skySimNow" data-i18n="simNow">Şimdi</button>
+          <button type="button" class="sky-sim-btn sky-sim-gold" id="skySimBirth" data-i18n="simBirth">Doğum Anım</button>
+          <label class="sky-sim-date"><span class="sky-sim-sr" data-i18n="simDateInput">Tarihe git</span><input type="date" id="skySimDateInput" min="1900-01-01" max="2100-12-31"></label>
+        </div>
+        <p class="sky-sim-note" id="skySimNote" hidden></p>
+      </div>
+      <ul class="sky-sim-legend">
+        <li><span class="sky-sim-swatch" style="background:#F0C674"></span><span data-i18n="simLegendConj">Kavuşum</span></li>
+        <li><span class="sky-sim-swatch" style="background:#38BDF8"></span><span data-i18n="simLegendSoft">Üçgen · Sekstil</span></li>
+        <li><span class="sky-sim-swatch" style="background:#F43F5E"></span><span data-i18n="simLegendHard">Kare · Karşıt · Retro</span></li>
+      </ul>
+      <p class="sky-sim-source" data-i18n="simSource">Konumlar Astronomy Engine ile hesaplanır: jeosantrik, tarih ekliptiği, yaklaşık 1 yay dakikası doğruluk. Klavye: Boşluk oynat, oklar ±1 gün (Shift ±30).</p>
+    </div>
+  </div>
+  <p class="sky-sim-sr" id="skySimLive" aria-live="polite"></p>
+</section>
+
+<div class="divider"><span>✦</span></div>
+
 <section id="horoscope">
   <h2 class="section-title" data-i18n="horoTitle">Bugünün Burç Yorumları</h2>
   <p class="section-text" data-i18n="horoText">Burcunu seç, evrenin bugün senin için ne hazırladığına bak.</p>
@@ -627,9 +720,9 @@
 
 <div class="divider"><span>✦</span></div>
 
-<!-- ML DERİN ASTROLOJİ BÖLÜMÜ -->
+<!-- DERİN ASTROLOJİ & DOĞUM HARİTASI BÖLÜMÜ -->
 <section id="deepreading">
-  <span class="section-eyebrow" data-i18n="deepEyebrow">ML Astroloji Motoru</span>
+  <span class="section-eyebrow" data-i18n="deepEyebrow">Kozmik Astroloji Pusulası</span>
   <h2 class="section-title" data-i18n="deepTitle">Derin Astroloji &amp; Doğum Haritası</h2>
   <p class="section-text" data-i18n="deepText">Doğum tarihinle astrolojik DNA'nı çöz.</p>
 
@@ -639,16 +732,16 @@
       <div class="deep-field">
         <label class="deep-label" for="deepBirthDate" data-i18n="deepBirthLabel">Doğum Tarihin</label>
         <input type="date" id="deepBirthDate" class="deep-input"
-               min="1920-01-01" max="2015-12-31">
+               min="1900-01-01">
       </div>
       <div class="deep-field">
         <label class="deep-label" for="deepBirthHour" data-i18n="deepHourLabel">Doğum Saatin ve Dakikan</label>
         <input type="time" id="deepBirthHour" class="deep-input" data-i18n-ph="deepHourPh" placeholder="ör. 14:30">
         <div class="deep-time-precision-row">
-          <span class="deep-precision-tip" data-i18n="deepHourNotice">✨ Tam doğum saatini bilmiyorsan hiç dert etme; kutucuğu işaretle, senin için Güneş tabanlı huzurlu bir harita oluşturalım.</span>
+          <span class="deep-precision-tip" data-i18n="deepHourNotice">✨ Doğum saatini tam bilmiyorsan hiç endişelenme; geleneksel astrolojide Güneş'in doğuş anı (06:00) referans alınarak gezegen yerleşimlerin ve öz enerjin en berrak haliyle hesaplanır.</span>
           <label class="deep-unknown-time-label">
             <input type="checkbox" id="deepUnknownTime" onchange="toggleUnknownTime(this.checked)">
-            <span data-i18n="deepUnknownTime">Doğum saatimi tam bilmiyorum (Güneş Haritası)</span>
+            <span data-i18n="deepUnknownTime">Doğum saatimi tam bilmiyorum (Gündoğumu 06:00)</span>
           </label>
         </div>
       </div>
@@ -658,73 +751,83 @@
            value = "enlem,boylam,saatDilimi" -->
       <div class="deep-field">
         <label class="deep-label" for="deepBirthCity" data-i18n="deepCityLabel">Doğum Yerin (Yükselen burç için)</label>
-        <select id="deepBirthCity" class="deep-input">
-          <option value="41.0082,28.9784,3" selected>İstanbul</option>
-          <option value="" data-i18n="deepCityNone">Seçilmedi</option>
+        <div class="deep-city-input-group" style="display:flex; flex-direction:column; gap:8px;">
+          <div style="position:relative;">
+            <input type="text" id="deepCitySearchInput" class="deep-input" style="width:100%; box-sizing:border-box;"
+                   placeholder="Dünya genelinde şehir ara (ör. Muğla, Berlin, Tokyo)..."
+                   oninput="handleCitySearchDebounced(this.value)">
+            <div id="deepCitySearchResults" class="deep-city-dropdown" style="display:none; position:absolute; top:100%; left:0; right:0; z-index:50; background:rgba(18,10,32,0.98); border:1px solid var(--gold); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.6); max-height:220px; overflow-y:auto; margin-top:4px;"></div>
+          </div>
+          <div id="deepGeocodedBadge" style="display:none; padding:6px 12px; border-radius:8px; background:rgba(212,175,106,0.15); border:1px solid rgba(212,175,106,0.35); font-size:0.82rem; color:var(--gold-light);"></div>
+          <select id="deepBirthCity" class="deep-input" onchange="handlePresetCitySelected(this.value)">
+            <option id="deepGeocodedOption" value="geocoded" style="display:none;"></option>
+            <option value="41.0082,28.9784,3" data-tz="Europe/Istanbul" selected>İstanbul</option>
+            <option value="" data-i18n="deepCityNone">Seçilmedi</option>
           <optgroup label="Türkiye / KKTC">
-            <option value="39.9334,32.8597,3">Ankara</option>
-            <option value="38.4237,27.1428,3">İzmir</option>
-            <option value="40.1826,29.0665,3">Bursa</option>
-            <option value="36.8969,30.7133,3">Antalya</option>
-            <option value="37.0000,35.3213,3">Adana</option>
-            <option value="36.8000,34.6333,3">Mersin</option>
-            <option value="37.8746,32.4932,3">Konya</option>
-            <option value="37.0662,37.3833,3">Gaziantep</option>
-            <option value="41.2867,36.3300,3">Samsun</option>
-            <option value="41.0027,39.7168,3">Trabzon</option>
-            <option value="37.9144,40.2306,3">Diyarbakır</option>
-            <option value="38.7312,35.4787,3">Kayseri</option>
-            <option value="39.7767,30.5206,3">Eskişehir</option>
-            <option value="39.9000,41.2700,3">Erzurum</option>
-            <option value="38.4891,43.4089,3">Van</option>
-            <option value="35.1856,33.3823,3">Lefkoşa (KKTC)</option>
+            <option value="39.9334,32.8597,3" data-tz="Europe/Istanbul">Ankara</option>
+            <option value="38.4237,27.1428,3" data-tz="Europe/Istanbul">İzmir</option>
+            <option value="40.1826,29.0665,3" data-tz="Europe/Istanbul">Bursa</option>
+            <option value="36.8969,30.7133,3" data-tz="Europe/Istanbul">Antalya</option>
+            <option value="37.0000,35.3213,3" data-tz="Europe/Istanbul">Adana</option>
+            <option value="36.8000,34.6333,3" data-tz="Europe/Istanbul">Mersin</option>
+            <option value="37.8746,32.4932,3" data-tz="Europe/Istanbul">Konya</option>
+            <option value="37.0662,37.3833,3" data-tz="Europe/Istanbul">Gaziantep</option>
+            <option value="41.2867,36.3300,3" data-tz="Europe/Istanbul">Samsun</option>
+            <option value="41.0027,39.7168,3" data-tz="Europe/Istanbul">Trabzon</option>
+            <option value="37.9144,40.2306,3" data-tz="Europe/Istanbul">Diyarbakır</option>
+            <option value="38.7312,35.4787,3" data-tz="Europe/Istanbul">Kayseri</option>
+            <option value="39.7767,30.5206,3" data-tz="Europe/Istanbul">Eskişehir</option>
+            <option value="39.9000,41.2700,3" data-tz="Europe/Istanbul">Erzurum</option>
+            <option value="38.4891,43.4089,3" data-tz="Europe/Istanbul">Van</option>
+            <option value="35.1856,33.3823,3" data-tz="Asia/Nicosia">Lefkoşa (KKTC)</option>
           </optgroup>
           <optgroup label="Avrupa">
-            <option value="51.5074,-0.1278,0">London</option>
-            <option value="48.8566,2.3522,1">Paris</option>
-            <option value="52.5200,13.4050,1">Berlin</option>
-            <option value="52.3676,4.9041,1">Amsterdam</option>
-            <option value="48.2082,16.3738,1">Wien</option>
-            <option value="41.9028,12.4964,1">Roma</option>
-            <option value="40.4168,-3.7038,1">Madrid</option>
-            <option value="50.4501,30.5234,2">Kyiv</option>
-            <option value="55.7558,37.6173,3">Moskova</option>
+            <option value="51.5074,-0.1278,0" data-tz="Europe/London">London</option>
+            <option value="48.8566,2.3522,1" data-tz="Europe/Paris">Paris</option>
+            <option value="52.5200,13.4050,1" data-tz="Europe/Berlin">Berlin</option>
+            <option value="52.3676,4.9041,1" data-tz="Europe/Amsterdam">Amsterdam</option>
+            <option value="48.2082,16.3738,1" data-tz="Europe/Vienna">Wien</option>
+            <option value="41.9028,12.4964,1" data-tz="Europe/Rome">Roma</option>
+            <option value="40.4168,-3.7038,1" data-tz="Europe/Madrid">Madrid</option>
+            <option value="50.4501,30.5234,2" data-tz="Europe/Kyiv">Kyiv</option>
+            <option value="55.7558,37.6173,3" data-tz="Europe/Moscow">Moskova</option>
           </optgroup>
           <optgroup label="Asya / Orta Doğu">
-            <option value="40.4093,49.8671,4">Bakü</option>
-            <option value="35.6892,51.3890,3.5">Tahran</option>
-            <option value="25.2048,55.2708,4">Dubai</option>
-            <option value="25.2854,51.5310,3">Doha</option>
-            <option value="24.7136,46.6753,3">Riyad</option>
-            <option value="28.6139,77.2090,5.5">Delhi</option>
-            <option value="19.0760,72.8777,5.5">Mumbai</option>
-            <option value="24.8607,67.0011,5">Karaçi</option>
-            <option value="1.3521,103.8198,8">Singapur</option>
-            <option value="22.3193,114.1694,8">Hong Kong</option>
-            <option value="31.2304,121.4737,8">Şanghay</option>
-            <option value="39.9042,116.4074,8">Pekin</option>
-            <option value="37.5665,126.9780,9">Seul</option>
-            <option value="35.6762,139.6503,9">Tokyo</option>
+            <option value="40.4093,49.8671,4" data-tz="Asia/Baku">Bakü</option>
+            <option value="35.6892,51.3890,3.5" data-tz="Asia/Tehran">Tahran</option>
+            <option value="25.2048,55.2708,4" data-tz="Asia/Dubai">Dubai</option>
+            <option value="25.2854,51.5310,3" data-tz="Asia/Qatar">Doha</option>
+            <option value="24.7136,46.6753,3" data-tz="Asia/Riyadh">Riyad</option>
+            <option value="28.6139,77.2090,5.5" data-tz="Asia/Kolkata">Delhi</option>
+            <option value="19.0760,72.8777,5.5" data-tz="Asia/Kolkata">Mumbai</option>
+            <option value="24.8607,67.0011,5" data-tz="Asia/Karachi">Karaçi</option>
+            <option value="1.3521,103.8198,8" data-tz="Asia/Singapore">Singapur</option>
+            <option value="22.3193,114.1694,8" data-tz="Asia/Hong_Kong">Hong Kong</option>
+            <option value="31.2304,121.4737,8" data-tz="Asia/Shanghai">Şanghay</option>
+            <option value="39.9042,116.4074,8" data-tz="Asia/Shanghai">Pekin</option>
+            <option value="37.5665,126.9780,9" data-tz="Asia/Seoul">Seul</option>
+            <option value="35.6762,139.6503,9" data-tz="Asia/Tokyo">Tokyo</option>
           </optgroup>
           <optgroup label="Amerika">
-            <option value="40.7128,-74.0060,-5">New York</option>
-            <option value="41.8781,-87.6298,-6">Chicago</option>
-            <option value="34.0522,-118.2437,-8">Los Angeles</option>
-            <option value="43.6532,-79.3832,-5">Toronto</option>
-            <option value="19.4326,-99.1332,-6">Mexico City</option>
-            <option value="-23.5505,-46.6333,-3">São Paulo</option>
-            <option value="-34.6037,-58.3816,-3">Buenos Aires</option>
+            <option value="40.7128,-74.0060,-5" data-tz="America/New_York">New York</option>
+            <option value="41.8781,-87.6298,-6" data-tz="America/Chicago">Chicago</option>
+            <option value="34.0522,-118.2437,-8" data-tz="America/Los_Angeles">Los Angeles</option>
+            <option value="43.6532,-79.3832,-5" data-tz="America/Toronto">Toronto</option>
+            <option value="19.4326,-99.1332,-6" data-tz="America/Mexico_City">Mexico City</option>
+            <option value="-23.5505,-46.6333,-3" data-tz="America/Sao_Paulo">São Paulo</option>
+            <option value="-34.6037,-58.3816,-3" data-tz="America/Argentina/Buenos_Aires">Buenos Aires</option>
           </optgroup>
           <optgroup label="Afrika / Okyanusya">
-            <option value="30.0444,31.2357,2">Kahire</option>
-            <option value="6.5244,3.3792,1">Lagos</option>
-            <option value="-1.2921,36.8219,3">Nairobi</option>
-            <option value="-26.2041,28.0473,2">Johannesburg</option>
-            <option value="-33.8688,151.2093,10">Sydney</option>
-            <option value="-37.8136,144.9631,10">Melbourne</option>
-            <option value="-36.8485,174.7633,12">Auckland</option>
+            <option value="30.0444,31.2357,2" data-tz="Africa/Cairo">Kahire</option>
+            <option value="6.5244,3.3792,1" data-tz="Africa/Lagos">Lagos</option>
+            <option value="-1.2921,36.8219,3" data-tz="Africa/Nairobi">Nairobi</option>
+            <option value="-26.2041,28.0473,2" data-tz="Africa/Johannesburg">Johannesburg</option>
+            <option value="-33.8688,151.2093,10" data-tz="Australia/Sydney">Sydney</option>
+            <option value="-37.8136,144.9631,10" data-tz="Australia/Melbourne">Melbourne</option>
+            <option value="-36.8485,174.7633,12" data-tz="Pacific/Auckland">Auckland</option>
           </optgroup>
         </select>
+        </div>
       </div>
     </div>
     <button class="btn-primary deep-calc-btn" id="deepCalcBtn" onclick="runDeepReading()" data-i18n="deepCalcBtn">✦ Kozmik DNA'mı Çöz</button>
@@ -783,6 +886,14 @@
               <span class="mhc-pill-label" id="mfAscLabel">Dışarıya Yansıttığın Enerji</span>
               <strong class="mhc-pill-val" id="mfAscVal"></strong>
               <small class="mhc-pill-desc" id="mfAscDesc" data-i18n="deepAscExplain" style="font-size:0.75rem; color:var(--mist); display:block; margin-top:2px; font-weight:normal;">Dışarıya Yansıttığın Enerji — İlk izlenimin ve auran</small>
+            </div>
+          </div>
+          <div class="mhc-pill" id="mfPillMc">
+            <span class="mhc-pill-icon">⯬</span>
+            <div class="mhc-pill-info">
+              <span class="mhc-pill-label" id="mfMcLabel">Yaşam Yönün</span>
+              <strong class="mhc-pill-val" id="mfMcVal"></strong>
+              <small class="mhc-pill-desc" id="mfMcDesc" data-i18n="deepMcExplain" style="font-size:0.75rem; color:var(--mist); display:block; margin-top:2px; font-weight:normal;">Yaşam Yönün — Kariyerin ve ruhsal gayen</small>
             </div>
           </div>
         </div>
@@ -893,32 +1004,45 @@
       <div class="deep-natal-row">
         <div class="deep-natal-pill" id="dnSun">
           <div class="dnp-icon">☉</div>
-          <div class="dnp-label" data-i18n="deepSunLabel">Güneş (Öz)</div>
+          <div class="dnp-label" data-i18n="deepSunLabel">☉ Güneş (Öz Kimliğin)</div>
           <div class="dnp-val" id="dnSunVal"></div>
           <div class="dnp-sub" id="dnSunSub"></div>
         </div>
         <div class="deep-natal-pill" id="dnMoon">
           <div class="dnp-icon">☽</div>
-          <div class="dnp-label" data-i18n="deepMoonLabel">Ay (Ruh)</div>
+          <div class="dnp-label" data-i18n="deepMoonLabel">☽ Ay (Duygusal Dünyan)</div>
           <div class="dnp-val" id="dnMoonVal"></div>
           <div class="dnp-sub" id="dnMoonSub"></div>
         </div>
         <div class="deep-natal-pill" id="dnAsc">
           <div class="dnp-icon">↑</div>
-          <div class="dnp-label" data-i18n="deepAscLabel">Yükselen (ASC)</div>
+          <div class="dnp-label" data-i18n="deepAscLabel">↑ Yükselen (Dışarıya Yansıttığın Enerji)</div>
           <div class="dnp-val" id="dnAscVal"></div>
           <div class="dnp-sub" id="dnAscSub"></div>
         </div>
         <div class="deep-natal-pill" id="dnMc">
           <div class="dnp-icon">⯬</div>
-          <div class="dnp-label" data-i18n="deepMcLabel">Tepe Noktası (MC)</div>
+          <div class="dnp-label" data-i18n="deepMcLabel">⯬ Tepe Noktası / MC (Yaşam Yönün)</div>
           <div class="dnp-val" id="dnMcVal"></div>
           <div class="dnp-sub" id="dnMcSub"></div>
         </div>
       </div>
     </div>
 
-    <!-- KİŞİLİK RADARI + KOZMIK DURUM -->
+    <!-- 360° İNTERAKTİF DOĞUM HARİTASI ÇARKI (NATAL CHART WHEEL) -->
+    <div class="deep-wheel-card" id="deepWheelCard">
+      <div class="deep-card-title">
+        <span>☸️</span>
+        <span data-i18n="deepWheelTitle">360° İnteraktif Doğum Haritası Çarkı</span>
+      </div>
+      <p class="deep-wheel-subtitle" data-i18n="deepWheelSubtitle">Zodyak burçları, Placidus ev çizgileri, gezegen yerleşimleri ve açı bağlantıları.</p>
+      <div class="deep-wheel-container" id="deepWheelContainer"></div>
+      <div class="deep-wheel-legend" id="deepWheelLegend">
+        <span class="legend-item trine">── Trine (120°) / Sextile (60°)</span>
+        <span class="legend-item hard">── Square (90°) / Opposition (180°)</span>
+        <span class="legend-item conj">● Conjunction (0°)</span>
+      </div>
+    </div>
     <div class="deep-mid-grid">
 
       <!-- Radar Chart -->
@@ -1036,7 +1160,7 @@
 
     <!-- DERIN YORUMLAR -->
     <div class="deep-readings">
-      <div class="deep-card-title" data-i18n="deepReadingTitle">ML ile Üretilmiş Günlük Derin Yorum</div>
+      <div class="deep-card-title" data-i18n="deepReadingTitle">Günün Kozmik Derin Yorumu</div>
       <div class="deep-cats" id="deepCats"></div>
       <div id="deepMlFeedbackWrap"></div>
     </div>
@@ -1079,11 +1203,11 @@
       </div>
     </div>
 
-    <!-- ML BADGE -->
+    <!-- KOZMİK EFEMERİS ROZETİ -->
     <div class="deep-ml-badge">
       <span class="deep-ml-icon">✨</span>
-      <span class="deep-ml-tag" data-i18n="deepMlBadge">ML Motoru</span>
-      <span class="deep-ml-note" data-i18n="deepMlNote">Bu yorum algoritma tarafından üretilmiştir.</span>
+      <span class="deep-ml-tag" data-i18n="deepMlBadge">✦ Kozmik Efemeris</span>
+      <span class="deep-ml-note" data-i18n="deepMlNote">Bu yorum NASA/NOVAS efemeris konumları ve kadim yıldız matematiğiyle hazırlanmıştır.</span>
     </div>
 
     <!-- BİLİMSEL VALIDASYON VE ÇİFT-KÖR TEST CTA -->
@@ -1439,6 +1563,8 @@
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="footer-emblem-wrap">
     <svg class="footer-logo-emblem" viewBox="0 0 40 40">
@@ -1471,7 +1597,7 @@
       <span class="fab-icon">📱</span>
       <span class="fab-text">
         <span class="fab-sub">Android İçin Yükle</span>
-        <strong>Lunaris APK (v2.3.2)</strong>
+        <strong>Lunaris APK (v2.3.4)</strong>
       </span>
       <span class="fab-tag">15.6 MB</span>
     </a>
@@ -1486,7 +1612,7 @@
   </div>
 
   <p data-i18n="footerText">LUNARIS eğlence, kişisel farkındalık ve sezgisel keşif amaçlıdır. Kararlarını yıldızlara değil kendi iradene bırak.</p>
-  <p class="footer-credit">© 2026 LUNARIS • v2.3.2 • Berk Elmalı ✨</p>
+  <p class="footer-credit">© 2026 LUNARIS • v2.3.4 • Berk Elmalı ✨</p>
 </footer>
 
 <button class="to-top-btn" id="toTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Yukarı çık">
@@ -1496,16 +1622,17 @@
 
 <!-- Astronomy Engine (MIT, Don Cross) — gerçek efemeris; gezegen boylamları
      ve yıldız zamanı buradan geliyor. Yerel dosya, CDN yok. Bkz. vendor/astronomy-engine-LICENSE.txt -->
-<script src="vendor/astronomy.browser.min.js?v=2.3.2"></script>
-<script src="astro-db.js?v=2.3.2"></script>
-<script src="cosmic-audio.js?v=2.3.2"></script>
-<script src="main.js?v=2.3.2"></script>
-<script src="lunaris-ml.js?v=2.3.2"></script>
-<script src="lunaris-stats.js?v=2.3.2"></script>
-<script src="lunaris-benchmark.js?v=2.3.2"></script>
-<script src="lunaris-scientific-ui.js?v=2.3.2"></script>
-<script src="synastry-engine.js?v=2.3.2"></script>
-<script src="mobile-bridge.js?v=2.3.2"></script>
+<script src="vendor/astronomy.browser.min.js?v=2.3.4"></script>
+<script src="astro-db.js?v=2.3.4"></script>
+<script src="cosmic-audio.js?v=2.3.4"></script>
+<script src="main.js?v=2.3.4"></script>
+<script src="lunaris-ml.js?v=2.3.4"></script>
+<script src="lunaris-stats.js?v=2.3.4"></script>
+<script src="lunaris-benchmark.js?v=2.3.4"></script>
+<script src="lunaris-scientific-ui.js?v=2.3.4"></script>
+<script src="synastry-engine.js?v=2.3.4"></script>
+<script src="mobile-bridge.js?v=2.3.4"></script>
+<script src="mystic-sim.js?v=2.3.4"></script>
 <script>
 /* ==========================================================
    LUNARIS — index.html page logic
@@ -2038,6 +2165,38 @@ function seededRandom(seed){
   };
 }
 
+/* ── Tarot için adil rastgelelik ──
+   Desteler eskiden "dizi.sort(() => Math.random() - 0.5)" ile karıştırılıyordu.
+   Bu yöntem eşit dağılımlı bir permütasyon ÜRETMEZ: V8'de (Chrome, Edge,
+   Android WebView — yani APK'nın tamamı) 2 milyon denemede "Deli" kartı
+   açılımda %26.35 çıktı, beklenen %13.64; "Kule" %9.26'da kaldı
+   (ki-kare 641.656, %99.9 eşiği ≈ 103). Aşağıdaki Fisher–Yates aynı testte
+   ki-kare 53 veriyor.
+   Rastgele sayı varsa crypto.getRandomValues'tan, reddetme örneklemesiyle
+   (modulo yanlılığı yok); yoksa Math.random. */
+function adilTamsayi(n) {
+  if (!(n > 0)) return 0;
+  const c = (typeof crypto !== "undefined" && crypto.getRandomValues) ? crypto : null;
+  if (!c) return Math.floor(Math.random() * n);
+  const sinir = Math.floor(0x100000000 / n) * n;   // bu değerin altını kabul et
+  const kutu = new Uint32Array(1);
+  let x;
+  do { c.getRandomValues(kutu); x = kutu[0]; } while (x >= sinir);
+  return x % n;
+}
+function adilKaristir(dizi) {
+  const a = dizi.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = adilTamsayi(i + 1);
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+/* p olasılıkla true (ör. ters kart). Milyonda bir çözünürlük yeterli. */
+function adilOlasilik(p) {
+  return adilTamsayi(1000000) < Math.round(p * 1000000);
+}
+
 function renderStarChartPoster(signKey){
   const c = CONSTELLATIONS[signKey];
   if (!c) return "";
@@ -2415,10 +2574,13 @@ function renderHoroPanel() {
   if (window.LunarisML && typeof window.LunarisML.getCategoryScores === "function") {
     const mlScores = window.LunarisML.getCategoryScores(sign.key, new Date());
     mlScoresArr = [mlScores.love, mlScores.luck, mlScores.career, mlScores.health, mlScores.money, mlScores.daily];
-    const avgScore = Math.round(((mlScores.love + mlScores.luck + mlScores.career + mlScores.health) / 4) * 100);
-    const badgeTitle = lang === 'tr' ? 'Günlük Kozmik Uyum Skoru' : (lang === 'ru' ? 'Ежедневная космическая гармония' : 'Daily Cosmic Alignment Score');
-    const badgeText = lang === 'tr' ? '✨ Günlük Kozmik Uyum: ' : (lang === 'ru' ? '✨ Космическая гармония: ' : '✨ Daily Cosmic Alignment: ');
-    mlScoreBadge = '<div class="hp-ml-badge" title="'+badgeTitle+'"><span class="hp-ml-spark">✦</span> '+badgeText+'<strong>'+avgScore+'%</strong></div>';
+    const rawAvg = Math.round(((mlScores.love + mlScores.luck + mlScores.career + mlScores.health) / 4) * 100);
+    const uyumScore = Math.max(55, Math.min(99, Math.round(55 + (rawAvg * 0.44))));
+    const rulingPlanet = (sign.planet && sign.planet[lang]) || "";
+    const badgeTitle = lang === 'tr' ? ('Yönetici Gezegen: ' + rulingPlanet + ' ✦ Günlük Kozmik Uyum') : (lang === 'ru' ? ('Управляющая планета: ' + rulingPlanet + ' ✦ Космическая гармония') : ('Ruling Planet: ' + rulingPlanet + ' ✦ Daily Cosmic Alignment'));
+    const badgeText = lang === 'tr' ? '✦ Günlük Kozmik Uyum: %' : (lang === 'ru' ? '✦ Космическая гармония: %' : '✦ Daily Cosmic Alignment: %');
+    const planetVibe = rulingPlanet ? (' <span style="opacity:0.85; font-size:0.8em; margin-left:6px; border-left:1px solid rgba(212,175,106,0.3); padding-left:6px;">🪐 ' + rulingPlanet + '</span>') : '';
+    mlScoreBadge = '<div class="hp-ml-badge" title="'+badgeTitle+'"><span class="hp-ml-spark">✦</span> '+badgeText+'<strong>'+uyumScore+'</strong>' + planetVibe + '</div>';
   }
 
   const signVec = (window.LunarisML && typeof window.LunarisML.getSignVector === "function") ? window.LunarisML.getSignVector(sign.key) : [];
@@ -2435,8 +2597,42 @@ function renderHoroPanel() {
     mlScores: mlScoresArr
   });
 
+  let liveTransitBanner = "";
+  if (window.LunarisML && typeof window.LunarisML.getLiveCelestialData === "function") {
+    const liveCel = window.LunarisML.getLiveCelestialData();
+    if (liveCel) {
+      const mPhase = liveCel.moon ? (lang === 'tr' ? (liveCel.moon.phaseNameTr || liveCel.moon.phaseName)
+        : (lang === 'ru' ? (liveCel.moon.phaseNameRu || liveCel.moon.phaseName) : liveCel.moon.phaseName)) : "";
+      const moonZ = liveCel.moon ? ZODIAC.find(function(z) { return z.key === liveCel.moon.sign; }) : null;
+      const mSign = moonZ ? (moonZ.name[lang] || moonZ.name.tr)
+        : (liveCel.moon ? (lang === 'tr' ? (liveCel.moon.signNameTr || liveCel.moon.signName) : liveCel.moon.signName) : "");
+      const moonStr = mPhase ? (mSign ? (mPhase + " · " + mSign) : mPhase) : "";
+      const hasRetro = !!(liveCel.retrogrades && liveCel.retrogrades.length > 0);
+      const skyNote = hasRetro
+        ? (lang === 'tr'
+            ? "Gökyüzü bugün biraz daha sakin ve içe dönük bir akışta; acele etmek yerine kalbini dinlemek ve eski meseleleri yumuşakça toparlamak iyi gelebilir."
+            : (lang === 'ru'
+                ? "Небо сегодня располагает к спокойствию и бережному вниманию к своим чувствам — не торопись."
+                : "The sky favors a slower, more reflective pace today — give yourself breathing room instead of rushing."))
+        : (lang === 'tr'
+            ? "Gökyüzünde akıcı ve destekleyici bir hava var; yeni niyetler kurmak ve güzel adımlar atmak için ferah bir gün."
+            : (lang === 'ru'
+                ? "Небо сегодня звучит мягко и открыто — хороший день для тёплых шагов и свежих планов."
+                : "The sky holds a smooth, supportive flow today — a clear moment for fresh steps and quiet confidence."));
+
+      liveTransitBanner = '<div class="hp-live-transit-banner" style="background:rgba(212,175,106,0.06); border:1px solid rgba(212,175,106,0.22); border-radius:12px; padding:12px 16px; margin:14px 0 16px 0; font-size:0.84rem; line-height:1.55;">' +
+        '<div style="color:var(--gold); font-weight:600; font-size:0.86rem; display:flex; align-items:center; gap:6px; margin-bottom:6px;">' +
+          '<span>🌙</span> <span>' + (lang === 'tr' ? 'Günün Gökyüzü Ruh Hali' : (lang === 'ru' ? 'Настроение неба сегодня' : "Today's Sky Mood")) + '</span>' +
+        '</div>' +
+        (moonStr ? '<div style="margin-bottom:6px; color:var(--text-light);">✨ <strong>' + (lang === 'tr' ? 'Ayın Durumu: ' : (lang === 'ru' ? 'Луна сейчас: ' : 'Moon Right Now: ')) + '</strong>' + moonStr + '</div>' : '') +
+        '<div style="color:var(--text-dim); font-size:0.82rem;">' + skyNote + '</div>' +
+      '</div>';
+    }
+  }
+
   panel.innerHTML =
     '<div class="hpanel-head"><span class="hp-glyph">'+renderConstellationSVG(sign.key,"hp-glyph-icon")+'</span><div class="hp-text"><h3>'+sign.name[lang]+'</h3><p class="hp-meta">'+sign.dates[lang]+' · '+sign.element[lang]+' · '+sign.planet[lang]+'</p>'+mlScoreBadge+'</div></div>'+
+    liveTransitBanner +
     '<div class="hpanel-grid">'+catsHtml+'</div>'+
     '<div class="hpanel-stats">'+
       '<div class="hstat">'+icon("statNumber",22,"hstat-icon")+'<span>'+UI[lang].luckyNumLabel+'</span><strong>'+luckyNum+'</strong></div>'+
@@ -2507,9 +2703,10 @@ function saveActiveHoroscope() {
 
 function shareHoroscopeToWall() {
   const lang = state.lang;
-  if (!window.LunarisAuth || !window.LunarisAuth.isLoggedIn() || (window.LunarisAuth.currentUser && window.LunarisAuth.currentUser.isDemo)) {
-    openAuthModal("signup");
-    showToast(UI[lang].wallLoginRequired || "Topluluk duvarında paylaşmak için lütfen hesabına giriş yap ✨");
+  const user = (window.LunarisAuth && window.LunarisAuth.getUser && window.LunarisAuth.getUser()) || (typeof getActiveUser === "function" ? getActiveUser() : null);
+  if (!user || user.isDemo || user.isAnonymous) {
+    if (typeof openAuthModal === "function") openAuthModal("login");
+    showToast(UI[lang].wallRealAccountRequired || "Topluluk duvarında paylaşmak için lütfen Google veya E-posta ile hesabına giriş yap ✨");
     return;
   }
   if (!state.selectedSign) return;
@@ -2549,9 +2746,10 @@ function shareHoroscopeToWall() {
 
 function shareTarotReadingToWall() {
   const lang = state.lang;
-  if (!window.LunarisAuth || !window.LunarisAuth.isLoggedIn() || (window.LunarisAuth.currentUser && window.LunarisAuth.currentUser.isDemo)) {
-    openAuthModal("signup");
-    showToast(UI[lang].wallLoginRequired || "Topluluk duvarında paylaşmak için lütfen hesabına giriş yap ✨");
+  const user = (window.LunarisAuth && window.LunarisAuth.getUser && window.LunarisAuth.getUser()) || (typeof getActiveUser === "function" ? getActiveUser() : null);
+  if (!user || user.isDemo || user.isAnonymous) {
+    if (typeof openAuthModal === "function") openAuthModal("login");
+    showToast(UI[lang].wallRealAccountRequired || "Topluluk duvarında paylaşmak için lütfen Google veya E-posta ile hesabına giriş yap ✨");
     return;
   }
   if (!state.spread || state.spread.length === 0) {
@@ -2591,13 +2789,23 @@ function shareTarotReadingToWall() {
   showToast(lang === "tr" ? "Tarot falın duvara aktarıldı! 'Paylaş' butonuna basarak fısıltını duyurabilirsin ✨" : (lang === "ru" ? "Расклад скопирован на стену! Нажмите 'Опубликовать' ✨" : "Tarot reading copied to wall! Click 'Share' to post ✨"));
 }
 
+function setTarotIntent(intent) {
+  state.tarotIntent = intent || "general";
+  document.querySelectorAll(".tarot-intent-pill").forEach(function(btn) {
+    btn.classList.toggle("active", btn.getAttribute("data-intent") === state.tarotIntent);
+  });
+  if (state.spread && state.spread.length === 3) {
+    renderSpread(false);
+  }
+}
+
 function drawSpread() {
   if (window.LunarisMobile) window.LunarisMobile.hapticImpact('MEDIUM');
   if (window.LunarisAudio && typeof window.LunarisAudio.playTarotChime === 'function') {
     window.LunarisAudio.playTarotChime();
   }
-  const shuffled = TAROT.slice().sort(function(){ return Math.random()-0.5; });
-  state.spread = shuffled.slice(0,3);
+  // Fisher–Yates: her kart her pozisyona eşit olasılıkla (bkz. adilKaristir)
+  state.spread = adilKaristir(TAROT).slice(0, 3);
   renderSpread(true);
 }
 
@@ -2615,7 +2823,7 @@ function renderSpread(animate) {
         '<div class="tcard-inner">'+
           '<div class="tcard-face tcard-back"><span class="tcard-back-symbol">✦</span></div>'+
           '<div class="tcard-face tcard-front" id="tcard-front-'+i+'" style="background:'+card.grad+'">'+
-            '<img class="tcard-img" src="'+card.img+'" alt="'+card.name[lang]+'" loading="lazy" onerror="this.parentElement.classList.add(\'img-fallback\');">'+
+            '<img class="tcard-img" src="'+card.img+'" alt="" loading="lazy" onerror="this.parentElement.classList.add(\'img-fallback\');">'+
             '<div class="tcard-fallback-icon">'+icon(card.key,52)+'</div>'+
             '<div class="tcard-caption">'+
               '<span class="tcard-numeral">'+card.num+'</span>'+
@@ -2639,19 +2847,58 @@ function renderSpread(animate) {
       natalVec = lastDeepReadingData.reading.natal.natalVector;
     }
     if (window.LunarisML && typeof window.LunarisML.interpretTarotSpread === "function") {
-      mlResult = window.LunarisML.interpretTarotSpread(state.spread, lang, { natalVector: natalVec });
+      mlResult = window.LunarisML.interpretTarotSpread(state.spread, lang, {
+        natalVector: natalVec,
+        focusTopic: state.tarotIntent || "general"
+      });
     }
 
     let comboResult = "";
+    function escTarotHtml(s) {
+      return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
     if (mlResult) {
       comboResult = mlResult.synthesisNarrative;
-      comboTextEl.innerHTML = mlResult.synthesisNarrative
-        .replace(/\*\*(.*?)\*\*/g, '<strong class="tml-bold">$1</strong>')
-        .replace(/\n\n/g, '<div class="tml-spacer"></div>');
+      if (mlResult.storyChapters) {
+        const sc = mlResult.storyChapters;
+        const whisperLbl = lang === "tr" ? "🌙 Günün Fısıltısı:" : (lang === "ru" ? "🌙 Шёпот дня:" : "🌙 Today's Whisper:");
+        comboTextEl.innerHTML =
+          '<div class="tarot-whisper-banner">' +
+            '<span class="tarot-whisper-label">' + whisperLbl + '</span> ' +
+            '<span class="tarot-whisper-quote">"' + escTarotHtml(sc.whisper) + '"</span>' +
+          '</div>' +
+          '<div class="tarot-chapter-grid">' +
+            '<article class="tarot-chapter-card"><h4 class="tcc-title">' + escTarotHtml(sc.pastTitle) + '</h4><p class="tcc-body">' + escTarotHtml(sc.pastBody) + '</p></article>' +
+            '<article class="tarot-chapter-card"><h4 class="tcc-title">' + escTarotHtml(sc.presentTitle) + '</h4><p class="tcc-body">' + escTarotHtml(sc.presentBody) + '</p></article>' +
+            '<article class="tarot-chapter-card"><h4 class="tcc-title">' + escTarotHtml(sc.futureTitle) + '</h4><p class="tcc-body">' + escTarotHtml(sc.futureBody) + '</p></article>' +
+          '</div>' +
+          '<div class="tarot-conclusion-card">' +
+            '<h4 class="tconc-title">' + escTarotHtml(sc.conclusionTitle) + '</h4>' +
+            '<p class="tconc-body">' + escTarotHtml(sc.conclusionBody) + '</p>' +
+          '</div>';
+      } else {
+        comboTextEl.innerHTML = mlResult.synthesisNarrative
+          .replace(/\*\*(.*?)\*\*/g, '<strong class="tml-bold">$1</strong>')
+          .replace(/\n\n/g, '<div class="tml-spacer"></div>');
+      }
+      try {
+        localStorage.setItem('lunaris_last_tarot', JSON.stringify({
+          date: new Date().toISOString().slice(0, 10),
+          intent: state.tarotIntent || 'general',
+          cards: state.spread.map(function(c) {
+            return { key: c.key, icon: c.icon || '✦', num: c.num, name: (c.name[lang] || c.name.tr) };
+          }),
+          whisper: (mlResult.storyChapters && mlResult.storyChapters.whisper) || mlResult.coreWhisper || '',
+          conclusion: (mlResult.storyChapters && mlResult.storyChapters.conclusionBody) || mlResult.actionDirective || ''
+        }));
+      } catch (e) {}
 
-      // Rezonans
+      // ML Durum Rozeti & Rezonans
+      const badgeEl = document.getElementById("tarotMlModelBadge");
+      if (badgeEl && mlResult.mlPersonalBadge) badgeEl.textContent = mlResult.mlPersonalBadge;
+
       const resEl = document.getElementById("tarotMlResonance");
-      if (resEl) resEl.innerHTML = '<span class="tml-score-num">' + mlResult.resonanceScore + '</span>%';
+      if (resEl) resEl.innerHTML = '<span class="tml-score-num" style="font-size:clamp(1.1rem,2.2vw,1.45rem);line-height:1.25;">' + (mlResult.resonanceTitle || mlResult.resonanceScore) + '</span>';
       const resBar = document.getElementById("tarotMlResonanceBar");
       if (resBar) resBar.style.width = mlResult.resonanceScore + "%";
 
@@ -2668,26 +2915,29 @@ function renderSpread(animate) {
 
       const fBar = document.getElementById("tarotElemFire"), fVal = document.getElementById("tarotElemFireVal");
       if (fBar) fBar.style.width = mlResult.elementPct.fire + "%";
-      if (fVal) fVal.textContent = mlResult.elementPct.fire + "%";
+      if (fVal) fVal.textContent = mlResult.elementLabels ? mlResult.elementLabels.fire : (mlResult.elementPct.fire + "%");
 
       const wBar = document.getElementById("tarotElemWater"), wVal = document.getElementById("tarotElemWaterVal");
       if (wBar) wBar.style.width = mlResult.elementPct.water + "%";
-      if (wVal) wVal.textContent = mlResult.elementPct.water + "%";
+      if (wVal) wVal.textContent = mlResult.elementLabels ? mlResult.elementLabels.water : (mlResult.elementPct.water + "%");
 
       const aBar = document.getElementById("tarotElemAir"), aVal = document.getElementById("tarotElemAirVal");
       if (aBar) aBar.style.width = mlResult.elementPct.air + "%";
-      if (aVal) aVal.textContent = mlResult.elementPct.air + "%";
+      if (aVal) aVal.textContent = mlResult.elementLabels ? mlResult.elementLabels.air : (mlResult.elementPct.air + "%");
 
       const eBar = document.getElementById("tarotElemEarth"), eVal = document.getElementById("tarotElemEarthVal");
       if (eBar) eBar.style.width = mlResult.elementPct.earth + "%";
-      if (eVal) eVal.textContent = mlResult.elementPct.earth + "%";
+      if (eVal) eVal.textContent = mlResult.elementLabels ? mlResult.elementLabels.earth : (mlResult.elementPct.earth + "%");
 
-      // Enerji Skorları
-      const sLove = document.getElementById("teScoreLove"); if (sLove) sLove.textContent = "%" + mlResult.energyScores.love;
-      const sCareer = document.getElementById("teScoreCareer"); if (sCareer) sCareer.textContent = "%" + mlResult.energyScores.career;
-      const sLuck = document.getElementById("teScoreLuck"); if (sLuck) sLuck.textContent = "%" + mlResult.energyScores.luck;
-      const sHealth = document.getElementById("teScoreHealth"); if (sHealth) sHealth.textContent = "%" + mlResult.energyScores.health;
-      const sMoney = document.getElementById("teScoreMoney"); if (sMoney) sMoney.textContent = "%" + mlResult.energyScores.money;
+      // Enerji Skorları (Nitel Etiketler + Öne Çıkan Alan Vurgusu)
+      const sLove = document.getElementById("teScoreLove"); if (sLove) sLove.textContent = mlResult.categoryLabels ? mlResult.categoryLabels.love : ("%" + mlResult.energyScores.love);
+      const sCareer = document.getElementById("teScoreCareer"); if (sCareer) sCareer.textContent = mlResult.categoryLabels ? mlResult.categoryLabels.career : ("%" + mlResult.energyScores.career);
+      const sLuck = document.getElementById("teScoreLuck"); if (sLuck) sLuck.textContent = mlResult.categoryLabels ? mlResult.categoryLabels.luck : ("%" + mlResult.energyScores.luck);
+      const sHealth = document.getElementById("teScoreHealth"); if (sHealth) sHealth.textContent = mlResult.categoryLabels ? mlResult.categoryLabels.health : ("%" + mlResult.energyScores.health);
+      const sMoney = document.getElementById("teScoreMoney"); if (sMoney) sMoney.textContent = mlResult.categoryLabels ? mlResult.categoryLabels.money : ("%" + mlResult.energyScores.money);
+      document.querySelectorAll("#tarotEnergyPills .te-pill").forEach(function(pill) {
+        pill.classList.toggle("active-cat", pill.getAttribute("data-cat") === mlResult.dominantCategory);
+      });
 
       // Tavsiye ve Mantra
       const advEl = document.getElementById("tarotMlAdvice");
@@ -2906,13 +3156,29 @@ window.doCoopCardDraw = async function() {
   const user = window.LunarisAuth.getUser();
   if (!user) return;
 
-  const cardObj = TAROT[Math.floor(Math.random() * TAROT.length)];
-  const isReversed = Math.random() < 0.25;
+  const cardId = adilTamsayi(TAROT.length);
+  const cardObj = TAROT[cardId];
+  // Ters kart olasılığı ortak okumanın tasarım kararı (%25); sonuç her ters
+  // kart için 7 puan düşüyor ve bu artık sonuç ekranında gösteriliyor.
+  const isReversed = adilOlasilik(0.25);
+
+  /* Element KARTIN geleneksel elementi (Golden Dawn). Eskiden her çekilişte
+     dört elementten biri rastgele atanıyordu; oysa motorun kendi verisi
+     (TAROT_CARDS_META) her kart için sabit elementi taşıyor ve geleneğe 22/22
+     uyumlu. Element sonucu doğrudan belirlediği için (element çifti →
+     "elementalAlchemy") okuma rastgele bir sayıya dayanıyordu.
+     firestore.rules de artık kartın elementini cardId'ye göre denetliyor. */
+  const meta = window.LunarisML && window.LunarisML.TAROT_CARDS_META
+    ? window.LunarisML.TAROT_CARDS_META[cardObj.key] : null;
+  if (!meta || !meta.element) {
+    if (typeof showToast === "function") showToast("Kart verisi yüklenemedi, lütfen sayfayı yenile.");
+    return;
+  }
 
   const cardPayload = {
-    cardId: TAROT.indexOf(cardObj),
+    cardId,
     name: cardObj.name,
-    element: ["FIRE", "WATER", "AIR", "EARTH"][Math.floor(Math.random() * 4)],
+    element: String(meta.element).toUpperCase(),
     isReversed
   };
 
@@ -2947,16 +3213,33 @@ function renderCoopResolved(data) {
   if (container && data.revealedCards) {
     const cA = data.revealedCards.initiatorCard;
     const cB = data.revealedCards.recipientCard;
-    const nameA = cA?.name?.tr || cA?.name || "Kök Kart";
-    const nameB = cB?.name?.tr || cB?.name || "Katalizör Kart";
+    const lang = state.lang;
+    /* Kart adları DİĞER katılımcının istemcisinin Firestore'a yazdığı veriden
+       geliyor — güvenilmez. Eskiden kaçışsız olarak innerHTML'e giriyordu:
+       kart adına "img etiketi + onerror" yazan bir katılımcı, karşı tarafın
+       tarayıcısında kod çalıştırabiliyordu (emülatörde doğrulandı). Artık
+       kaçışlanıyor; firestore.rules de ad alanında HTML karakterini reddediyor. */
+    const adOku = (c, yedek) => {
+      const n = c && c.name;
+      const v = (n && typeof n === "object") ? (n[lang] || n.tr) : n;
+      return escapeHtml(v || yedek);
+    };
+    const T = {
+      tr: { kok: "Kök (1. Kişi)", kat: "Katalizör (2. Kişi)", ters: "Ters", kokYedek: "Kök Kart", katYedek: "Katalizör Kart" },
+      en: { kok: "Root (Person 1)", kat: "Catalyst (Person 2)", ters: "Reversed", kokYedek: "Root Card", katYedek: "Catalyst Card" },
+      ru: { kok: "Корень (1-й)", kat: "Катализатор (2-й)", ters: "Перевёрнутая", kokYedek: "Карта корня", katYedek: "Карта катализатора" }
+    }[lang] || {};
+    // Ters kart sonuçtan 7 puan düşürüyor; eskiden bu hiç gösterilmiyordu.
+    const tersEtiket = c => (c && c.isReversed)
+      ? ' <span style="font-size:0.72rem; color:var(--rose); font-weight:normal;">↺ ' + escapeHtml(T.ters) + '</span>' : '';
     container.innerHTML = `
       <div style="background:rgba(212,175,106,0.1); border:1px solid var(--gold); border-radius:8px; padding:10px; text-align:center;">
-        <span style="font-size:0.75rem; color:var(--mist);">Kök (1. Kişi)</span>
-        <div style="font-weight:bold; color:var(--gold-bright); margin-top:4px;">${nameA}</div>
+        <span style="font-size:0.75rem; color:var(--mist);">${escapeHtml(T.kok)}</span>
+        <div style="font-weight:bold; color:var(--gold-bright); margin-top:4px;">${adOku(cA, T.kokYedek)}${tersEtiket(cA)}</div>
       </div>
       <div style="background:rgba(123,79,166,0.15); border:1px solid var(--amethyst); border-radius:8px; padding:10px; text-align:center;">
-        <span style="font-size:0.75rem; color:var(--mist);">Katalizör (2. Kişi)</span>
-        <div style="font-weight:bold; color:#d8b4fe; margin-top:4px;">${nameB}</div>
+        <span style="font-size:0.75rem; color:var(--mist);">${escapeHtml(T.kat)}</span>
+        <div style="font-weight:bold; color:#d8b4fe; margin-top:4px;">${adOku(cB, T.katYedek)}${tersEtiket(cB)}</div>
       </div>
     `;
   }
@@ -2992,6 +3275,10 @@ function updateMoonDisplay(){
   if (heroIconEl) heroIconEl.innerHTML = renderConstellationSVG(sunSign.key, "hero-star-svg");
   const heroNameEl = document.getElementById("heroStarName");
   if (heroNameEl) heroNameEl.textContent = sunSign.name[lang];
+  const heroGlyphEl = document.getElementById("heroStarGlyph");
+  if (heroGlyphEl) heroGlyphEl.textContent = sunSign.glyph + "︎";
+  const heroMetaEl = document.getElementById("heroStarMeta");
+  if (heroMetaEl) heroMetaEl.textContent = (sunSign.dates[lang] || sunSign.dates.tr) + " · " + (sunSign.element[lang] || sunSign.element.tr);
 
   const bgPhotoEl = document.getElementById("bgPhoto");
   if (bgPhotoEl && !bgPhotoEl.classList.contains("loaded")) {
@@ -3002,12 +3289,48 @@ function updateMoonDisplay(){
     bgPhotoEl.style.backgroundImage = "url('" + photo.url + "')";
   }
 
+  const liveCel = (typeof window.LunarisML !== 'undefined' && typeof window.LunarisML.getLiveCelestialData === 'function')
+    ? window.LunarisML.getLiveCelestialData()
+    : null;
+
   const idx = getMoonPhaseIndex(now);
   const phase = MOON_PHASES[idx];
   const moonIconEl = document.getElementById("todayMoonIcon");
   if (moonIconEl) moonIconEl.innerHTML = moonIconSVG(idx, "hero" + idx);
   const moonTextEl = document.getElementById("todayMoonText");
-  if (moonTextEl) moonTextEl.textContent = phase.name[lang];
+  if (moonTextEl) {
+    if (liveCel && liveCel.moon && liveCel.moon.signName) {
+      moonTextEl.textContent = phase.name[lang] + " (" + liveCel.moon.signName + ")";
+    } else {
+      moonTextEl.textContent = phase.name[lang];
+    }
+  }
+
+  const retroEl = document.getElementById("todayRetroItem");
+  const retroTextEl = document.getElementById("todayRetroText");
+  if (retroEl && retroTextEl) {
+    retroEl.style.display = "flex";
+    /* Veri kaynağı (bulut fonksiyonu / astro-db) gezegeni "planet" anahtarı ve
+       "nameTr" ile veriyor; eskiden okunan r.name hiç yoktu → ", , Retro". */
+    const RETRO_NAMES = {
+      mercury: { tr: "Merkür", en: "Mercury", ru: "Меркурий" }, venus: { tr: "Venüs", en: "Venus", ru: "Венера" },
+      mars: { tr: "Mars", en: "Mars", ru: "Марс" }, jupiter: { tr: "Jüpiter", en: "Jupiter", ru: "Юпитер" },
+      saturn: { tr: "Satürn", en: "Saturn", ru: "Сатурн" }, uranus: { tr: "Uranüs", en: "Uranus", ru: "Уран" },
+      neptune: { tr: "Neptün", en: "Neptune", ru: "Нептун" }, pluto: { tr: "Plüton", en: "Pluto", ru: "Плутон" }
+    };
+    const retroList = (liveCel && Array.isArray(liveCel.retrogrades)) ? liveCel.retrogrades.map(function(r) {
+      const key = r && String(r.planet || "").toLowerCase();
+      const name = (RETRO_NAMES[key] && RETRO_NAMES[key][lang]) || (r && (r.nameTr || r.name)) || "";
+      return { name: name, note: r ? (lang === "tr" ? r.poeticTextTr : r.poeticTextEn) || "" : "" };
+    }).filter(function(x) { return x.name; }) : [];
+    if (retroList.length > 0) {
+      const retroNames = retroList.map(function(r) { return r.name; }).join(", ");
+      retroTextEl.textContent = retroNames + (lang === 'tr' ? " Retro" : (lang === 'ru' ? " ретро" : " Rx"));
+      retroEl.title = retroList.map(function(r) { return r.note || r.name; }).join(" | ");
+    } else {
+      retroTextEl.textContent = (lang === 'tr' ? "Düz Hareket (Hafif Enerji)" : (lang === 'ru' ? "Прямое движение" : "Direct Motion"));
+    }
+  }
 
   const wheelEmojiEl = document.getElementById("wheelCenterEmoji");
   if (wheelEmojiEl) wheelEmojiEl.innerHTML = moonIconSVG(idx, "wheel" + idx);
@@ -3280,8 +3603,8 @@ function renderWallFeed(posts){
         '<div class="wall-post-actions">'+
           '<button type="button" class="wall-like-btn'+(isLiked?" liked":"")+'" data-id="'+escapeHtml(post.id)+'" title="'+UI[lang].wallLike+'">'+icon("love",15)+'<span class="wall-like-count">'+(post.likes||0)+'</span></button>'+
           '<button type="button" class="wall-comment-btn" onclick="toggleWallComments(\''+escapeHtml(post.id)+'\')" title="'+UI[lang].wallCommentBtn+'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>'+(UI[lang].wallComments || "Yorumlar")+' ('+commentsList.length+')</span></button>'+
-          '<button type="button" class="wall-share-btn" data-id="'+escapeHtml(post.id)+'" title="Paylaş" onclick="shareWallPost(\''+escapeHtml(post.id)+'\')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>'+
-          (isAuthor ? '<button type="button" class="wall-del-btn" onclick="deleteWallPost(\''+escapeHtml(post.id)+'\')" title="Sil"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>' : '')+
+          '<button type="button" class="wall-share-btn" aria-label="Paylaş" data-id="'+escapeHtml(post.id)+'" title="Paylaş" onclick="shareWallPost(\''+escapeHtml(post.id)+'\')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>'+
+          (isAuthor ? '<button type="button" class="wall-del-btn" aria-label="Sil" onclick="deleteWallPost(\''+escapeHtml(post.id)+'\')" title="Sil"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>' : '')+
         '</div>'+
         // Facebook tarzı açılır-kapanır yorum alanı
         '<div class="wall-comments-wrap" id="comments_'+escapeHtml(post.id)+'" style="display:none;">'+
@@ -3414,9 +3737,10 @@ function loadWallPosts(showLoading){
 
 function submitWallPost(){
   const lang = state.lang;
-  if (!window.LunarisAuth || !window.LunarisAuth.isLoggedIn() || (window.LunarisAuth.currentUser && window.LunarisAuth.currentUser.isDemo)) {
-    openAuthModal("signup");
-    showToast(UI[lang].wallLoginRequired || "Topluluk duvarında paylaşmak için lütfen hesabına giriş yap ✨");
+  const user = (window.LunarisAuth && window.LunarisAuth.getUser && window.LunarisAuth.getUser()) || (typeof getActiveUser === "function" ? getActiveUser() : null);
+  if (!user || user.isDemo || user.isAnonymous) {
+    if (typeof openAuthModal === "function") openAuthModal("login");
+    showToast(UI[lang].wallRealAccountRequired || "Topluluk duvarında paylaşmak için lütfen Google veya E-posta ile hesabına giriş yap ✨");
     return;
   }
   const textInput = document.getElementById("wallText");
@@ -3449,7 +3773,11 @@ function submitWallPost(){
   if (window.LunarisWall && typeof window.LunarisWall.postMessage === "function") {
     window.LunarisWall.postMessage(text, state.wallMood).then(finish).catch(function(err){
       console.warn("Post error:", err);
-      finish();
+      if (btn) btn.disabled = false;
+      const lang = state.lang || "tr";
+      const errMsg = (UI[lang] && UI[lang].wallPostFailed) || "Fısıltın iletilemedi. Lütfen bağlantını kontrol edip tekrar dene.";
+      showToast(errMsg, 3500);
+      if (textInput) textInput.focus();
     });
   } else {
     finish();
@@ -3482,22 +3810,164 @@ function likeWallPost(id){
 let lastDeepReadingData = null;
 
 function quickFillDeepSign(signKey) {
-  const signApproxDates = {
-    aries: "1998-04-05", taurus: "1998-05-05", gemini: "1998-06-05",
-    cancer: "1998-07-05", leo: "1998-08-05", virgo: "1998-09-05",
-    libra: "1998-10-05", scorpio: "1998-11-05", sagittarius: "1998-12-05",
-    capricorn: "1998-01-05", aquarius: "1998-02-05", pisces: "1998-03-05"
-  };
-  const dateInput = document.getElementById("deepBirthDate");
-  if (dateInput && signApproxDates[signKey]) {
-    dateInput.value = signApproxDates[signKey];
-  }
   const deepSec = document.getElementById("deepreading");
+  const dateInput = document.getElementById("deepBirthDate");
   if (deepSec) {
     deepSec.scrollIntoView({ behavior: "smooth" });
   }
-  runDeepReading();
+  if (dateInput && dateInput.value) {
+    runDeepReading();
+  } else {
+    if (dateInput) {
+      dateInput.focus();
+    }
+    const lang = state.lang || "tr";
+    const promptMsg = (lang === "en")
+      ? "Please enter your birth date to unlock your personal birth chart ✨"
+      : (lang === "ru"
+        ? "Введите дату рождения, чтобы рассчитать вашу натальную карту ✨"
+        : "Kişisel haritanızı açmak için lütfen doğum tarihinizi girin ✨");
+    showToast(promptMsg, 3500);
+  }
 }
+
+let _citySearchTimer = null;
+window.handleCitySearchDebounced = function(val) {
+  clearTimeout(_citySearchTimer);
+  const dropdown = document.getElementById("deepCitySearchResults");
+  if (!dropdown) return;
+  if (!val || val.trim().length < 2) {
+    dropdown.style.display = "none";
+    dropdown.innerHTML = "";
+    return;
+  }
+  _citySearchTimer = setTimeout(async function() {
+    dropdown.innerHTML = '<div style="padding:10px 14px; font-size:0.85rem; color:var(--text-dim); text-align:center;">🔭 Aranıyor...</div>';
+    dropdown.style.display = "block";
+    try {
+      let results = [];
+      if (window.LunarisAstroDB && typeof window.LunarisAstroDB.geocodeCity === "function") {
+        results = await window.LunarisAstroDB.geocodeCity(val.trim());
+      }
+      renderCitySearchResults(results);
+    } catch (err) {
+      dropdown.innerHTML = '<div style="padding:10px 14px; font-size:0.85rem; color:#f87171; text-align:center;">Arama sırasında hata oluştu.</div>';
+    }
+  }, 350);
+};
+
+window.renderCitySearchResults = function(results) {
+  const dropdown = document.getElementById("deepCitySearchResults");
+  if (!dropdown) return;
+  if (!results || results.length === 0) {
+    dropdown.innerHTML = '<div style="padding:10px 14px; font-size:0.85rem; color:var(--text-dim); text-align:center;">Şehir bulunamadı. Lütfen listeden seçin veya tam adını yazın.</div>';
+    dropdown.style.display = "block";
+    return;
+  }
+  /* Sonuçlar gerçek <button>'lar: klavyeyle seçilebilir. Eskiden JSON tek
+     tırnaklı onclick içine gömülüyordu — adında kesme işareti olan şehir
+     (L'Aquila, Val-d'Or) seçilemiyordu ve ad kaçırılmadan basılıyordu. */
+  let html = '';
+  results.forEach(function(item, i) {
+    /* Yalnızca bölge adı: UTC farkı doğum tarihine göre (yaz/kış saati) ayrıca hesaplanıyor */
+    const tzStr = item.timezone ? (' · ' + item.timezone) : '';
+    html += '<button type="button" class="city-result-item" data-idx="' + i + '">' +
+      '<strong>' + escapeHtml(item.formatted || item.name || '') + '</strong>' +
+      '<span class="city-result-meta">' + Number(item.lat).toFixed(4) + '°, ' + Number(item.lng || item.lon).toFixed(4) + '°' + escapeHtml(tzStr) + '</span>' +
+      '</button>';
+  });
+  dropdown.innerHTML = html;
+  dropdown.onclick = function(ev) {
+    const btn = ev.target.closest ? ev.target.closest('.city-result-item') : null;
+    if (!btn) return;
+    const picked = results[Number(btn.getAttribute('data-idx'))];
+    if (picked) selectGeocodedCity(picked);
+  };
+  dropdown.style.display = "block";
+};
+
+/* IANA saat diliminin, o yerde VERİLEN yerel tarih-saatteki UTC farkı (saat).
+   Tarayıcının saat dilimi veritabanı geçmiş yaz/kış saati kurallarını bilir. */
+window.lunarisTzOffsetAt = function(tzName, y, mo, d, hour) {
+  if (!tzName || typeof Intl === "undefined" || !Intl.DateTimeFormat) return null;
+  let fmt;
+  try {
+    fmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: tzName, hourCycle: "h23",
+      year: "numeric", month: "numeric", day: "numeric",
+      hour: "numeric", minute: "numeric", second: "numeric"
+    });
+  } catch (e) { return null; }
+  const offsetAt = function(ms) {
+    const p = {};
+    fmt.formatToParts(new Date(ms)).forEach(function(x) { p[x.type] = x.value; });
+    const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute, +p.second);
+    return (asUtc - Math.floor(ms / 1000) * 1000) / 3600000;
+  };
+  const h = (typeof hour === "number" && isFinite(hour)) ? hour : 12;
+  const localMs = Date.UTC(y, mo, d) + h * 3600000;
+  let off = offsetAt(localMs);
+  off = offsetAt(localMs - off * 3600000);
+  return isFinite(off) ? Math.round(off * 60) / 60 : null;
+};
+
+window.selectGeocodedCity = function(item) {
+  window._selectedGeocodedPlace = item;
+  try { localStorage.setItem("lunaris_geocoded_place", JSON.stringify(item)); } catch (e) {}
+  const dropdown = document.getElementById("deepCitySearchResults");
+  if (dropdown) {
+    dropdown.style.display = "none";
+    dropdown.innerHTML = "";
+  }
+  const searchInput = document.getElementById("deepCitySearchInput");
+  if (searchInput) {
+    searchInput.value = item.formatted || item.name;
+  }
+  const badge = document.getElementById("deepGeocodedBadge");
+  if (badge) {
+    badge.style.display = "block";
+    const bLat = Number(item.lat), bLon = Number(item.lon !== undefined ? item.lon : item.lng);
+    badge.innerHTML = '📍 <strong>' + escapeHtml(item.formatted || item.name || '') + '</strong> (' +
+      Math.abs(bLat).toFixed(2) + '°' + (bLat >= 0 ? 'N' : 'S') + ', ' +
+      Math.abs(bLon).toFixed(2) + '°' + (bLon >= 0 ? 'E' : 'W') + ')' +
+      (item.timezone ? ' · ' + escapeHtml(item.timezone) : '');
+  }
+  const citySelect = document.getElementById("deepBirthCity");
+  if (citySelect) {
+    let geoOpt = document.getElementById("deepGeocodedOption");
+    if (!geoOpt) {
+      geoOpt = document.createElement("option");
+      geoOpt.id = "deepGeocodedOption";
+      geoOpt.value = "geocoded";
+      citySelect.insertBefore(geoOpt, citySelect.firstChild);
+    }
+    geoOpt.style.display = "block";
+    geoOpt.textContent = "📍 " + (item.formatted || item.name) + " (Hassas Konum)";
+    geoOpt.selected = true;
+    citySelect.value = "geocoded";
+  }
+};
+
+window.handlePresetCitySelected = function(val) {
+  if (val && val !== "geocoded") {
+    window._selectedGeocodedPlace = null;
+    try { localStorage.removeItem("lunaris_geocoded_place"); } catch (e) {}
+    const badge = document.getElementById("deepGeocodedBadge");
+    if (badge) badge.style.display = "none";
+    const searchInput = document.getElementById("deepCitySearchInput");
+    if (searchInput) searchInput.value = "";
+    const geoOpt = document.getElementById("deepGeocodedOption");
+    if (geoOpt) geoOpt.style.display = "none";
+  }
+};
+
+document.addEventListener("click", function(e) {
+  const dropdown = document.getElementById("deepCitySearchResults");
+  const searchInput = document.getElementById("deepCitySearchInput");
+  if (dropdown && searchInput && !dropdown.contains(e.target) && e.target !== searchInput) {
+    dropdown.style.display = "none";
+  }
+});
 
 function runDeepReading() {
   const lang = state.lang;
@@ -3506,12 +3976,35 @@ function runDeepReading() {
   const errEl = document.getElementById("deepError");
   const resultEl = document.getElementById("deepResult");
 
+  const now = new Date();
+  const todayIso = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0")
+  ].join("-");
+  if (dateInput) {
+    dateInput.max = todayIso;
+  }
+
   if (!dateInput || !dateInput.value) {
     if (errEl) {
       errEl.textContent = UI[lang].deepDateRequired;
       errEl.style.display = "block";
     }
     if (dateInput) dateInput.focus();
+    return;
+  }
+
+  if (dateInput.value > todayIso) {
+    if (errEl) {
+      errEl.textContent = (lang === "en")
+        ? "Birth date cannot be in the future."
+        : (lang === "ru"
+          ? "Дата рождения не может быть в будущем."
+          : "Doğum tarihi bugünden ileri bir tarih olamaz.");
+      errEl.style.display = "block";
+    }
+    dateInput.focus();
     return;
   }
   if (errEl) errEl.style.display = "none";
@@ -3525,20 +4018,45 @@ function runDeepReading() {
     birthHour = parseInt(hp[0], 10) + (parseInt(hp[1], 10) || 0) / 60;
   }
 
-  /* Doğum yeri — "enlem,boylam,saatDilimi". Seçildiyse yükselen burç gerçek
-     yerel yıldız zamanıyla hesaplanır; seçilmediyse motor Güneş burcuna
-     düşer (bkz. calcNatalScores / ascKnown). Saat dilimini şehirden
-     alıyoruz: ziyaretçinin tarayıcı saat dilimi doğum yerininkiyle
-     alakasız olabilir (Berlin'de oturup İstanbul'da doğmuş olmak gibi). */
+  /* Doğum yeri — Öncelik Geocoded hassas konumda; yoksa preset listeden alınır */
   let birthPlace = null;
-  const cityInput = document.getElementById("deepBirthCity");
-  if (cityInput && cityInput.value) {
-    const cp = cityInput.value.split(",");
-    const latV = parseFloat(cp[0]), lonV = parseFloat(cp[1]), tzV = parseFloat(cp[2]);
-    if (!isNaN(latV) && !isNaN(lonV)) {
-      birthPlace = { lat: latV, lon: lonV };
-      if (!isNaN(tzV)) birthPlace.timezoneOffset = tzV;
-      try { localStorage.setItem("lunaris_birth_city", cityInput.value); } catch (e) {}
+  if (window._selectedGeocodedPlace) {
+    birthPlace = {
+      lat: window._selectedGeocodedPlace.lat,
+      lon: (window._selectedGeocodedPlace.lon !== undefined ? window._selectedGeocodedPlace.lon : window._selectedGeocodedPlace.lng),
+      name: window._selectedGeocodedPlace.formatted || window._selectedGeocodedPlace.name
+    };
+    if (typeof window._selectedGeocodedPlace.timezoneOffset === 'number') {
+      birthPlace.timezoneOffset = window._selectedGeocodedPlace.timezoneOffset;
+    }
+  } else {
+    const cityInput = document.getElementById("deepBirthCity");
+    if (cityInput && cityInput.value) {
+      const cp = cityInput.value.split(",");
+      const latV = parseFloat(cp[0]), lonV = parseFloat(cp[1]), tzV = parseFloat(cp[2]);
+      if (!isNaN(latV) && !isNaN(lonV)) {
+        birthPlace = { lat: latV, lon: lonV };
+        if (!isNaN(tzV)) birthPlace.timezoneOffset = tzV;
+        try { localStorage.setItem("lunaris_birth_city", cityInput.value); } catch (e) {}
+      }
+    }
+  }
+
+  /* Saat dilimi farkı DOĞUM ANINDAKİ kurala göre: sabit "+3" Türkiye'de 2016
+     öncesi kış doğumlarını (UTC+2) 1 saat kaydırıyor, yükseleni ~15° oynatıyordu. */
+  if (birthPlace) {
+    let tzName = null;
+    if (window._selectedGeocodedPlace) {
+      tzName = window._selectedGeocodedPlace.timezone || null;
+    } else {
+      const cityInput = document.getElementById("deepBirthCity");
+      const opt = cityInput && cityInput.selectedOptions ? cityInput.selectedOptions[0] : null;
+      tzName = opt && opt.dataset ? (opt.dataset.tz || null) : null;
+    }
+    const tzAt = tzName ? window.lunarisTzOffsetAt(tzName, birthDate.getFullYear(), birthDate.getMonth(), birthDate.getDate(), birthHour) : null;
+    if (typeof tzAt === "number") {
+      birthPlace.timezoneOffset = tzAt;
+      birthPlace.timezone = tzName;
     }
   }
 
@@ -3611,7 +4129,7 @@ window.toggleUnknownTime = function(isUnknown) {
   if (!hourInput) return;
   if (isUnknown) {
     hourInput.dataset.prevVal = hourInput.value || "";
-    hourInput.value = "12:00";
+    hourInput.value = "06:00";
     hourInput.disabled = true;
     hourInput.style.opacity = "0.5";
   } else {
@@ -3697,6 +4215,13 @@ function renderDeepReadingUI(data) {
     if (mfAscLabel && mf.ascMeta) mfAscLabel.textContent = mf.ascMeta.label;
     if (mfAscVal && mf.ascMeta) mfAscVal.textContent = (mf.ascMeta.glyph || '↑') + " " + mf.ascMeta.sign;
     if (mfAscDesc && mf.ascMeta && mf.ascMeta.desc) mfAscDesc.textContent = mf.ascMeta.desc;
+
+    const mfMcLabel = document.getElementById("mfMcLabel");
+    const mfMcVal = document.getElementById("mfMcVal");
+    const mfMcDesc = document.getElementById("mfMcDesc");
+    if (mfMcLabel && mf.mcMeta) mfMcLabel.textContent = mf.mcMeta.label;
+    if (mfMcVal && mf.mcMeta) mfMcVal.textContent = (mf.mcMeta.glyph || '⯬') + " " + mf.mcMeta.sign;
+    if (mfMcDesc && mf.mcMeta && mf.mcMeta.desc) mfMcDesc.textContent = mf.mcMeta.desc;
 
     const mfLoveSub = document.getElementById("mfLoveSub");
     const mfLoveDesc = document.getElementById("mfLoveDesc");
@@ -3785,6 +4310,11 @@ function renderDeepReadingUI(data) {
     } else {
       dnMcSub.textContent = "";
     }
+  }
+
+  // 1.5. 360° İnteraktif Doğum Haritası Çarkı
+  if (natal && typeof window.renderNatalWheelChart === "function") {
+    window.renderNatalWheelChart("deepWheelContainer", natal, lang);
   }
 
   // 2. Radar Chart
@@ -4162,9 +4692,9 @@ const _mlFeedbackSessions = {};
 
 function renderMLFeedbackRow(opts) {
   const lang = state.lang || "tr";
-  const prompt = (UI[lang] && UI[lang].mlFeedbackPrompt) || "Bu yorum sana isabetli geldi mi?";
-  const upLabel = (UI[lang] && UI[lang].mlFeedbackUp) || "İsabetli";
-  const downLabel = (UI[lang] && UI[lang].mlFeedbackDown) || "Yetersiz";
+  const prompt = (UI[lang] && UI[lang].mlFeedbackPrompt) || "✨ Bu kozmik mesaj ruhuna dokundu mu?";
+  const upLabel = (UI[lang] && UI[lang].mlFeedbackUp) || "🌕 Tam Benlik";
+  const downLabel = (UI[lang] && UI[lang].mlFeedbackDown) || "🌑 Pek Hissetmedim";
 
   // Session start time
   _mlFeedbackSessions[opts.id] = Date.now();
@@ -4185,15 +4715,16 @@ function renderMLFeedbackRow(opts) {
     'data-natalvec=\'' + natalVecStr + '\' ' +
     'data-mlscores=\'' + mlScoresStr + '\'>' +
       '<div class="ml-feedback-label">' +
-        '<span class="ml-feedback-label-icon">🧠</span> ' +
-        '<span>' + prompt + '</span>' +
+        '<span class="ml-feedback-label-icon">✨</span> ' +
+        '<div><div>' + prompt + '</div>' +
+        '<small class="ml-feedback-sub" style="display:block; margin-top:3px; font-size:0.74rem; color:var(--text-dim); font-weight:400; line-height:1.35;">' + ((typeof UI !== 'undefined' && (UI[typeof lang !== 'undefined' ? lang : (typeof currentLang !== 'undefined' ? currentLang : 'tr')] || UI.tr).mlFeedbackSub) || '') + '</small></div>' +
       '</div>' +
       '<div class="ml-feedback-actions">' +
         '<button class="ml-fb-btn" onclick="submitMLFeedback(this, 1)">' +
-          '<span>👍</span> <span>' + upLabel + '</span>' +
+          '<span>' + upLabel + '</span>' +
         '</button>' +
         '<button class="ml-fb-btn" onclick="submitMLFeedback(this, 0)">' +
-          '<span>👎</span> <span>' + downLabel + '</span>' +
+          '<span>' + downLabel + '</span>' +
         '</button>' +
       '</div>' +
     '</div>';
@@ -4229,7 +4760,7 @@ async function submitMLFeedback(btn, rating) {
   };
 
   // UI hemen teşekkür moduna geçsin
-  const thanksMsg = (UI[lang] && UI[lang].mlFeedbackThanks) || "Geri bildirimin kaydedildi! Model öğreniyor ✨";
+  const thanksMsg = (UI[lang] && UI[lang].mlFeedbackThanks) || "Kozmik fısıltın evrene ulaştı ✨";
   row.innerHTML = '<span class="ml-feedback-thanks">✓ ' + thanksMsg + '</span>';
 
   // 1. Veri servisine gönder (Firestore + localStorage)
@@ -4244,7 +4775,7 @@ async function submitMLFeedback(btn, rating) {
     if (localHistory.length >= 8 && localHistory.length % 4 === 0) {
       const trained = window.LunarisML.personalTrain(localHistory);
       if (trained && typeof showToast === "function") {
-        showToast(lang === "tr" ? "🧠 Kişisel ML modeli güncellendi!" : (lang === "ru" ? "🧠 Персональная ML-модель обновлена!" : "🧠 Personal ML model updated!"));
+        showToast(lang === "tr" ? "✨ Kozmik rezonansın derinleşti!" : (lang === "ru" ? "✨ Твоя космическая связь усилилась!" : "✨ Your cosmic resonance deepened!"));
       }
     }
   }
@@ -4274,6 +4805,7 @@ function setLang(lang){
   renderHoroPanel();
   updateMoonDisplay();
   updateStarMap();
+  if (window.LunarisSim) window.LunarisSim.setLang(lang);
   buildWallMoodChips();
   renderWallFeed(state.wallPosts);
   if (lastDeepReadingData) {
@@ -4298,10 +4830,25 @@ document.addEventListener("DOMContentLoaded", function(){
   /* Daha önce seçilen doğum yerini geri yükle — yükselen burç için tek
      seferlik bir bilgi, her ziyarette tekrar sordurmanın anlamı yok. */
   try {
-    const savedCity = localStorage.getItem("lunaris_birth_city");
-    const cityEl = document.getElementById("deepBirthCity");
-    if (savedCity && cityEl) cityEl.value = savedCity;
+    const savedGeocoded = localStorage.getItem("lunaris_geocoded_place");
+    if (savedGeocoded) {
+      const parsed = JSON.parse(savedGeocoded);
+      if (parsed && parsed.lat) {
+        selectGeocodedCity(parsed);
+      }
+    } else {
+      const savedCity = localStorage.getItem("lunaris_birth_city");
+      const cityEl = document.getElementById("deepBirthCity");
+      if (savedCity && cityEl) cityEl.value = savedCity;
+    }
   } catch (e) {}
+
+  window.addEventListener("lunaris:celestial_ready", function() {
+    updateMoonDisplay();
+    if (state.selectedSign) {
+      renderHoroPanel();
+    }
+  });
   setLang(state.lang);
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   createStars(70);
@@ -4343,7 +4890,8 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 </script>
 
-<script type="module" src="firebase-config.js?v=2.3.2"></script>
+<script type="module" src="firebase-config.js?v=2.3.4"></script>
+<script type="module" src="coop-tarot-client.js"></script>
 
 <script>
 /* Service Worker kaydı — yalnızca gerçek web'de.

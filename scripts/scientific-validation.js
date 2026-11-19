@@ -76,7 +76,7 @@ assert(!!SynastryEngine, 'SynastryEngine başarıyla yüklendi');
 
 // 4. LunarisDB yükle
 vm.runInContext(dbCode, sandbox);
-const LunarisDB = sandbox.LunarisDB;
+const LunarisDB = sandbox.LunarisAstroDB; // astro-db artık LunarisAstroDB (window.LunarisDB Firestore örneğine ait)
 assert(!!LunarisDB, 'LunarisDB başarıyla yüklendi');
 
 

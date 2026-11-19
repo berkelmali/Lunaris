@@ -28,7 +28,7 @@ vm.createContext(sandbox);
 
 // 1. Run AstroDB
 vm.runInContext(dbCode, sandbox);
-const LunarisDB = sandbox.LunarisDB;
+const LunarisDB = sandbox.LunarisAstroDB; // astro-db artık LunarisAstroDB (window.LunarisDB Firestore örneğine ait)
 console.log('✓ LunarisDB loaded. isReady:', LunarisDB.isReady);
 
 // 2. Run LunarisML

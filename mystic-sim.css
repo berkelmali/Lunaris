@@ -1,0 +1,184 @@
+/* ══════════════════════════════════════════════════════════════
+   Gök Mekaniği — canlı efemeris simülasyonu (mystic-sim.js)
+   Kart içinde 2D canvas; tam ekran WebGL yok, CSS yıldız alanı korunur.
+   ══════════════════════════════════════════════════════════════ */
+.sky-sim { text-align: center; }
+.sky-sim-eyebrow {
+  margin: 0 auto var(--sp-2);
+  color: var(--rose);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.sky-sim-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: start;
+  margin-top: var(--sp-5);
+  padding: var(--sp-5);
+  text-align: left;
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(139, 95, 191, 0.16) 0%, transparent 60%),
+    linear-gradient(160deg, rgba(29, 16, 51, 0.92), rgba(11, 7, 20, 0.94));
+  border: 1px solid rgba(212, 175, 106, 0.22);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(240, 198, 116, 0.06);
+}
+.sky-sim-visual { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); min-width: 0; }
+.sky-sim-views {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid rgba(212, 175, 106, 0.25);
+  border-radius: var(--radius-full);
+  background: rgba(11, 7, 20, 0.6);
+}
+.sky-sim-view {
+  min-height: 40px;
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--mist);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+.sky-sim-view:hover { color: var(--parchment); background: rgba(139, 95, 191, 0.18); }
+.sky-sim-view.is-active {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: var(--void);
+  box-shadow: 0 0 18px var(--gold-glow);
+}
+/* Kare sahne: canvas boyutunu JS belirler, burada yer ayrılır → yerleşim kayması yok */
+.sky-sim-stage { width: 100%; max-width: 640px; aspect-ratio: 1 / 1; position: relative; }
+.sky-sim-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.sky-sim-canvas:active { cursor: grabbing; }
+.sky-sim-canvas:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 6px; }
+.sky-sim-caption { margin: 0; color: var(--mist); font-size: 0.9rem; line-height: 1.55; text-align: center; max-width: 52ch; }
+
+.sky-sim-side { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.sky-sim-readout { margin: 0; display: grid; gap: var(--sp-2); }
+.sky-sim-row-item {
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 2px solid rgba(212, 175, 106, 0.45);
+  background: rgba(11, 7, 20, 0.35);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.sky-sim-readout dt {
+  color: var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.sky-sim-readout dd { margin: 0; color: var(--parchment); font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+.sky-sim-readout dd small { color: var(--mist); font-size: 0.82rem; }
+#skySimRetro.is-retro { color: #F7A4B4; }
+.sky-sim-badge {
+  display: inline-block;
+  margin-left: var(--sp-2);
+  padding: 1px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(240, 198, 116, 0.16);
+  border: 1px solid rgba(240, 198, 116, 0.45);
+  color: var(--gold-bright);
+  font-size: 0.75rem;
+  font-style: normal;
+  vertical-align: middle;
+}
+.sky-sim-aspects { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 0.92rem; }
+.sky-sim-aspects li { display: flex; align-items: baseline; gap: 8px; }
+.sky-sim-swatch { flex: none; width: 10px; height: 10px; border-radius: 50%; display: inline-block; transform: translateY(1px); }
+
+.sky-sim-controls { display: grid; gap: var(--sp-3); }
+.sky-sim-transport, .sky-sim-jump { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.sky-sim-btn {
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(167, 155, 196, 0.4);
+  background: rgba(29, 16, 51, 0.75);
+  color: var(--parchment);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+.sky-sim-btn:hover { background: rgba(139, 95, 191, 0.35); border-color: var(--amethyst); box-shadow: 0 0 16px var(--amethyst-glow); }
+.sky-sim-btn:active { transform: scale(0.97); }
+.sky-sim-btn:focus-visible, .sky-sim-view:focus-visible, .sky-sim-range:focus-visible,
+.sky-sim-speed select:focus-visible, .sky-sim-date input:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+.sky-sim-icon { width: 44px; padding: 0; font-size: 1.15rem; }
+.sky-sim-icon.is-back { border-color: var(--rose); color: #F7A4B4; }
+.sky-sim-play {
+  min-width: 128px;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  border-color: transparent;
+  color: var(--void);
+  font-weight: 600;
+}
+.sky-sim-play:hover { background: linear-gradient(135deg, #FFE0A0, var(--gold-bright)); border-color: transparent; box-shadow: 0 0 22px var(--gold-glow); }
+.sky-sim-play-icon { display: inline-block; width: 1.1em; text-align: center; font-size: 0.85em; }
+.sky-sim-gold { border-color: rgba(240, 198, 116, 0.55); color: var(--gold-bright); }
+.sky-sim-gold:hover { background: rgba(240, 198, 116, 0.14); border-color: var(--gold-bright); box-shadow: 0 0 16px var(--gold-glow); }
+.sky-sim-speed { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--mist); font-size: 0.85rem; }
+.sky-sim-speed select, .sky-sim-date input {
+  min-height: 44px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(167, 155, 196, 0.4);
+  background: rgba(11, 7, 20, 0.7);
+  color: var(--parchment);
+  font: inherit;
+  font-size: 0.92rem;
+  color-scheme: dark;
+}
+.sky-sim-range { width: 100%; accent-color: var(--gold-bright); min-height: 32px; cursor: pointer; }
+.sky-sim-note {
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: rgba(201, 107, 138, 0.14);
+  border: 1px solid rgba(201, 107, 138, 0.4);
+  color: var(--parchment);
+  font-size: 0.9rem;
+}
+.sky-sim-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); color: var(--mist); font-size: 0.85rem; }
+.sky-sim-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.sky-sim-source { margin: 0; color: var(--mist); font-size: 0.78rem; line-height: 1.55; opacity: 0.9; }
+.sky-sim-sr {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+@media (max-width: 900px) {
+  .sky-sim-card { grid-template-columns: 1fr; padding: var(--sp-4); gap: var(--sp-4); }
+}
+@media (max-width: 480px) {
+  .sky-sim-card { padding: var(--sp-3); border-radius: var(--radius-md); }
+  .sky-sim-view { padding: 0 var(--sp-2); font-size: 0.86rem; }
+  .sky-sim-play { min-width: 0; flex: 1 1 auto; }
+  .sky-sim-speed { flex: 1 1 100%; }
+  .sky-sim-speed select { flex: 1; }
+  .sky-sim-jump .sky-sim-btn { flex: 1 1 auto; }
+  .sky-sim-date { flex: 1 1 100%; }
+  .sky-sim-date input { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-sim-btn, .sky-sim-view { transition: none; }
+}

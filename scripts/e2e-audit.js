@@ -182,7 +182,7 @@ vm.runInContext(audioCode, sandbox);
 vm.runInContext(mlCode, sandbox);
 vm.runInContext(synCode, sandbox);
 
-const LunarisDB = sandbox.LunarisDB;
+const LunarisDB = sandbox.LunarisAstroDB; // astro-db artık LunarisAstroDB (window.LunarisDB Firestore örneğine ait)
 const LunarisAudio = sandbox.LunarisAudio;
 const LunarisML = sandbox.LunarisML;
 const SynastryEngine = sandbox.SynastryEngine;
