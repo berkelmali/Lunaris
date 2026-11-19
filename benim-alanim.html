@@ -1,22 +1,273 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Benim Alanım — LUNARIS</title><meta name="description" content="Kişisel gökyüzü takvimin ve özel kozmik günlüğün.">
-<meta name="theme-color" content="#0B0714"><link rel="icon" href="assets/brand/icon-192.png"><link rel="stylesheet" href="personal.css">
-<script defer src="vendor/astronomy.browser.min.js"></script><script defer src="personal-core.js"></script><script defer src="personal.js"></script></head>
-<body><a class="skip" href="#content">İçeriğe geç</a>
-<header><a class="brand" href="index.html">LUNARIS</a><a href="index.html">Ana sayfaya dön</a></header>
-<main id="content"><p class="eyebrow">KENDİ RİTMİNİ KEŞFET</p><h1>Benim Alanım</h1><p class="lead">Gökyüzünden bir soru, senden bir cevap.</p>
-<p class="privacy">Günlüğün bu cihazın tarayıcısında saklanır; hesabına veya topluluğa gönderilmez. Ortak cihazda başkaları erişebilir. Tarayıcı verileri silinmeden önce yedek al.</p>
-<nav class="tabs" aria-label="Benim Alanım bölümleri"><button data-tab="today" aria-current="page">Bugün</button><button data-tab="calendar">Takvim</button><button data-tab="journal">Günlük</button></nav>
-<p id="status" role="status" aria-live="polite"></p>
-<section id="today"><div class="section-head"><h2>Bugün kendine dön</h2><button id="quick-note">Bir not bırak</button></div><p id="today-date"></p><div id="today-events"></div><aside class="reflection"><h3>Akşam için bir soru</h3><p>Sabah düşündüklerinden hangisi değişti? Kendine iyi gelen küçük şeyi hatırla.</p><button id="evening-note">Akşam notu yaz</button></aside><h3>Son yedi günün aynası</h3><p id="summary"></p></section>
-<section id="calendar" hidden><h2>Kişisel gökyüzü takvimi</h2><p>Doğum gezegenlerinle gökyüzü arasındaki açılardan düşünme önerileri. Kesin olay tahmini değildir.</p>
-<details id="profile-details" open><summary>Doğum bilgilerim</summary><form id="profile-form">
-<div class="fields"><label>Doğum tarihi<input id="birth-date" type="date" min="1900-01-01" required></label><label>Doğum saati<input id="birth-time" type="time" required></label><label>Doğum yerinin saat dilimi<select id="birth-zone" required><option value="">Seç</option><option value="Europe/Istanbul">Türkiye — İstanbul</option><option value="Asia/Nicosia">Kıbrıs — Lefkoşa</option><option value="Europe/Berlin">Almanya — Berlin</option><option value="Europe/London">Birleşik Krallık — Londra</option><option value="Europe/Paris">Fransa — Paris</option><option value="Europe/Moscow">Rusya — Moskova</option><option value="America/New_York">ABD — New York</option><option value="America/Los_Angeles">ABD — Los Angeles</option><option value="Asia/Dubai">BAE — Dubai</option><option value="Asia/Tokyo">Japonya — Tokyo</option><option value="Australia/Sydney">Avustralya — Sidney</option></select></label></div>
-<label class="check"><input id="unknown-time" type="checkbox">Doğum saatimi bilmiyorum</label><p class="hint">Tarihte geçerli yaz saati uygulanır. Saat bilinmiyorsa öğlen varsayılır ve doğum Ay'ı kullanılmaz; diğer konumlar da yaklaşık olur. Yükselen ve ev yorumları bu takvimde yer almaz.</p><button type="submit" class="primary">Profilimi kaydet ve hesapla</button></form></details>
-<div class="fields filters"><label>Başlangıç<input id="calendar-start" type="date" required></label><label>Süre<select id="calendar-days"><option value="7">7 gün</option><option value="30">30 gün</option></select></label><label>Konu<select id="topic"><option value="">Tümü</option><option>iletişim</option><option>ilişkiler</option><option>üretkenlik</option><option>keşif</option><option>içe dönüş</option></select></label></div>
-<p class="hint" id="calendar-method">Her gün doğum yerinin saat diliminde 12:00 için en yakın üç açı gösterilir (en fazla 2° sapma). Bu bir günlük örneklemedir; kesin geçiş saatini veya bütün transitleri göstermez.</p><div id="calendar-events"></div></section>
-<section id="journal" hidden><h2>Kozmik günlüğüm</h2><form id="entry-form"><input id="entry-id" type="hidden"><div class="fields"><label>Tarih<input id="entry-date" type="date" required></label><label>Nasıl hissediyorsun?<select id="mood"><option value="huzurlu">Huzurlu</option><option value="enerjik">Enerjik</option><option value="kararsız">Kararsız</option><option value="yorgun">Yorgun</option><option value="zorlanmış">Zorlanmış</option></select></label></div><label>Notun<textarea id="note" rows="5" maxlength="5000" required placeholder="Bugün sende kalan ne?"></textarea></label><label>Etiketler (virgülle ayır, en fazla 8)<input id="tags" maxlength="247" placeholder="üretkenlik, yürüyüş"></label><details id="source-wrap" hidden><summary>Bağlantılı yorum</summary><p id="entry-source"></p><button type="button" id="clear-source">Bağlantıyı kaldır</button></details><div class="actions"><button class="primary" type="submit" id="save-entry">Kaydet</button><button type="button" id="cancel-edit">Yeni kayıt / vazgeç</button></div></form>
-<div class="fields filters"><label>Not veya etiket ara<input id="search" type="search" placeholder="Örn. yürüyüş"></label><label>Tarihe göre süz<input id="filter-date" type="date"></label></div><div id="entries"></div>
-<details class="backup"><summary>Yedekleme ve veri yönetimi</summary><p>JSON yedeği kişisel notlarını ve doğum profilini içerir. Güvendiğin bir yerde sakla. İçe aktarma mevcut verilerin yerini alır.</p><div class="actions"><button id="export">Yedeği indir</button><label class="file-button">Yedek seç<input id="import" type="file" accept=".json,application/json"></label><button id="delete-all" class="danger">Bu alandaki tüm verilerimi sil</button></div></details></section>
-<footer>© 2026 LUNARIS • Berk Elmalı<br>Yorumlar sembolik keşif içindir; seçimler sana ait.</footer></main></body></html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benim Alanım — LUNARIS</title>
+<meta name="description" content="Kişisel gökyüzü takvimin, canlı Ay ve gezegen simülasyonu ve özel kozmik günlüğün.">
+<meta name="theme-color" content="#0B0714">
+<link rel="icon" href="assets/brand/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=Alegreya:ital,wght@0,400;0,600;1,400&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="personal.css?v=2.3.4">
+<script defer src="vendor/astronomy.browser.min.js"></script>
+<script defer src="personal-core.js?v=2.3.4"></script>
+<script defer src="personal.js?v=2.3.4"></script>
+</head>
+<body>
+<a class="skip" href="#content">İçeriğe geç</a>
+
+<div class="cosmic-bg-stage" aria-hidden="true">
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+  <canvas id="cosmicSimCanvas" class="cosmic-sim-canvas"></canvas>
+  <div class="vignette"></div>
+</div>
+
+<header class="site-header personal-header">
+  <a class="brand-wrap" href="index.html">
+    <span class="brand-emblem" aria-hidden="true">
+      <svg class="logo-emblem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="logoMoonGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="var(--amethyst)"/>
+            <stop offset="1" stop-color="var(--gold-bright)"/>
+          </linearGradient>
+        </defs>
+        <circle class="logo-ring-outer" cx="20" cy="20" r="18"/>
+        <circle class="logo-ring-inner" cx="20" cy="20" r="14.5"/>
+        <path class="logo-crescent" d="M25.5,9.3 a10.7,10.7 0 1,0 0,21.4 a13,13 0 1,1 0,-21.4 Z"/>
+        <path class="logo-star" d="M16.5,12 L17.9,15.6 L21.6,16.3 L18.8,18.9 L19.6,22.6 L16.5,20.6 L13.4,22.6 L14.2,18.9 L11.4,16.3 L15.1,15.6 Z"/>
+        <circle class="logo-spark" cx="27.5" cy="26" r="1"/>
+      </svg>
+    </span>
+    <span class="brand-wordmark">
+      <span class="brand">LUNARIS</span>
+      <span class="brand-sub">Kişisel Kozmik Alan</span>
+    </span>
+  </a>
+
+  <nav class="site-nav" id="siteNav" aria-label="Lunaris Ana Menü">
+    <a href="benim-alanim.html" class="active" aria-current="page">Benim Alanım</a>
+    <a href="index.html#tarot">Tarot</a>
+    <a href="index.html#horoscope">Burçlar</a>
+    <a href="index.html#deepreading">Derin Analiz</a>
+    <a href="index.html#scientific">Laboratuvar</a>
+    <a href="index.html#compat">Uyum</a>
+    <a href="araclar.html">Araçlar</a>
+    <a href="blog.html">Blog</a>
+    <a href="index.html#wall">Topluluk</a>
+  </nav>
+
+  <button type="button" class="nav-toggle" id="personalNavToggle" aria-label="Menü" aria-expanded="false" aria-controls="siteNav">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="content">
+  <div class="personal-hero">
+    <div class="hero-badge-row">
+      <p class="eyebrow">✦ KENDİ RİTMİNİ KEŞFET ✦</p>
+      <span class="privacy-pill">🔒 Bu Cihazda Özel Saklanır</span>
+    </div>
+    <h1>Benim Alanım</h1>
+    <p class="lead">Gökyüzünden bir soru, senden bir cevap.</p>
+    <p class="privacy">Günlüğün bu cihazın tarayıcısında saklanır; hesabına veya topluluğa gönderilmez. Ortak cihazda başkaları erişebilir. Tarayıcı verileri silinmeden önce yedek al.</p>
+  </div>
+
+  <nav class="tabs" aria-label="Benim Alanım bölümleri">
+    <button type="button" data-tab="today" aria-current="page">Bugün</button>
+    <button type="button" data-tab="calendar">Takvim</button>
+    <button type="button" data-tab="journal">Günlük</button>
+  </nav>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <section id="today">
+    <div class="today-observatory" aria-label="Canlı Gökyüzü Simülasyonu">
+      <div class="obs-card obs-moon-card">
+        <div class="obs-head-row">
+          <span class="obs-tag">🌙 Canlı Ay Evresi &amp; Burcu</span>
+          <span class="obs-live-pill" id="liveMoonIllum">--</span>
+        </div>
+        <div class="obs-moon-body">
+          <div class="obs-moon-stage">
+            <svg id="liveMoonSvg" viewBox="0 0 120 120" width="92" height="92" aria-hidden="true"></svg>
+          </div>
+          <div class="obs-moon-info">
+            <div class="obs-moon-phase" id="liveMoonPhaseName">Ay Evresi Hesaplanıyor...</div>
+            <div class="obs-moon-sign" id="liveMoonSignBadge">--</div>
+            <p class="obs-moon-whisper" id="liveMoonWhisper">Gökyüzünün bugünkü ritmi yükleniyor...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="obs-card obs-orrery-card">
+        <div class="obs-head-row">
+          <span class="obs-tag">🪐 Canlı Gezegen Yörüngeleri</span>
+          <span class="obs-live-dot">CANLI SİMÜLASYON</span>
+        </div>
+        <div class="obs-orrery-body">
+          <div class="obs-orrery-stage">
+            <svg id="liveOrrerySvg" viewBox="0 0 220 220" width="168" height="168" aria-hidden="true"></svg>
+          </div>
+          <div class="obs-planet-pills" id="livePlanetPills"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="today-transits-panel">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <h2>Bugün kendine dön</h2>
+          <p id="today-date" class="today-date-badge"></p>
+        </div>
+        <button type="button" id="quick-note">Bir not bırak</button>
+      </div>
+      <div id="today-events" class="events-grid"></div>
+    </div>
+
+    <div class="today-bottom-grid">
+      <aside class="reflection">
+        <span class="card-kicker">🕯️ Gece Tefekkürü</span>
+        <h3>Akşam için bir soru</h3>
+        <p>Sabah düşündüklerinden hangisi değişti? Kendine iyi gelen küçük şeyi hatırla.</p>
+        <button type="button" id="evening-note">Akşam notu yaz</button>
+      </aside>
+
+      <aside class="mirror-card">
+        <span class="card-kicker">🔮 İçsel Ritim &amp; Yansıma</span>
+        <h3>Son yedi günün aynası</h3>
+        <p id="summary"></p>
+        <div id="mood-bars" class="mood-bars"></div>
+      </aside>
+    </div>
+
+    <section class="main-site-bridges" id="mainSiteBridges" aria-label="Ana Site Bağlantıları">
+      <div class="bridge-head">
+        <div>
+          <span class="card-kicker">✦ Lunaris Kozmik Ekosistemi</span>
+          <h3>Ana Sayfa &amp; Ritüel Bağlantıları</h3>
+        </div>
+        <a class="bridge-home-pill" href="index.html">Ana Sayfaya Geç →</a>
+      </div>
+      <div id="lastTarotBridge" class="bridge-tarot-slot"></div>
+      <div class="bridge-quick-grid">
+        <a class="bridge-link-card" href="index.html#tarot">
+          <span class="blc-icon" aria-hidden="true">🃏</span>
+          <span class="blc-title">Üç Kart Tarot Açılımı</span>
+          <span class="blc-desc">Niyetini seç, geçmiş-şimdi-gelecek hikayeni oku.</span>
+        </a>
+        <a class="bridge-link-card" href="index.html#horoscope">
+          <span class="blc-icon" aria-hidden="true">♓</span>
+          <span class="blc-title">Günlük Burç Yorumu</span>
+          <span class="blc-desc">12 burç için bugünün gökyüzü ve rehberliği.</span>
+        </a>
+        <a class="bridge-link-card" href="index.html#deepreading">
+          <span class="blc-icon" aria-hidden="true">🪐</span>
+          <span class="blc-title">Doğum Haritası Analizi</span>
+          <span class="blc-desc">Yükselen, ay ve evlerindeki kişisel mesaj.</span>
+        </a>
+        <a class="bridge-link-card" href="araclar.html">
+          <span class="blc-icon" aria-hidden="true">🧭</span>
+          <span class="blc-title">Gökyüzü Araçları</span>
+          <span class="blc-desc">Ay takvimi, yükselen hesaplayıcı ve araçlar.</span>
+        </a>
+      </div>
+    </section>
+  </section>
+
+  <section id="calendar" hidden>
+    <div class="section-panel-head">
+      <h2>Kişisel gökyüzü takvimi</h2>
+      <p>Doğum gezegenlerinle gökyüzü arasındaki açılardan düşünme önerileri. Kesin olay tahmini değildir.</p>
+    </div>
+    <details id="profile-details" open>
+      <summary>Doğum bilgilerim</summary>
+      <form id="profile-form">
+        <div class="fields">
+          <label>Doğum tarihi<input id="birth-date" type="date" min="1900-01-01" required></label>
+          <label>Doğum saati<input id="birth-time" type="time" required></label>
+          <label>Doğum yerinin saat dilimi
+            <select id="birth-zone" required>
+              <option value="">Seç</option>
+              <option value="Europe/Istanbul">Türkiye — İstanbul</option>
+              <option value="Asia/Nicosia">Kıbrıs — Lefkoşa</option>
+              <option value="Europe/Berlin">Almanya — Berlin</option>
+              <option value="Europe/London">Birleşik Krallık — Londra</option>
+              <option value="Europe/Paris">Fransa — Paris</option>
+              <option value="Europe/Moscow">Rusya — Moskova</option>
+              <option value="America/New_York">ABD — New York</option>
+              <option value="America/Los_Angeles">ABD — Los Angeles</option>
+              <option value="Asia/Dubai">BAE — Dubai</option>
+              <option value="Asia/Tokyo">Japonya — Tokyo</option>
+              <option value="Australia/Sydney">Avustralya — Sidney</option>
+            </select>
+          </label>
+        </div>
+        <label class="check"><input id="unknown-time" type="checkbox">Doğum saatimi bilmiyorum</label>
+        <p class="hint">Tarihte geçerli yaz saati uygulanır. Saat bilinmiyorsa öğlen varsayılır ve doğum Ay'ı kullanılmaz; diğer konumlar da yaklaşık olur. Yükselen ve ev yorumları bu takvimde yer almaz.</p>
+        <button type="submit" class="primary">Profilimi kaydet ve hesapla</button>
+      </form>
+    </details>
+    <div class="fields filters">
+      <label>Başlangıç<input id="calendar-start" type="date" required></label>
+      <label>Süre<select id="calendar-days"><option value="7">7 gün</option><option value="30">30 gün</option></select></label>
+      <label>Konu<select id="topic"><option value="">Tümü</option><option>iletişim</option><option>ilişkiler</option><option>üretkenlik</option><option>keşif</option><option>içe dönüş</option></select></label>
+    </div>
+    <p class="hint" id="calendar-method">Her gün doğum yerinin saat diliminde 12:00 için en yakın üç açı gösterilir (en fazla 2° sapma). Bu bir günlük örneklemedir; kesin geçiş saatini veya bütün transitleri göstermez.</p>
+    <div id="calendar-events" class="events-grid"></div>
+  </section>
+
+  <section id="journal" hidden>
+    <div class="section-panel-head">
+      <h2>Kozmik günlüğüm</h2>
+    </div>
+    <form id="entry-form">
+      <input id="entry-id" type="hidden">
+      <div class="fields">
+        <label>Tarih<input id="entry-date" type="date" required></label>
+        <label>Nasıl hissediyorsun?
+          <select id="mood">
+            <option value="huzurlu">Huzurlu</option>
+            <option value="enerjik">Enerjik</option>
+            <option value="kararsız">Kararsız</option>
+            <option value="yorgun">Yorgun</option>
+            <option value="zorlanmış">Zorlanmış</option>
+          </select>
+        </label>
+      </div>
+      <label>Notun<textarea id="note" rows="5" maxlength="5000" required placeholder="Bugün sende kalan ne?"></textarea></label>
+      <label>Etiketler (virgülle ayır, en fazla 8)<input id="tags" maxlength="247" placeholder="üretkenlik, yürüyüş"></label>
+      <details id="source-wrap" hidden>
+        <summary>Bağlantılı yorum</summary>
+        <p id="entry-source"></p>
+        <button type="button" id="clear-source">Bağlantıyı kaldır</button>
+      </details>
+      <div class="actions">
+        <button class="primary" type="submit" id="save-entry">Kaydet</button>
+        <button type="button" id="cancel-edit">Yeni kayıt / vazgeç</button>
+      </div>
+    </form>
+    <div class="fields filters">
+      <label>Not veya etiket ara<input id="search" type="search" placeholder="Örn. yürüyüş"></label>
+      <label>Tarihe göre süz<input id="filter-date" type="date"></label>
+    </div>
+    <div id="entries"></div>
+    <details class="backup">
+      <summary>Yedekleme ve veri yönetimi</summary>
+      <p>JSON yedeği kişisel notlarını ve doğum profilini içerir. Güvendiğin bir yerde sakla. İçe aktarma mevcut verilerin yerini alır.</p>
+      <div class="actions">
+        <button type="button" id="export">Yedeği indir</button>
+        <label class="file-button">Yedek seç<input id="import" type="file" accept=".json,application/json"></label>
+        <button type="button" id="delete-all" class="danger">Bu alandaki tüm verilerimi sil</button>
+      </div>
+    </details>
+  </section>
+
+  <footer>© 2026 LUNARIS • Berk Elmalı<br>Yorumlar sembolik keşif içindir; seçimler sana ait.</footer>
+</main>
+</body>
+</html>
