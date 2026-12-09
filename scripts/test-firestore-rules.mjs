@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 const KOK = join(dirname(fileURLToPath(import.meta.url)), '..');
 import { initializeTestEnvironment, assertSucceeds, assertFails } from '@firebase/rules-unit-testing';
-import { doc, setDoc, getDoc, getDocs, updateDoc, collection, query, orderBy, limit, arrayUnion, increment } from 'firebase/firestore';
+import { doc, setDoc, getDoc, getDocs, updateDoc, collection, query, orderBy, limit, arrayUnion, increment, Timestamp, serverTimestamp } from 'firebase/firestore';
 
 const env = await initializeTestEnvironment({
   projectId: 'demo-lunaris',                       // demo- öneki: gerçek projeye ASLA dokunmaz
@@ -104,6 +104,112 @@ await t('misafir dilekleri okuyabilir', 'izin',
   () => getDocs(query(collection(misafir(), 'constellationWishes'), orderBy('createdAt', 'desc'), limit(40))));
 await t('misafir dilek bırakabilir', 'izin',
   () => setDoc(doc(misafir(), 'constellationWishes', 'w1'), { text: 'Dileğim', authorUid: 'anon', lightCount: 1, createdAt: new Date() }));
+
+// ══════════════════════════════════════════════════════════════
+// ORTAK TAROT (coop_sessions) — önceki sürümde emülatörde doğrulanan
+// açıklar: hile önleme atlatma, kart adında XSS, davetle katılamama.
+// ══════════════════════════════════════════════════════════════
+const KART = {
+  imparator: { cardId: 4,  name: { tr: 'İmparator', en: 'The Emperor', ru: 'Император' }, element: 'FIRE',  isReversed: false },
+  ay:        { cardId: 18, name: { tr: 'Ay', en: 'The Moon', ru: 'Луна' },                element: 'WATER', isReversed: true  }
+};
+const yakin = () => Timestamp.fromMillis(Date.now() + 3600e3);
+const kisi = uid => env.authenticatedContext(uid).firestore();
+const oturumYol = (d, ...p) => doc(d, 'coop_sessions', 's1', ...p);
+const sentez = (skor = 80) => ({ compositeResonanceScore: skor, elementalAlchemy: 'Ateş + Su', relationalTheme: 'Tema', actionableInsight: 'Öneri', calculatedAt: Timestamp.now() });
+
+// durum: 'bos' | 'aCekti' | 'ikisiCekti'
+async function oturumKur(alici, durum) {
+  await env.clearFirestore();
+  await env.withSecurityRulesDisabled(async c => {
+    const d = c.firestore();
+    const aCekti = durum !== 'bos', ikisi = durum === 'ikisiCekti';
+    await setDoc(oturumYol(d), { initiatorUid: 'A', recipientUid: ikisi ? 'B' : alici,
+      status: aCekti ? 'INITIATOR_DRAWN' : 'PENDING_RECIPIENT', initiatorHasDrawn: aCekti, recipientHasDrawn: ikisi,
+      createdAt: new Date(), expiresAt: yakin() });
+    if (aCekti) await setDoc(oturumYol(d, 'draws', 'A'), { uid: 'A', card: KART.imparator, drawnAt: new Date() });
+    if (ikisi)  await setDoc(oturumYol(d, 'draws', 'B'), { uid: 'B', card: KART.ay, drawnAt: new Date() });
+  });
+}
+async function tc(ad, beklenen, kurulum, fn) {
+  await oturumKur(...kurulum);
+  try {
+    await (beklenen === 'izin' ? assertSucceeds(fn()) : assertFails(fn()));
+    sonuc.push(['✓', beklenen.padEnd(5), '[ortak] ' + ad]);
+  } catch (e) {
+    sonuc.push(['✗', beklenen.padEnd(5), '[ortak] ' + ad + '  ← BEKLENMEYEN: ' + String(e.message || e).slice(0, 90)]);
+  }
+}
+const disaridanYaz = (uid, kart) => env.withSecurityRulesDisabled(c =>
+  setDoc(oturumYol(c.firestore(), 'draws', uid), { uid, card: kart, drawnAt: new Date() }));
+
+// ── Meşru akış: davet bağlantısı ──
+await tc('A davetli oturum açar', 'izin', ['pending_invite', 'bos'],
+  () => setDoc(doc(kisi('A'), 'coop_sessions', 'yeni'), { initiatorUid: 'A', recipientUid: 'pending_invite', status: 'PENDING_RECIPIENT',
+    initiatorHasDrawn: false, recipientHasDrawn: false, createdAt: serverTimestamp(), expiresAt: yakin() }));
+await tc('A kendi kartını yazar', 'izin', ['pending_invite', 'bos'],
+  () => setDoc(oturumYol(kisi('A'), 'draws', 'A'), { uid: 'A', card: KART.imparator, drawnAt: serverTimestamp() }));
+await tc('A "çektim" der (kartı yazılmışken)', 'izin', ['pending_invite', 'bos'], async () => {
+  await disaridanYaz('A', KART.imparator);
+  await updateDoc(oturumYol(kisi('A')), { initiatorHasDrawn: true, status: 'INITIATOR_DRAWN' });
+});
+await tc('B davetli oturumu okuyabilir', 'izin', ['pending_invite', 'aCekti'],
+  () => getDoc(oturumYol(kisi('B'))));
+await tc('B kendi kartını yazar', 'izin', ['pending_invite', 'aCekti'],
+  () => setDoc(oturumYol(kisi('B'), 'draws', 'B'), { uid: 'B', card: KART.ay, drawnAt: serverTimestamp() }));
+await tc('B katılır ve "çektim" der (kartı yazılmışken)', 'izin', ['pending_invite', 'aCekti'], async () => {
+  await disaridanYaz('B', KART.ay);
+  await updateDoc(oturumYol(kisi('B')), { recipientUid: 'B', recipientHasDrawn: true });
+});
+await tc("ikisi de çektikten sonra B, A'nın kartını okur", 'izin', ['B', 'ikisiCekti'],
+  () => getDoc(oturumYol(kisi('B'), 'draws', 'A')));
+await tc('B sonucu gerçek kartlarla yazar', 'izin', ['B', 'ikisiCekti'],
+  () => updateDoc(oturumYol(kisi('B')), { revealedCards: { initiatorCard: KART.imparator, recipientCard: KART.ay }, synthesisPayload: sentez(), status: 'RESOLVED' }));
+await tc('adı belli alıcı (B) kartını yazar ve "çektim" der', 'izin', ['B', 'aCekti'], async () => {
+  await setDoc(oturumYol(kisi('B'), 'draws', 'B'), { uid: 'B', card: KART.ay, drawnAt: serverTimestamp() });
+  await updateDoc(oturumYol(kisi('B')), { recipientUid: 'B', recipientHasDrawn: true });
+});
+
+// ── Saldırılar ──
+await tc('HİLE: B kart yazmadan "çektim" der', 'red', ['B', 'aCekti'],
+  () => updateDoc(oturumYol(kisi('B')), { recipientHasDrawn: true }));
+await tc("HİLE: B çekmeden A'nın kartını okur", 'red', ['B', 'aCekti'],
+  () => getDoc(oturumYol(kisi('B'), 'draws', 'A')));
+await tc("SIZINTI: oturum dışı C, A'nın kartını okur", 'red', ['B', 'ikisiCekti'],
+  () => getDoc(oturumYol(kisi('C'), 'draws', 'A')));
+await tc('XSS: kart adında <img onerror>', 'red', ['B', 'aCekti'],
+  () => setDoc(oturumYol(kisi('B'), 'draws', 'B'), { uid: 'B', card: Object.assign({}, KART.ay, { name: { tr: '<img src=x onerror=alert(1)>' } }), drawnAt: serverTimestamp() }));
+await tc('YANLIŞ ELEMENT: İmparator Su olarak', 'red', ['B', 'aCekti'],
+  () => setDoc(oturumYol(kisi('B'), 'draws', 'B'), { uid: 'B', card: Object.assign({}, KART.imparator, { element: 'WATER' }), drawnAt: serverTimestamp() }));
+await tc('kartta fazladan alan', 'red', ['B', 'aCekti'],
+  () => setDoc(oturumYol(kisi('B'), 'draws', 'B'), { uid: 'B', card: Object.assign({}, KART.ay, { power: 999 }), drawnAt: serverTimestamp() }));
+await tc('kart aralık dışı (cardId 22)', 'red', ['B', 'aCekti'],
+  () => setDoc(oturumYol(kisi('B'), 'draws', 'B'), { uid: 'B', card: Object.assign({}, KART.ay, { cardId: 22 }), drawnAt: serverTimestamp() }));
+await tc('SAHTE SONUÇ: gösterilen kart çekilen değil', 'red', ['B', 'ikisiCekti'],
+  () => updateDoc(oturumYol(kisi('B')), { revealedCards: { initiatorCard: KART.ay, recipientCard: KART.ay }, synthesisPayload: sentez(), status: 'RESOLVED' }));
+await tc('XSS: revealedCards içine HTML', 'red', ['B', 'ikisiCekti'],
+  () => updateDoc(oturumYol(kisi('B')), { revealedCards: { initiatorCard: { name: { tr: '<script>' } }, recipientCard: KART.ay }, synthesisPayload: sentez(), status: 'RESOLVED' }));
+await tc('skor aralık dışı (100)', 'red', ['B', 'ikisiCekti'],
+  () => updateDoc(oturumYol(kisi('B')), { revealedCards: { initiatorCard: KART.imparator, recipientCard: KART.ay }, synthesisPayload: sentez(100), status: 'RESOLVED' }));
+await tc('iki kart çekilmeden sonuç', 'red', ['B', 'aCekti'],
+  () => updateDoc(oturumYol(kisi('B')), { revealedCards: { initiatorCard: KART.imparator, recipientCard: KART.ay }, synthesisPayload: sentez(), status: 'RESOLVED' }));
+await tc('kartı sonradan değiştirmek', 'red', ['B', 'ikisiCekti'],
+  () => setDoc(oturumYol(kisi('B'), 'draws', 'B'), { uid: 'B', card: KART.imparator, drawnAt: serverTimestamp() }));
+await tc('A kendi oturumuna alıcı olarak katılır', 'red', ['pending_invite', 'aCekti'],
+  () => updateDoc(oturumYol(kisi('A')), { recipientUid: 'A', recipientHasDrawn: true }));
+await tc('C, alıcısı B olan oturuma sızar', 'red', ['B', 'aCekti'], async () => {
+  await disaridanYaz('C', KART.ay);
+  await updateDoc(oturumYol(kisi('C')), { recipientUid: 'C', recipientHasDrawn: true });
+});
+await tc('C, alıcısı B olan oturuma kart yazar', 'red', ['B', 'aCekti'],
+  () => setDoc(oturumYol(kisi('C'), 'draws', 'C'), { uid: 'C', card: KART.ay, drawnAt: serverTimestamp() }));
+await tc('B oturumun sahibini (initiatorUid) değiştirir', 'red', ['B', 'aCekti'],
+  () => updateDoc(oturumYol(kisi('B')), { initiatorUid: 'B' }));
+await tc('anonim kullanıcı oturum açar', 'red', ['pending_invite', 'bos'], () => {
+  const anon = env.authenticatedContext('Z', { firebase: { sign_in_provider: 'anonymous' } }).firestore();
+  return setDoc(doc(anon, 'coop_sessions', 'anon'), { initiatorUid: 'Z', recipientUid: 'pending_invite', status: 'PENDING_RECIPIENT',
+    initiatorHasDrawn: false, recipientHasDrawn: false, createdAt: serverTimestamp(), expiresAt: yakin() });
+});
 
 await env.cleanup();
 for (const [d, b, a] of sonuc) console.log(`  ${d} ${b} ${a}`);

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kayıp Yıldız — Sayfa bulunamadı · LUNARIS</title>
+<meta name="description" content="Aradığın sayfa gökyüzünde bulunamadı. LUNARIS ana sayfasına, tarota ve burç yorumlarına dön.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0714">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%99%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Yeseva+One&family=Alegreya:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #0B0714; --dusk: #1D1033; --amethyst: #8B5FBF; --gold: #D4AF6A; --gold-bright: #F0C674;
+    --rose: #C96B8A; --parchment: #F1E9D8; --mist: #A79BC4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+      radial-gradient(ellipse at 50% 35%, rgba(139, 95, 191, 0.28) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 90%, rgba(201, 107, 138, 0.14) 0%, transparent 50%),
+      var(--void);
+    color: var(--parchment);
+    font-family: 'Alegreya', Georgia, serif;
+    overflow-x: hidden;
+  }
+  /* sabit, hafif yıldız alanı (saf CSS) */
+  .stars, .stars::after {
+    position: fixed; inset: 0; pointer-events: none; content: '';
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 72% 12%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 35% 70%, #F0C674 50%, transparent 51%),
+      radial-gradient(1px 1px at 88% 56%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 52% 40%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 20% 86%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 63% 82%, #A79BC4 50%, transparent 51%),
+      radial-gradient(1px 1px at 92% 28%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 6% 52%, #F0C674 50%, transparent 51%),
+      radial-gradient(1px 1px at 44% 8%, #fff 50%, transparent 51%);
+    opacity: 0.7;
+  }
+  .stars::after { transform: translate(37%, 23%) rotate(17deg); opacity: 0.45; }
+  main { position: relative; text-align: center; max-width: 560px; }
+  .emblem { width: 96px; height: 96px; margin: 0 auto 20px; display: block; filter: drop-shadow(0 0 22px rgba(240, 198, 116, 0.35)); }
+  .brand { font-family: 'Cinzel Decorative', serif; letter-spacing: 0.18em; color: var(--gold-bright); font-size: 1rem; margin: 0 0 28px; }
+  .code { font-family: 'Yeseva One', serif; font-size: clamp(4.5rem, 22vw, 8.5rem); line-height: 1; margin: 0;
+          background: linear-gradient(135deg, var(--gold-bright), var(--rose) 60%, var(--amethyst)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 { font-family: 'Yeseva One', serif; font-weight: 400; font-size: clamp(1.5rem, 5vw, 2.1rem); margin: 8px 0 12px; }
+  p.lead { color: var(--mist); font-size: 1.1rem; line-height: 1.65; margin: 0 auto 32px; max-width: 44ch; }
+  nav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  a.btn {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px;
+    text-decoration: none; font-size: 1rem; color: var(--parchment);
+    border: 1px solid rgba(167, 155, 196, 0.45); background: rgba(29, 16, 51, 0.7);
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  }
+  a.btn:hover { background: rgba(139, 95, 191, 0.35); border-color: var(--amethyst); box-shadow: 0 0 18px rgba(139, 95, 191, 0.45); transform: translateY(-2px); }
+  a.btn.primary { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: var(--void); border-color: transparent; font-weight: 600; }
+  a.btn.primary:hover { box-shadow: 0 0 24px rgba(240, 198, 116, 0.5); background: linear-gradient(135deg, #FFE0A0, var(--gold-bright)); }
+  a.btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+  .en { margin-top: 36px; color: var(--mist); font-size: 0.9rem; opacity: 0.85; }
+  @media (prefers-reduced-motion: reduce) { a.btn { transition: none; } a.btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main>
+  <svg class="emblem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="g404" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#8B5FBF"/>
+        <stop offset="1" stop-color="#F0C674"/>
+      </linearGradient>
+    </defs>
+    <circle cx="20" cy="20" r="18" fill="none" stroke="rgba(212,175,106,0.55)" stroke-width="0.8"/>
+    <circle cx="20" cy="20" r="14.5" fill="none" stroke="rgba(212,175,106,0.25)" stroke-width="0.6" stroke-dasharray="1.2 2"/>
+    <path d="M25.5,9.3 a10.7,10.7 0 1,0 0,21.4 a13,13 0 1,1 0,-21.4 Z" fill="url(#g404)"/>
+    <path d="M16.5,12 L17.9,15.6 L21.6,16.3 L18.8,18.9 L19.6,22.6 L16.5,20.6 L13.4,22.6 L14.2,18.9 L11.4,16.3 L15.1,15.6 Z" fill="#F0C674"/>
+    <circle cx="27.5" cy="26" r="1" fill="#FFF"/>
+  </svg>
+  <p class="brand">LUNARIS</p>
+  <p class="code" aria-hidden="true">404</p>
+  <h1>Bu yıldız haritada yok</h1>
+  <p class="lead">Aradığın sayfa yörüngesinden çıkmış ya da hiç doğmamış. Gökyüzünün geri kalanı seni bekliyor.</p>
+  <nav aria-label="Sayfalar">
+    <ul>
+      <li><a class="btn primary" href="/">Ana sayfaya dön</a></li>
+      <li><a class="btn" href="/#tarot">Tarot çek</a></li>
+      <li><a class="btn" href="/#horoscope">Burç yorumları</a></li>
+      <li><a class="btn" href="/araclar">Araçlar</a></li>
+    </ul>
+  </nav>
+</main>
+<script>
+/* Ziyaretçinin sitede seçtiği dil (TR/EN/RU) 404'te de geçerli olsun */
+(function () {
+  var lang;
+  try { lang = localStorage.getItem('lunaris_preferred_lang'); } catch (e) {}
+  if (!lang) lang = (navigator.language || 'tr').slice(0, 2);
+  var T = {
+    en: { title: 'Lost Star — Page not found · LUNARIS', h1: "This star isn't on the map", lead: 'The page you are looking for has left its orbit or was never born. The rest of the sky is waiting for you.', nav: 'Pages', b: ['Back to home', 'Draw tarot', 'Horoscopes', 'Tools'] },
+    ru: { title: 'Потерянная звезда — страница не найдена · LUNARIS', h1: 'Этой звезды нет на карте', lead: 'Страница, которую вы ищете, сошла с орбиты или так и не родилась. Остальное небо ждёт вас.', nav: 'Страницы', b: ['На главную', 'Вытянуть карту', 'Гороскопы', 'Инструменты'] }
+  }[lang];
+  if (!T) return;
+  document.documentElement.lang = lang;
+  document.title = T.title;
+  document.querySelector('h1').textContent = T.h1;
+  document.querySelector('.lead').textContent = T.lead;
+  document.querySelector('nav').setAttribute('aria-label', T.nav);
+  document.querySelectorAll('nav a').forEach(function (a, i) { if (T.b[i]) a.textContent = T.b[i]; });
+})();
+</script>
+</body>
+</html>

@@ -48,6 +48,18 @@ damgala('sw.js', [
   ['sw-surum', new RegExp(`(const SURUM = ')lunaris-v${SEMVER}(')`, 'g'), `$1lunaris-v${ver}$2`],
 ]);
 
+damgala('araclar.html', [
+  ['cache-bust', new RegExp(`\\?v=${SEMVER}`, 'g'), `?v=${ver}`],
+]);
+
+damgala('blog.html', [
+  ['cache-bust', new RegExp(`\\?v=${SEMVER}`, 'g'), `?v=${ver}`],
+]);
+
+damgala('benim-alanim.html', [
+  ['cache-bust', new RegExp(`\\?v=${SEMVER}`, 'g'), `?v=${ver}`],
+]);
+
 damgala('android/app/build.gradle', [
   ['versionName', new RegExp(`(versionName ")${SEMVER}(")`, 'g'), `$1${ver}$2`],
 ]);

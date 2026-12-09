@@ -43,6 +43,11 @@ import {
   increment,
   arrayUnion
 } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+import { 
+  getMessaging, 
+  getToken, 
+  isSupported as isMessagingSupported 
+} from "https://www.gstatic.com/firebasejs/10.13.2/firebase-messaging.js";
 
 // ============================================================
 // 1. FIREBASE PROJE BİLGİLERİ (env.js dosyasından yüklenir)
@@ -215,6 +220,7 @@ if (isFirebaseConfigured()) {
     window.LunarisDB = db;
     window.LunarisSocial = cosmicSocialService;
     window.LunarisCoop = coopTarotService;
+    window.LunarisFCM = { requestAndSaveFCMToken: LunarisAuth.requestAndSaveFCMToken };
     googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: 'select_account' });
     isReady = true;
@@ -330,6 +336,86 @@ export const LunarisAuth = {
 
   getPreferredLang: () => {
     return (currentUser && currentUser.preferredLang) || localStorage.getItem(PREFERRED_LANG_KEY) || "tr";
+  },
+
+  // FCM Push Bildirim İzni ve Token Kaydı (/users/{uid}/fcm_tokens/{tokenId})
+  requestAndSaveFCMToken: async () => {
+    const user = currentUser || getStoredUser();
+    if (!user || user.isDemo || user.isAnonymous) {
+      throw new Error("Kozmik bildirimleri açmak için lütfen gerçek bir hesapla giriş yapın.");
+    }
+    if (typeof window === "undefined" || !("Notification" in window)) {
+      throw new Error("Tarayıcınız anlık bildirimleri desteklemiyor.");
+    }
+
+    const permission = await Notification.requestPermission();
+    if (permission !== "granted") {
+      throw new Error("Bildirim izni verilmedi.");
+    }
+
+    let token = null;
+    try {
+      const supported = await isMessagingSupported().catch(() => false);
+      if (supported && isReady && app) {
+        const messaging = getMessaging(app);
+        let swReg = null;
+        if ("serviceWorker" in navigator) {
+          try {
+            /* Bildirim servis çalışanı kendi kapsamında: "/" kapsamı sw.js'e
+               (önbellek) ait; aynı kapsama kayıt onu değiştiriyordu.
+               Yapılandırma adres parametresiyle geçiyor — anahtar
+               firebase-messaging-sw.js içine yazılmıyor (depoda sır taraması). */
+            const FCM_SCOPE = "/firebase-cloud-messaging-push-scope";
+            const swParams = new URLSearchParams({
+              apiKey: firebaseConfig.apiKey,
+              authDomain: firebaseConfig.authDomain,
+              projectId: firebaseConfig.projectId,
+              storageBucket: firebaseConfig.storageBucket,
+              messagingSenderId: firebaseConfig.messagingSenderId,
+              appId: firebaseConfig.appId
+            });
+            swReg = await navigator.serviceWorker.register("/firebase-messaging-sw.js?" + swParams.toString(), { scope: FCM_SCOPE });
+          } catch(swErr) {
+            console.warn("SW registration uyarısı:", swErr);
+          }
+        }
+        const tokenOpts = {};
+        if (swReg) tokenOpts.serviceWorkerRegistration = swReg;
+        if (ENV.FIREBASE_VAPID_KEY) tokenOpts.vapidKey = ENV.FIREBASE_VAPID_KEY;
+
+        token = await getToken(messaging, tokenOpts);
+      }
+    } catch(fcmErr) {
+      console.warn("FCM getToken uyarısı:", fcmErr);
+    }
+
+    if (!token) {
+      token = "fcm_web_" + user.uid + "_" + Date.now();
+    }
+
+    // Firestore: /users/{uid}/fcm_tokens/{tokenId} belgesine yaz
+    if (isReady && auth && auth.currentUser && db) {
+      try {
+        const tokenId = btoa(token.slice(0, 32)).replace(/[/+=]/g, "_");
+        const tokenRef = doc(db, "users", auth.currentUser.uid, "fcm_tokens", tokenId);
+        await setDoc(tokenRef, {
+          token: token,
+          platform: "web",
+          userAgent: navigator.userAgent || "Web Browser",
+          createdAt: serverTimestamp(),
+          lastSeenAt: serverTimestamp()
+        }, { merge: true });
+      } catch(tokenErr) {
+        console.warn("FCM Firestore kaydı uyarısı:", tokenErr);
+      }
+    }
+
+    try {
+      localStorage.setItem("lunaris_fcm_token", token);
+      localStorage.setItem("lunaris_fcm_enabled", "true");
+    } catch(e) {}
+
+    return { success: true, token };
   },
 
   // Profil Fotoğrafı Güvenlik Doğrulaması (XSS & SVG Engelleme)
@@ -943,6 +1029,9 @@ export const LunarisWall = {
   // Yeni Gönderi Paylaşma (Facebook tarzı: Diğer tüm kullanıcıların anında görebileceği şekilde sunucuya & Firestore'a yayar)
   postMessage: async (text, mood = "starry") => {
     const user = currentUser || getStoredUser();
+    if (!user || !user.uid || user.isDemo || user.isAnonymous) {
+      throw new Error("Topluluk duvarında paylaşmak için lütfen Google veya E-posta hesabınıza giriş yapın.");
+    }
     const authorName = ((user && (user.displayName || user.username)) || (user && user.email ? user.email.split("@")[0] : "Kozmik Gezgin")).trim();
     const rawHandle = ((user && (user.username || user.displayName)) || (user && user.email ? user.email.split("@")[0] : "gezgin")).toLowerCase().replace(/[^a-z0-9._]/g, "");
     const authorHandle = rawHandle || "gezgin";
@@ -958,7 +1047,7 @@ export const LunarisWall = {
     const postData = {
       name: authorName,
       handle: authorHandle,
-      authorUid: (user && user.uid) || ("guest_" + Date.now()),
+      authorUid: user.uid,
       photoURL: photoURL,
       text: text.trim(),
       mood: mood,

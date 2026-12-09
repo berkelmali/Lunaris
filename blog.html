@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+<script>try{if(sessionStorage.getItem("lunaris_seen"))document.documentElement.classList.add("lunaris-seen")}catch(e){}</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -31,9 +32,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Yeseva+One&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2.3.0">
+<link rel="stylesheet" href="style.css?v=2.3.4">
 </head>
 <body>
+<a class="skip-link" href="#icerik" data-i18n="skipLink">İçeriğe geç</a>
 <!-- ==========================================================
      LUNARIS PRELOADER (AÇILIŞ ANİMASYONU)
      ========================================================== -->
@@ -97,11 +99,13 @@
     <svg class="icon-svg" viewBox="0 0 40 40"><line x1="6" y1="12" x2="34" y2="12"/><line x1="6" y1="20" x2="34" y2="20"/><line x1="6" y1="28" x2="34" y2="28"/></svg>
   </button>
   <nav class="site-nav" id="siteNav">
-    <a href="benim-alanim.html" onclick="closeNav()">Benim Alanım</a>
+    <a href="benim-alanim.html" data-i18n="navPersonal" onclick="closeNav()">Benim Alanım</a>
     <a href="index.html#tarot" data-i18n="navTarot" onclick="closeNav()">Tarot</a>
     <a href="index.html#horoscope" data-i18n="navHoro" onclick="closeNav()">Burçlar</a>
     <a href="index.html#deepreading" data-i18n="navDeep" onclick="closeNav()">Derin Analiz</a>
+    <a href="index.html#scientific" data-i18n="navScientific" onclick="closeNav()">Laboratuvar</a>
     <a href="index.html#compat" data-i18n="navCompat" onclick="closeNav()">Uyum</a>
+    <a href="javascript:void(0)" data-i18n="navAudio" onclick="if(window.openCosmicAudioModal) openCosmicAudioModal(); closeNav();">Frekans Terapisi</a>
     <a href="araclar.html" data-i18n="navTools" onclick="closeNav()">Araçlar</a>
     <a href="blog.html" class="active" data-i18n="navBlog" onclick="closeNav()">Blog</a>
     <a href="index.html#wall" data-i18n="navWall" onclick="closeNav()">Topluluk</a>
@@ -118,11 +122,12 @@
     </div>
   </div>
 </header>
+<main id="icerik" tabindex="-1">
 
 <!-- ==========================================================
      YENİLENMİŞ KOZMİK GİRİŞ / KAYIT MODALI
      ========================================================== -->
-<div class="modal-overlay" id="authModalOverlay" style="display:none;" onclick="if(event.target===this) closeAuthModal();">
+<div class="modal-overlay" id="authModalOverlay" style="display:none;" data-backdrop-close="closeAuthModal">
   <div class="modal-box">
     <button class="modal-close" onclick="closeAuthModal()" aria-label="Kapat">×</button>
     
@@ -210,11 +215,11 @@
   </div>
 </div>
 
-<div class="modal-overlay" id="accountModalOverlay" style="display:none;" onclick="if(event.target===this) closeAccountModal();">
+<div class="modal-overlay" id="accountModalOverlay" style="display:none;" data-backdrop-close="closeAccountModal">
   <div class="modal-box account-box">
     <button class="modal-close" onclick="closeAccountModal()" aria-label="Kapat">×</button>
     <div class="account-profile-header">
-      <div class="account-avatar-wrapper" title="Profil fotoğrafını değiştir" onclick="document.getElementById('avatarFileInput').click();">
+      <div class="account-avatar-wrapper" title="Profil fotoğrafını değiştir" role="button" tabindex="0" aria-label="Profil fotoğrafını değiştir" data-opens-file="avatarFileInput">
         <div class="account-avatar-large" id="accountAvatarLarge">✦</div>
         <div class="avatar-edit-overlay">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
@@ -238,12 +243,12 @@
       </div>
       <div style="font-size:0.75rem; color:var(--mist); margin-bottom:6px;" data-i18n="presetAvatarsLabel">Veya Mistik İkon Seç:</div>
       <div class="avatar-presets-row">
-        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Luna')" aria-label="Hazır avatar 1"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Luna" alt="Preset"></button>
-        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Orion')" aria-label="Hazır avatar 2"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Orion" alt="Preset"></button>
-        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Selena')" aria-label="Hazır avatar 3"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Selena" alt="Preset"></button>
-        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Astra')" aria-label="Hazır avatar 4"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Astra" alt="Preset"></button>
-        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Cosmos')" aria-label="Hazır avatar 5"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Cosmos" alt="Preset"></button>
-        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Zenith')" aria-label="Hazır avatar 6"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Zenith" alt="Preset"></button>
+        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Luna')" aria-label="Hazır avatar 1"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Luna" width="48" height="48" alt="Preset"></button>
+        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Orion')" aria-label="Hazır avatar 2"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Orion" width="48" height="48" alt="Preset"></button>
+        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Selena')" aria-label="Hazır avatar 3"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Selena" width="48" height="48" alt="Preset"></button>
+        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Astra')" aria-label="Hazır avatar 4"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Astra" width="48" height="48" alt="Preset"></button>
+        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Cosmos')" aria-label="Hazır avatar 5"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Cosmos" width="48" height="48" alt="Preset"></button>
+        <button type="button" class="preset-avatar-btn" onclick="setProfilePhoto('https://api.dicebear.com/7.x/bottts/svg?seed=Zenith')" aria-label="Hazır avatar 6"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=Zenith" width="48" height="48" alt="Preset"></button>
       </div>
     </div>
     <div class="account-pref-row" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--sp-4); padding-bottom:var(--sp-3); border-bottom:1px solid rgba(212,175,106,0.15);">
@@ -272,7 +277,7 @@
   <div class="blog-grid" id="blogGrid"></div>
 </div>
 
-<div class="modal-overlay" id="blogModalOverlay" style="display:none;" onclick="if(event.target===this) closeBlogModal();">
+<div class="modal-overlay" id="blogModalOverlay" style="display:none;" data-backdrop-close="closeBlogModal">
   <div class="modal-box blog-box">
     <button class="modal-close" onclick="closeBlogModal()">×</button>
     <div class="blog-modal-tag" id="blogModalTag"></div>
@@ -281,6 +286,8 @@
     <div class="blog-modal-body" id="blogModalBody"></div>
   </div>
 </div>
+
+</main>
 
 <footer>
   <div class="footer-emblem-wrap">
@@ -294,6 +301,8 @@
   <nav class="footer-nav">
     <a href="index.html#tarot" data-i18n="navTarot">Tarot</a>
     <a href="index.html#horoscope" data-i18n="navHoro">Burçlar</a>
+    <a href="index.html#deepreading" data-i18n="navDeep">Derin Analiz</a>
+    <a href="index.html#scientific" data-i18n="navScientific">Laboratuvar</a>
     <a href="index.html#compat" data-i18n="navCompat">Uyum</a>
     <a href="araclar.html" data-i18n="navTools">Araçlar</a>
     <a href="blog.html" data-i18n="navBlog">Blog</a>
@@ -308,9 +317,9 @@
 </button>
 
 
-<script src="cosmic-audio.js?v=2.3.0"></script>
-<script src="main.js?v=2.3.0"></script>
-<script src="mobile-bridge.js?v=2.3.0"></script>
+<script src="cosmic-audio.js?v=2.3.4"></script>
+<script src="main.js?v=2.3.4"></script>
+<script src="mobile-bridge.js?v=2.3.4"></script>
 <script>
 /* ==========================================================
    LUNARIS — blog.html page logic

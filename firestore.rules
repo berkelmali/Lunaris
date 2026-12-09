@@ -42,34 +42,121 @@ service cloud.firestore {
     }
 
     // 2. Co-Op Tarot Seansları (100% Free / Sunucusuz Mimari)
+    // Önceki sürümün emülatörde doğrulanmış açıkları (scripts/test-firestore-rules.mjs):
+    //  - güncelleme kuralı iki uid dışında HER alanı serbest bırakıyordu: B kart
+    //    çekmeden recipientHasDrawn=true yazıp A'nın kartını okuyabiliyor, sonra
+    //    kendi kartını ona göre seçebiliyordu (hile önleme atlatılıyordu)
+    //  - kart nesnesinde yalnızca cardId denetleniyordu: kart adına HTML yazılıp
+    //    karşı tarafın tarayıcısında çalıştırılabiliyordu (XSS)
+    //  - davet bağlantısıyla gelen B oturumu okuyamıyor ve katılamıyordu:
+    //    ortak tarot davetle hiç çalışmıyordu
+    // Artık her güncelleme izin verilen TEK bir geçiş olmak zorunda.
     match /coop_sessions/{sessionId} {
-      allow read: if isSessionParticipant(resource.data);
+      function oturum() {
+        return get(/databases/$(database)/documents/coop_sessions/$(sessionId)).data;
+      }
+      function cekim(uid) {
+        return /databases/$(database)/documents/coop_sessions/$(sessionId)/draws/$(uid);
+      }
+      function davetAcik(s) {
+        return s.recipientUid == "pending_invite";
+      }
 
-      allow create: if isAuthenticated() 
+      // Davet bağlantısı bekleyen oturumu, bağlantıya sahip olan okuyabilir
+      // (kartlar burada değil, draws altında; onlar ayrıca korunuyor).
+      allow read: if isSessionParticipant(resource.data)
+        || (isAuthenticated() && davetAcik(resource.data));
+
+      allow create: if isAuthenticated()
         && request.resource.data.initiatorUid == request.auth.uid
+        && request.resource.data.recipientUid is string
+        && request.resource.data.recipientUid != request.auth.uid
         && request.resource.data.status == "PENDING_RECIPIENT"
         && request.resource.data.initiatorHasDrawn == false
         && request.resource.data.recipientHasDrawn == false
         && request.resource.data.expiresAt > request.time;
 
-      allow update: if isSessionParticipant(resource.data)
+      allow update: if isAuthenticated()
         && request.resource.data.initiatorUid == resource.data.initiatorUid
-        && request.resource.data.recipientUid == resource.data.recipientUid;
+        && (baslatanCekti() || aliciKatildiVeCekti() || cozumlendi());
+
+      // (a) A kendi kartını yazdıktan sonra "çektim" der.
+      function baslatanCekti() {
+        return request.auth.uid == resource.data.initiatorUid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['initiatorHasDrawn', 'status'])
+          && request.resource.data.initiatorHasDrawn == true
+          && request.resource.data.status == "INITIATOR_DRAWN"
+          && exists(cekim(request.auth.uid));
+      }
+      // (b) B katılır ve "çektim" der — ancak kartı GERÇEKTEN yazılmışsa.
+      //     Hile önleme buradan geliyor: kart yazılmadan bayrak kalkamaz.
+      function aliciKatildiVeCekti() {
+        return request.auth.uid != resource.data.initiatorUid
+          && (davetAcik(resource.data) || resource.data.recipientUid == request.auth.uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['recipientUid', 'recipientHasDrawn'])
+          && request.resource.data.recipientUid == request.auth.uid
+          && request.resource.data.recipientHasDrawn == true
+          && exists(cekim(request.auth.uid));
+      }
+      // (c) İki kart da çekildikten sonra sonuç yazılır. Gösterilen kartlar,
+      //     çekimlerde gerçekten kayıtlı olan kartlarla BİREBİR aynı olmalı.
+      function cozumlendi() {
+        let s = resource.data;
+        let r = request.resource.data;
+        return isSessionParticipant(s)
+          && s.initiatorHasDrawn == true && s.recipientHasDrawn == true
+          && r.diff(s).affectedKeys().hasOnly(['revealedCards', 'synthesisPayload', 'status'])
+          && r.status == "RESOLVED"
+          && r.revealedCards.keys().hasOnly(['initiatorCard', 'recipientCard'])
+          && r.revealedCards.initiatorCard == get(cekim(s.initiatorUid)).data.card
+          && r.revealedCards.recipientCard == get(cekim(s.recipientUid)).data.card
+          && r.synthesisPayload.keys().hasOnly(['compositeResonanceScore', 'elementalAlchemy', 'relationalTheme', 'actionableInsight', 'calculatedAt'])
+          && r.synthesisPayload.compositeResonanceScore is int
+          && r.synthesisPayload.compositeResonanceScore >= 35
+          && r.synthesisPayload.compositeResonanceScore <= 99;
+      }
 
       allow delete: if false;
 
-      // Özel Çekimler Alt Koleksiyonu:
-      // Kullanıcı B ancak KENDİSİ DE kart çektikten sonra Kullanıcı A'nın kartını okuyabilir (Anti-Cheat)
+      // Kart nesnesi: alanlar sabit, element KARTIN geleneksel elementi olmalı
+      // (Golden Dawn; lunaris-ml.js TAROT_CARDS_META ile 22/22 aynı, index.html
+      // TAROT sırasıyla). Eskiden ortak çekilişte element rastgele atanıyordu.
+      // Ad alanlarında HTML karakterlerine izin yok.
+      function gecerliAd(n, dil) {
+        return !(dil in n) || (n[dil] is string && n[dil].size() > 0 && n[dil].size() <= 40
+          && !n[dil].matches('.*[<>"&].*'));
+      }
+      function gecerliKart(c) {
+        let EL = ['AIR', 'AIR', 'WATER', 'EARTH', 'FIRE', 'EARTH', 'AIR', 'WATER', 'FIRE', 'EARTH', 'FIRE',
+                  'AIR', 'WATER', 'WATER', 'FIRE', 'EARTH', 'FIRE', 'AIR', 'WATER', 'FIRE', 'FIRE', 'EARTH'];
+        return c is map
+          && c.keys().hasOnly(['cardId', 'name', 'element', 'isReversed'])
+          && c.cardId is int && c.cardId >= 0 && c.cardId <= 21
+          && c.element == EL[c.cardId]
+          && c.isReversed is bool
+          && c.name is map && c.name.keys().hasOnly(['tr', 'en', 'ru'])
+          && gecerliAd(c.name, 'tr') && gecerliAd(c.name, 'en') && gecerliAd(c.name, 'ru');
+      }
+
+      // Hile önleme: başkasının kartı ancak İKİ taraf da çektikten sonra ve
+      // yalnızca oturumun katılımcılarınca okunabilir.
       match /draws/{userId} {
         allow read: if isAuthenticated() && (
           request.auth.uid == userId ||
-          get(/databases/$(database)/documents/coop_sessions/$(sessionId)).data.recipientHasDrawn == true
+          (isSessionParticipant(oturum())
+            && oturum().initiatorHasDrawn == true
+            && oturum().recipientHasDrawn == true)
         );
-        allow create: if isAuthenticated() 
+        // Kart bir kez yazılır, değiştirilemez. A, bekleyen davete katılacak B
+        // ya da adı belli alıcı kendi kartını yazabilir.
+        allow create: if isAuthenticated()
           && request.auth.uid == userId
+          && request.resource.data.keys().hasOnly(['uid', 'card', 'drawnAt'])
           && request.resource.data.uid == userId
-          && request.resource.data.card.cardId >= 0 
-          && request.resource.data.card.cardId <= 21;
+          && gecerliKart(request.resource.data.card)
+          && (userId == oturum().initiatorUid
+              || userId == oturum().recipientUid
+              || davetAcik(oturum()));
         allow update, delete: if false;
       }
     }
@@ -160,7 +247,17 @@ service cloud.firestore {
       allow read, update, delete: if false;
     }
 
-    // 10. Varsayılan Catch-All
+    // 10. Küresel Gökyüzü ve Efemeris Önbelleği (Herkese Açık Okuma / Sadece Cloud Functions Yazar)
+    match /global_celestial_state/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /celestial_cache/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 11. Varsayılan Catch-All
     match /{document=**} {
       allow read, write: if false;
     }

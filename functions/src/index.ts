@@ -9,3 +9,14 @@ if (!admin.apps.length) {
 export { onSessionResolved } from "./onSessionResolved";
 export { onNatalChartCompleted } from "./triggers/onNatalChartCompleted";
 export { onTarotCardDrawn } from "./triggers/onTarotCardDrawn";
+
+// Real-Time Celestial & Astrological API Functions
+export {
+  fetchDailyTransits,
+  fetchDailyTransitsHttp,
+  calculateNatalChart,
+  calculateNatalChartHttp,
+  geocodeLocation,
+  geocodeLocationHttp
+} from "./endpoints/celestialEndpoints";
+

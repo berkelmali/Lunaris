@@ -159,8 +159,9 @@
       nav.setAttribute('aria-label', 'Mobil Ana Menü');
 
       var currentPath = window.location.pathname;
-      var isTools = currentPath.indexOf('araclar.html') !== -1;
-      var isBlog = currentPath.indexOf('blog.html') !== -1;
+      /* cleanUrls: canlıda adres /araclar, yerelde/APK'da araclar.html */
+      var isTools = /\/araclar(\.html)?\/?$/.test(currentPath);
+      var isBlog = /\/blog(\.html)?\/?$/.test(currentPath);
       var isIndex = !isTools && !isBlog;
 
       var lang = self.getLang();

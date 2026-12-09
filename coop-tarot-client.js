@@ -202,3 +202,6 @@ export class CoopTarotClient {
 }
 
 export const coopTarotService = new CoopTarotClient();
+if (typeof window !== "undefined") {
+  window.LunarisCoop = coopTarotService;
+}
