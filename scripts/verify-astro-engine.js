@@ -32,6 +32,7 @@ const LunarisDB = sandbox.LunarisAstroDB; // astro-db artık LunarisAstroDB (win
 console.log('✓ LunarisDB loaded. isReady:', LunarisDB.isReady);
 
 // 2. Run LunarisML
+vm.runInContext(require('fs').readFileSync(require('path').resolve(__dirname, '..', 'chiron-ephemeris.js'), 'utf-8'), sandbox);
 vm.runInContext(mlCode, sandbox);
 const LunarisML = sandbox.LunarisML;
 console.log('✓ LunarisML loaded. Version:', LunarisML.VERSION);

@@ -10,7 +10,7 @@ const files = [
   'sw.js', 'manifest.webmanifest', 'ml-weights.json', 'lunaris-benchmark.js',
   'lunaris-scientific-ui.js', 'lunaris-stats.js', 'personal-core.js',
   'personal.js', 'personal.css', 'journal-link.js',
-  'coop-tarot-client.js', 'mystic-sim.js', 'mystic-sim.css', 'cosmic-social-client.js', 'firebase-messaging-sw.js'
+  'coop-tarot-client.js', 'chiron-ephemeris.js', 'moon3d.js', 'mystic-sim.js', 'mystic-sim.css', 'cosmic-social-client.js', 'firebase-messaging-sw.js'
 ];
 const dirs = ['assets', 'vendor'];
 // Validate sources and the exact output path before replacing generated output.

@@ -65,6 +65,7 @@ const AE = sandbox.Astronomy;
 assert(!!AE, 'Astronomy Engine (VSOP87/NOVAS) başarıyla yüklendi', AE ? undefined : 'vendor/astronomy.browser.min.js bulunamadı veya parse hatası');
 
 // 2. LunarisML yükle (gerçek AE bağlı)
+vm.runInContext(require('fs').readFileSync(require('path').resolve(__dirname, '..', 'chiron-ephemeris.js'), 'utf-8'), sandbox);
 vm.runInContext(mlCode, sandbox);
 const LunarisML = sandbox.LunarisML;
 assert(!!LunarisML, 'LunarisML (v' + (LunarisML ? LunarisML.VERSION : '?') + ') başarıyla yüklendi');
@@ -347,6 +348,35 @@ const nodes2019 = LunarisML.calculateLunarNodes(new Date(2019, 6, 1));
 // Kaba kontrol: 2019 ortası dolaylarında ~90-120° arası Cancer bölgesi olmalı
 assert(nodes2019.northNode.lon > 70 && nodes2019.northNode.lon < 130, 
   `2019-07-01 Kuzey Düğüm: ${nodes2019.northNode.lon.toFixed(2)}° (Beklenen bölge: ~90-120° Cancer)`);
+
+// ════════════════════════════════════════════════════════════════════════
+// TEST GRUBU 5b: CHIRON (NASA JPL Horizons, bağımsız kontrol noktaları)
+// Tablo 5 günlük adımla üretildi; bu anlar tablo örneklerine denk gelmez,
+// Horizons'tan ayrı bir sorguyla alındı (2060 Chiron, yer merkezli,
+// görünür konum, tarihin ekliptiği).
+// ════════════════════════════════════════════════════════════════════════
+console.log(`\n${BOLD}${CYAN}── TEST GRUBU 5b: Chiron (JPL Horizons) ──${RESET}`);
+const CHIRON_JPL = [
+  ['1903-03-07T13:17:00Z', 290.9776], ['1931-08-19T04:41:00Z', 53.5846],
+  ['1957-11-02T22:05:00Z', 312.3384], ['1976-05-23T09:30:00Z', 29.7363],
+  ['1988-12-14T17:52:00Z', 94.9850],  ['1995-02-28T06:10:00Z', 174.3686],
+  ['2009-07-11T21:44:00Z', 325.3576], ['2024-04-02T11:11:00Z', 19.0334],
+  ['2047-10-29T03:33:00Z', 211.0103], ['2083-06-16T15:27:00Z', 56.7467],
+  ['2099-12-30T19:59:00Z', 241.7267]
+];
+let chironWorst = 0;
+for (const [iso, ref] of CHIRON_JPL) {
+  const c = LunarisML.calculateChiron(new Date(iso));
+  let d = c ? Math.abs(c.lon - ref) : 999;
+  if (d > 180) d = 360 - d;
+  chironWorst = Math.max(chironWorst, d);
+}
+assert(chironWorst < 0.02, `Chiron 11 JPL noktası, en kötü Δ=${chironWorst.toFixed(4)}° (eşik 0.02°, gösterim 0.01° yuvarlar)`);
+const chironRetro = LunarisML.calculateChiron(new Date('2024-10-01T00:00:00Z'));
+assert(chironRetro && chironRetro.isRetrograde === true, `Chiron 2024-10-01 retro olmalı (tablodan: 27 Tem–30 Ara 2024 geri)`);
+const chironDirect = LunarisML.calculateChiron(new Date('2024-04-02T00:00:00Z'));
+assert(chironDirect && chironDirect.isRetrograde === false, `Chiron 2024-04-02 düz olmalı`);
+assert(LunarisML.calculateChiron(new Date('1850-01-01T00:00:00Z')) === null, `Kapsam dışı (1850) Chiron uydurulmamalı: null`);
 
 
 // ════════════════════════════════════════════════════════════════════════

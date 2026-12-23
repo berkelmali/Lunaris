@@ -16,6 +16,7 @@ const jsFiles = [
   'astro-db.js',
   'cosmic-audio.js',
   'synastry-engine.js',
+  'chiron-ephemeris.js',
   'mobile-bridge.js',
   'copy-web.js',
   'generate-assets.js'
@@ -113,6 +114,7 @@ const criticalFiles = [
   'astro-db.js',
   'cosmic-audio.js',
   'synastry-engine.js',
+  'chiron-ephemeris.js',
   'mobile-bridge.js'
 ];
 
@@ -179,6 +181,7 @@ const synCode = fs.readFileSync('synastry-engine.js', 'utf-8');
 
 vm.runInContext(dbCode, sandbox);
 vm.runInContext(audioCode, sandbox);
+vm.runInContext(require('fs').readFileSync(require('path').resolve(__dirname, '..', 'chiron-ephemeris.js'), 'utf-8'), sandbox);
 vm.runInContext(mlCode, sandbox);
 vm.runInContext(synCode, sandbox);
 

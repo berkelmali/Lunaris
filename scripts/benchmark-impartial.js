@@ -16,6 +16,7 @@ const mlCode = fs.readFileSync(path.resolve(__dirname, '..', 'lunaris-ml.js'), '
 const sandbox = { window: {}, Math, Date, console, parseFloat, parseInt, isNaN };
 sandbox.window = sandbox;
 vm.createContext(sandbox);
+vm.runInContext(require('fs').readFileSync(require('path').resolve(__dirname, '..', 'chiron-ephemeris.js'), 'utf-8'), sandbox);
 vm.runInContext(mlCode, sandbox);
 const LunarisML = sandbox.LunarisML;
 
