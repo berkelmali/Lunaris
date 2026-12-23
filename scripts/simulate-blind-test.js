@@ -8,6 +8,7 @@ const Astronomy = require('../vendor/astronomy.browser.min.js');
 global.Astronomy = Astronomy;
 global.window = global;
 
+require('../chiron-ephemeris.js');
 require('../lunaris-ml.js');
 require('../lunaris-stats.js');
 

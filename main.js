@@ -1190,10 +1190,18 @@ function hashStr(s) {
 function getMoonPhaseIndex(date) {
   const synodic = 29.530588853;
   const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
-  const diffDays = (date.getTime() - knownNewMoon) / 86400000;
-  let phase = (diffDays % synodic) / synodic;
-  if (phase < 0) phase += 1;
-  return Math.floor(phase * 8) % 8;
+  let phase;
+  /* Gerçek evre açısı (Astronomy Engine) ve ana evreler dilimin ortasında —
+     Ay bölümü, gökyüzü bandı ve Gök Mekaniği ile aynı kural. Ortalama ay
+     döngüsü ve yarım dilim kayık eşik başka bir ad gösterebiliyordu. */
+  if (typeof Astronomy !== "undefined" && typeof Astronomy.MoonPhase === "function") {
+    phase = Astronomy.MoonPhase(date) / 360;
+  } else {
+    const diffDays = (date.getTime() - knownNewMoon) / 86400000;
+    phase = (diffDays % synodic) / synodic;
+    if (phase < 0) phase += 1;
+  }
+  return Math.floor(phase * 8 + 0.5) % 8;
 }
 
 /* ==========================================================

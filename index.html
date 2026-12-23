@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Yeseva+One&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2.3.4">
-<link rel="stylesheet" href="mystic-sim.css?v=2.3.4">
+<link rel="stylesheet" href="style.css?v=2.3.5">
+<link rel="stylesheet" href="mystic-sim.css?v=2.3.5">
 </head>
 <body>
 <a class="skip-link" href="#icerik" data-i18n="skipLink">İçeriğe geç</a>
@@ -352,8 +352,8 @@
     </div>
   </div>
   <div class="hero-art">
-    <div class="halo-ring"></div>
-    <div class="halo-glyphs" id="haloGlyphs"></div>
+    <!-- 3B Ay (moon3d.js): süs; aynı bilgi yazıyla "Ay Evresi" kutusunda -->
+    <div class="hero-moon" id="heroMoon" aria-hidden="true"><canvas width="2" height="2"></canvas></div>
     <div class="hero-card-parallax" id="heroParallax">
       <div class="hero-card">
         <div class="tcard-content">
@@ -1597,7 +1597,7 @@
       <span class="fab-icon">📱</span>
       <span class="fab-text">
         <span class="fab-sub">Android İçin Yükle</span>
-        <strong>Lunaris APK (v2.3.4)</strong>
+        <strong>Lunaris APK (v2.3.5)</strong>
       </span>
       <span class="fab-tag">15.6 MB</span>
     </a>
@@ -1612,7 +1612,7 @@
   </div>
 
   <p data-i18n="footerText">LUNARIS eğlence, kişisel farkındalık ve sezgisel keşif amaçlıdır. Kararlarını yıldızlara değil kendi iradene bırak.</p>
-  <p class="footer-credit">© 2026 LUNARIS • v2.3.4 • Berk Elmalı ✨</p>
+  <p class="footer-credit">© 2026 LUNARIS • v2.3.5 • Berk Elmalı ✨</p>
 </footer>
 
 <button class="to-top-btn" id="toTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Yukarı çık">
@@ -1622,17 +1622,20 @@
 
 <!-- Astronomy Engine (MIT, Don Cross) — gerçek efemeris; gezegen boylamları
      ve yıldız zamanı buradan geliyor. Yerel dosya, CDN yok. Bkz. vendor/astronomy-engine-LICENSE.txt -->
-<script src="vendor/astronomy.browser.min.js?v=2.3.4"></script>
-<script src="astro-db.js?v=2.3.4"></script>
-<script src="cosmic-audio.js?v=2.3.4"></script>
-<script src="main.js?v=2.3.4"></script>
-<script src="lunaris-ml.js?v=2.3.4"></script>
-<script src="lunaris-stats.js?v=2.3.4"></script>
-<script src="lunaris-benchmark.js?v=2.3.4"></script>
-<script src="lunaris-scientific-ui.js?v=2.3.4"></script>
-<script src="synastry-engine.js?v=2.3.4"></script>
-<script src="mobile-bridge.js?v=2.3.4"></script>
-<script src="mystic-sim.js?v=2.3.4"></script>
+<script src="vendor/astronomy.browser.min.js?v=2.3.5"></script>
+<script src="astro-db.js?v=2.3.5"></script>
+<script src="cosmic-audio.js?v=2.3.5"></script>
+<script src="main.js?v=2.3.5"></script>
+<!-- Chiron: NASA JPL Horizons efemerisi (kamu malı), 1900–2100 -->
+<script src="chiron-ephemeris.js?v=2.3.5"></script>
+<script src="lunaris-ml.js?v=2.3.5"></script>
+<script src="moon3d.js?v=2.3.5" defer></script>
+<script src="lunaris-stats.js?v=2.3.5"></script>
+<script src="lunaris-benchmark.js?v=2.3.5"></script>
+<script src="lunaris-scientific-ui.js?v=2.3.5"></script>
+<script src="synastry-engine.js?v=2.3.5"></script>
+<script src="mobile-bridge.js?v=2.3.5"></script>
+<script src="mystic-sim.js?v=2.3.5"></script>
 <script>
 /* ==========================================================
    LUNARIS — index.html page logic
@@ -3015,7 +3018,8 @@ function renderSpread(animate) {
       setTimeout(function(){
         const el = document.getElementById("tcard-"+i);
         if (el) {
-          el.classList.add("flipped");
+          el.classList.add("flipped", "tcard-lift");
+          el.addEventListener("animationend", function(){ el.classList.remove("tcard-lift"); }, { once: true });
           setTimeout(function(){
             const rect = el.getBoundingClientRect();
             spawnSparkleBurst(rect.left+rect.width/2, rect.top+rect.height/2);
@@ -3299,8 +3303,10 @@ function updateMoonDisplay(){
   if (moonIconEl) moonIconEl.innerHTML = moonIconSVG(idx, "hero" + idx);
   const moonTextEl = document.getElementById("todayMoonText");
   if (moonTextEl) {
-    if (liveCel && liveCel.moon && liveCel.moon.signName) {
-      moonTextEl.textContent = phase.name[lang] + " (" + liveCel.moon.signName + ")";
+    /* Burç adı sayfanın dilinde: veri kaynağındaki signName İngilizce */
+    const moonSignZ = (liveCel && liveCel.moon) ? ZODIAC.find(function(z) { return z.key === liveCel.moon.sign; }) : null;
+    if (moonSignZ) {
+      moonTextEl.textContent = phase.name[lang] + " (" + (moonSignZ.name[lang] || moonSignZ.name.tr) + ")";
     } else {
       moonTextEl.textContent = phase.name[lang];
     }
@@ -3385,29 +3391,48 @@ function updateStarMap(){
   if (posterSubEl) posterSubEl.textContent = UI[lang].posterSub + " · " + now.toLocaleDateString(localeMap[lang], {day:"numeric", month:"short", year:"numeric"});
 }
 
-function buildHeroHalo(){
-  const container = document.getElementById("haloGlyphs");
-  if (!container) return;
-  container.innerHTML = "";
-  ZODIAC.forEach(function(z, i){
-    const span = document.createElement("span");
-    span.className = "halo-glyph";
-    span.style.setProperty("--i", i);
-    container.appendChild(span);
-  });
-}
-
 function initParallax(){
   const heroArt = document.querySelector(".hero-art");
   const wrap = document.getElementById("heroParallax");
   if (!heroArt || !wrap) return;
-  heroArt.addEventListener("mousemove", function(e){
+  heroArt.addEventListener("pointermove", function(e){
+    if (e.pointerType !== "mouse") return;
     const rect = heroArt.getBoundingClientRect();
     const x = (e.clientX - rect.left - rect.width/2) / (rect.width/2);
     const y = (e.clientY - rect.top - rect.height/2) / (rect.height/2);
-    wrap.style.transform = "translate(" + (x*14) + "px," + (y*14) + "px)";
+    wrap.style.transform = "translate(" + (x*10).toFixed(1) + "px," + (y*10).toFixed(1) + "px) rotateX(" + (-y*7).toFixed(2) + "deg) rotateY(" + (x*9).toFixed(2) + "deg)";
   });
-  heroArt.addEventListener("mouseleave", function(){ wrap.style.transform = "translate(0,0)"; });
+  heroArt.addEventListener("pointerleave", function(){ wrap.style.transform = ""; });
+}
+
+/* Açılmış tarot kartı imlecin altında hafifçe eğilir; ışık da onunla kayar.
+   Yalnız fare: dokunmatikte sahte hover olur, kart takılı kalırdı. */
+function initTarotTilt(){
+  const spread = document.getElementById("tarotSpread");
+  if (!spread || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  let current = null;
+  function reset(){
+    if (!current) return;
+    current.classList.remove("is-tilting");
+    ["--rx","--ry"].forEach(function(p){ current.style.removeProperty(p); });
+    current = null;
+  }
+  spread.addEventListener("pointermove", function(e){
+    const card = e.target.closest ? e.target.closest(".tcard.flipped") : null;
+    const inner = card && card.querySelector(".tcard-inner");
+    /* Çevrilme bitmeden eğme: iki dönüş birbirini keserdi */
+    if (!inner || card.classList.contains("tcard-lift")) { reset(); return; }
+    if (inner !== current) { reset(); current = inner; }
+    const r = card.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1));
+    const y = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1));
+    inner.classList.add("is-tilting");
+    inner.style.setProperty("--rx", (-y*8).toFixed(2) + "deg");
+    inner.style.setProperty("--ry", (x*11).toFixed(2) + "deg");
+    inner.style.setProperty("--gx", ((x+1)*50).toFixed(1) + "%");
+    inner.style.setProperty("--gy", ((y+1)*50).toFixed(1) + "%");
+  });
+  spread.addEventListener("pointerleave", reset);
 }
 
 const WALL_MOODS = [
@@ -4854,7 +4879,6 @@ document.addEventListener("DOMContentLoaded", function(){
   createStars(70);
   buildWheel();
   buildCompatSelectors();
-  buildHeroHalo();
   buildBgConstellation();
   updateMoonDisplay();
   updateStarMap();
@@ -4872,6 +4896,7 @@ document.addEventListener("DOMContentLoaded", function(){
   initScrollReveal(".feature-card, .section-title, .section-text, .tarot-controls, .wheel-wrap, .hpanel, .starmap-card, .starmap-poster, .compat-box, .wall-composer, .wall-feed, .deep-form-card, .deep-result");
   if (!reduceMotion) {
     initParallax();
+    initTarotTilt();
     initSparkleTrail();
     setInterval(function(){ if (Math.random() < 0.6) spawnShootingStar(); }, 4500);
   }
@@ -4890,7 +4915,7 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 </script>
 
-<script type="module" src="firebase-config.js?v=2.3.4"></script>
+<script type="module" src="firebase-config.js?v=2.3.5"></script>
 <script type="module" src="coop-tarot-client.js"></script>
 
 <script>

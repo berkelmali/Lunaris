@@ -2212,9 +2212,17 @@
   function calculateChiron(date, lang) {
     lang = (lang === 'en' || lang === 'ru') ? lang : 'tr';
     var d = parseDateSafe(date);
-    var jd = julianDay(d);
-    var dDays = jd - 2451545.0;
-    var chironLon = normDeg(200.49 + 0.01955 * dDays);
+    /* NASA JPL Horizons tablosu (chiron-ephemeris.js), 1900–2100,
+       JPL'ye göre hata < 0,001°. Eski doğrusal formül (200,49° + 0,01955°/gün)
+       Chiron'un basık yörüngesini temsil edemiyordu: 2°–62° sapma, çoğu
+       haritada yanlış burç. Tablo yoksa ya da tarih kapsam dışındaysa
+       yanlış bir konum göstermek yerine Chiron hiç gösterilmez. */
+    var eph = (typeof window !== 'undefined' && window.LunarisChiron) ||
+              (typeof globalThis !== 'undefined' && globalThis.LunarisChiron) || null;
+    var ms = d.getTime();
+    var chironLon = eph ? eph.longitude(ms) : null;
+    if (chironLon === null) return null;
+    var chironSpeed = eph.speed(ms);
 
     var cNames = { tr: 'Chiron (Kiron)', en: 'Chiron', ru: 'Хирон' };
     var cThemes = {
@@ -2227,6 +2235,8 @@
       lon: Math.round(chironLon * 100) / 100,
       degree: Math.round(chironLon * 100) / 100,
       sign: lonToSign(chironLon),
+      speed: Math.round(chironSpeed * 10000) / 10000,
+      isRetrograde: chironSpeed < 0,
       name: cNames[lang] || cNames.tr,
       theme: cThemes[lang] || cThemes.tr
     };
@@ -2532,7 +2542,7 @@
         formattedDegree: chironDeg.formatted,
         house: chironHouse,
         houseName: chironHouse ? getHouseName(chironHouse, lang) : null,
-        isRetrograde: false
+        isRetrograde: !!chiron.isRetrograde
       };
       planetaryHouses.push(chironItem);
       if (houses && chironHouse && houses.houseList && houses.houseList[chironHouse - 1]) {

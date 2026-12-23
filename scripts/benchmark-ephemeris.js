@@ -12,6 +12,7 @@ global.Astronomy = Astronomy;
 global.window = global;
 
 // Lunaris modülleri yükle
+require('../chiron-ephemeris.js');
 require('../lunaris-ml.js');
 require('../lunaris-stats.js');
 require('../lunaris-benchmark.js');

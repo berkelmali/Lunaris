@@ -30,6 +30,7 @@ sandbox.global = sandbox;
 vm.createContext(sandbox);
 
 vm.runInContext(dbCode, sandbox);
+vm.runInContext(require('fs').readFileSync(require('path').resolve(__dirname, '..', 'chiron-ephemeris.js'), 'utf-8'), sandbox);
 vm.runInContext(mlCode, sandbox);
 vm.runInContext(synCode, sandbox);
 

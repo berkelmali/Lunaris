@@ -220,7 +220,9 @@ if (isFirebaseConfigured()) {
     window.LunarisDB = db;
     window.LunarisSocial = cosmicSocialService;
     window.LunarisCoop = coopTarotService;
-    window.LunarisFCM = { requestAndSaveFCMToken: LunarisAuth.requestAndSaveFCMToken };
+    /* LunarisAuth aşağıda tanımlanıyor: burada doğrudan okumak başlatmayı
+       ReferenceError ile kesiyor, isReady hiç açılmıyor ve girişler demoya düşüyordu. */
+    window.LunarisFCM = { requestAndSaveFCMToken: (...args) => LunarisAuth.requestAndSaveFCMToken(...args) };
     googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: 'select_account' });
     isReady = true;

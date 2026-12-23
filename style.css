@@ -991,7 +991,7 @@ section { padding: var(--sp-7) var(--sp-5); max-width: 1100px; margin:0 auto; }
 .tcard-position { font-size:0.8rem; letter-spacing:0.15em; text-transform:uppercase; color: var(--rose); }
 .tcard { width:100%; max-width:180px; height:270px; perspective:1400px; }
 .tcard-inner { position:relative; width:100%; height:100%; transition: transform 0.9s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d; }
-.tcard.flipped .tcard-inner { transform: rotateY(180deg); }
+.tcard.flipped .tcard-inner { transform: rotateX(var(--rx, 0deg)) rotateY(calc(180deg + var(--ry, 0deg))); }
 .tcard-face { position:absolute; inset:0; backface-visibility:hidden; border-radius: var(--radius-md); border:2px solid var(--gold); overflow:hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
 .tcard-back { background: repeating-conic-gradient(var(--dusk) 0deg 15deg, var(--dusk-light) 15deg 30deg); display:flex; align-items:center; justify-content:center; }
 .tcard-back-symbol { font-size:2.5rem; color: var(--gold); opacity:0.7; }
@@ -7121,3 +7121,52 @@ button, input, select, textarea { font-family: inherit; }
   .bg-photo { filter: saturate(0.55) brightness(0.4); }
   .nebula { filter: none; animation: none; opacity: 0.8; }
 }
+
+/* ── Girişte 3B Ay (moon3d.js) ──
+   Kartın arkasında, sağ üstünde; hazır olunca belirir. WebGL2 yoksa hiç
+   görünmez ve düzen değişmez (mutlak konumlu, yer kaplamaz). */
+.hero-moon {
+  position: absolute;
+  left: 50%; top: 50%;
+  --m: clamp(230px, 27vw, 380px);
+  width: var(--m); height: var(--m);
+  margin: calc(var(--m) * -0.69) 0 0 calc(var(--m) * -0.253);
+  border-radius: 50%;
+  /* Hale gölgeyle: gölge kaydırma alanını büyütmez, telefonda taşma yapmaz */
+  box-shadow: 0 0 90px 18px rgba(196,168,255,0.22);
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition: opacity 1.2s cubic-bezier(0.23, 1, 0.32, 1), transform 1.4s cubic-bezier(0.23, 1, 0.32, 1);
+  pointer-events: none;
+}
+.hero-moon canvas {
+  position: relative;
+  display: block;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.hero-moon.is-ready { opacity: 1; transform: none; pointer-events: auto; }
+.hero-moon.is-dragging canvas { cursor: grabbing; }
+.hero-card-parallax { position: relative; transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1); }
+@media (max-width: 860px) {
+  .hero-moon { --m: min(210px, 54vw); margin: calc(var(--m) * -0.69) 0 0 -30px; box-shadow: 0 0 60px 10px rgba(196,168,255,0.20); }
+}
+
+/* ── Tarot kartı derinliği ──
+   Çevrilirken masadan kalkar; açıldıktan sonra imlecin altında eğilir. */
+.tcard-lift { animation: tcardLift 0.9s cubic-bezier(.4,.2,.2,1); }
+@keyframes tcardLift {
+  45% { transform: translateY(-14px) scale(1.06); }
+}
+.tcard-inner.is-tilting { transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1); }
+.tcard-front::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,244,214,0.30), rgba(255,244,214,0.05) 45%, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.tcard-inner.is-tilting .tcard-front::after { opacity: 1; }

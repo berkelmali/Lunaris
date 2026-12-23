@@ -22,7 +22,7 @@
    alınmaz — kimlik doğrulama ve canlı veri önbelleğe girmemeli.
    ========================================================== */
 
-const SURUM = 'lunaris-v2.3.4';
+const SURUM = 'lunaris-v2.3.5';
 const KABUK = SURUM + '-kabuk';
 
 /* Çevrimdışı açılış için gereken asgari kabuk. Tarot görselleri
@@ -33,7 +33,7 @@ const KABUK_DOSYALARI = [
   '/style.css', '/main.js', '/lunaris-ml.js',
   '/astro-db.js', '/cosmic-audio.js', '/synastry-engine.js',
   '/mobile-bridge.js', '/lunaris-stats.js', '/lunaris-benchmark.js',
-  '/lunaris-scientific-ui.js', '/coop-tarot-client.js', '/mystic-sim.js', '/mystic-sim.css',
+  '/lunaris-scientific-ui.js', '/coop-tarot-client.js', '/chiron-ephemeris.js', '/moon3d.js', '/mystic-sim.js', '/mystic-sim.css',
   '/vendor/astronomy.browser.min.js',
   '/ml-weights.json', '/manifest.webmanifest',
   '/benim-alanim.html', '/benim-alanim', '/personal.css', '/personal-core.js', '/personal.js', '/journal-link.js',
